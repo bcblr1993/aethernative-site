@@ -1,6 +1,19 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.3.0"
+    build: "2026112901"
+    date: 2026-11-29
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.3.0/AetherRoute-3.3.0-build-2026112901-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.3.0
+    sha256: 25db8d88d03b4de8bd18809572013b4326acc738d99cf09a568061373d72dbcf
+    sparkle:
+      edSignature: 1dy7OAjQgvGfGBNNnPm5jv6zTrNocqvxzs+2JYhCGbUawa8rwsOiscLgcgsMASycZHOKepqR6Q17g/RKzLgkBg==
+      length: 36123594
+    summary:
+      zh: 重磅推出菜单栏可拆离置顶浮动窗、⌘K 全局命令面板、HTTP 捕获重放与 HAR 导出工作台、节点二维码分享与批量操作、只读 YAML 差异预览、Apple Shortcuts 与 aetherroute CLI，并修复 P0 情景预设抹除与真实 DNS 诊断等数十项细节体验。
+      en: Introduces a pinnable floating control panel, Cmd+K Command Palette, HTTP Capture workbench with Replay & HAR 1.2 export, node QR code sharing & multi-select batch actions, read-only YAML/override diff preview, Apple Shortcuts App Intents, and standalone aetherroute CLI, alongside P0 scenario-preset preservation and authentic DNS diagnostics fixes.
   - version: "3.2.2"
     build: "2026112503"
     date: 2026-11-25
