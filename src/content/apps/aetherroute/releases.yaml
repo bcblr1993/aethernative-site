@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.4.1"
+    build: "2026113003"
+    date: 2026-11-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.4.1/AetherRoute-3.4.1-build-2026113003-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.4.1
+    sha256: 89fb0c241f6e1db79b83407361ccf7b0c883a848e6446bad6e603db68db31aa8
+    sparkle:
+      edSignature: eBqujsFI1xIK/N98FtMgfK8fzds6TGgu8WlGwqkjicim5vG4ByXzD/eB5A9CD0KPU8O2Ly6JrIsRSNH14PifBQ==
+      length: 36275948
+    summary:
+      zh: 重绘菜单栏控制中心与概览页配置切换行、修复重名同域配置消歧与原生菜单勾选标记，并修正代理网格卡片火花线拉伸与策略组胶囊条排版截断，代理页切页 p95 进一步降至 65–67 ms。
+      en: Redesigned menu bar and Overview profile switchers into clean inline drawers with multi-level duplicate disambiguation and native inline menu checkmarks, and fixed grid card sparkline vertical stretching and group pill truncation.
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 菜单栏与概览配置内联抽屉：将配置切换行改为整行 .aetherPressable 点击就地展开列表，展现配置来源徽章、副标题区分及「管理配置…」入口，避免浮层菜单遮挡下方分段控件。
+            en: "Inline profile drawers in menu bar & Overview: Replaced cramped menu triggers with full-row inline expansion drawers displaying source icons, subtitles, checkmarks, and Manage Profiles without occluding lower controls."
+          - zh: 原生勾选状态与重名多级消歧：代理页配置下拉改用 .pickerStyle(.inline) 显示原生 ✓ 对勾，同时通过 ProfileSwitcherFormatting 对重名同域名订阅自动补充路径、时间与序号区分。
+            en: "Native menu checkmarks & multi-level duplicate disambiguation: Switched the toolbar picker to .pickerStyle(.inline) for native ✓ checkmarks and added path, timestamp, and ordinal disambiguation for same-host duplicate profiles."
+          - zh: 策略组胶囊条紧凑排版：精简标签卡副标题前缀并改为尾部省略与悬停提示，在滚动标签 strip 与操作按钮间补齐分隔线及边框样式新建按钮。
+            en: "Cleaner proxy group pill strip: Removed redundant strategy prefixes on group tabs with tail truncation and tooltips, and added a separator and bordered + button."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复菜单栏「配置」行坍缩为居中白图标：移除导致 macOS 26/27 将整行样式压扁的 .menuStyle(.borderlessButton)，恢复与路由模式、网络引擎对齐的标准行布局。
+            en: "Fix collapsed menu bar Profile row: Removed .menuStyle(.borderlessButton) which collapsed the custom row into a tiny centered button on macOS 26/27, restoring aligned label and trailing value layout."
+          - zh: 修复代理网格卡片延迟火花线纵向拉伸：锁定 ProxyNodeLatencyAccessory 与历史火花线胶囊 .fixedSize() 及卡片底部竖向尺寸，紧凑网格下隐藏冗余内联抖动文字。
+            en: "Fix vertically stretched grid sparkline pills: Applied .fixedSize() to ProxyNodeLatencyAccessory and the sparkline pill so grid cards stay uniform and compact."
   - version: "3.4.0"
     build: "2026113002"
     date: 2026-11-30
