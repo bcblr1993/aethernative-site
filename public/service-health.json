@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T20:40:39.059Z",
+  "checkedAt": "2026-11-30T08:39:26.759Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -191,26 +191,26 @@
     {
       "id": "antigravity-multiplexer",
       "name": "Aether Antigravity Multiplexer",
-      "version": "1.0.2",
-      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.2/Aether-Antigravity-Multiplexer-v1.0.2-macos-arm64.zip",
-      "sha256": "2781744c66b8602bd86d9521095fde2d575ca09438f16977cf86ac504df5f534",
-      "length": 3251973,
-      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.2/Aether-Antigravity-Multiplexer-v1.0.2-macos-arm64.zip",
-      "updateLength": 3251973,
-      "edSignature": "5l6Tf1mOVdxmQemzJ9kXa17Cy27hIliicTOjZu9KVbxFT/E7ZciKrXVmTRWjaYhy5ctcLpHmCGuE1tEHhSJJAw==",
+      "version": "1.0.3",
+      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.3/Aether-Antigravity-Multiplexer-v1.0.3-macos-arm64.zip",
+      "sha256": "72bd99e32e1922fea5b760bde1fdba63ca70c7352253a16cdac186346a64549d",
+      "length": 3252166,
+      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.3/Aether-Antigravity-Multiplexer-v1.0.3-macos-arm64.zip",
+      "updateLength": 3252166,
+      "edSignature": "/hyFzPjzWk9uU+/OsF/wpLejzt+wqq6OuuHtcFQeUUaECV6M5RjjHoM121man8ySkAmbVwVnjnxn8XdjHPZsDA==",
       "appcast": "/apps/antigravity-multiplexer/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 3251973,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/c20c47a9-2f96-457d-b2d9-d067f0552c8f",
+          "bytes": 3252166,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/a6eccf49-b56e-44bd-8f48-5e9bd5f53cc0",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "2781744c66b8602bd86d9521095fde2d575ca09438f16977cf86ac504df5f534",
+          "actual": "72bd99e32e1922fea5b760bde1fdba63ca70c7352253a16cdac186346a64549d",
           "message": "SHA256 一致"
         },
         {
