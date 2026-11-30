@@ -1,6 +1,46 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.4.0"
+    build: "2026113002"
+    date: 2026-11-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.4.0/AetherRoute-3.4.0-build-2026113002-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.4.0
+    sha256: 8433c09484439760e6e0bbb5eea0df8121c9c300f62e1513a71fcabfef6feae8
+    sparkle:
+      edSignature: bYJ6l2nAxnwr3dOMs9YxLD5Pkx7IgWZgQGHU8kv+Q2kJBNrE22wlUhm6rRvY/pRbbqX+b4Y7QdoIA/aT81oCDQ==
+      length: 36181795
+    summary:
+      zh: 重塑配置切换与节点选择全链路体验：上线多入口统一配置切换菜单、代理页水平策略组胶囊条与子策略组叶子下钻、主策略组直达选节点与订阅公告自动折叠，同时完善 ⌘K 全局命令面板与结构化更新日志解析。
+      en: Redesigned the end-to-end profile-switching and node-selection flow with a unified ProfileSwitcherMenu, horizontal scrollable proxy-group pills with one-hop subgroup leaf drill-down, automatic subscription notice folding, ⌘K palette parity, and cleaner categorized release-note parsing.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 配置切换与节点选择全链路重构：在工具栏、概览页与菜单栏统一上线 ProfileSwitcherMenu，配置激活后支持直达主代理分组并展示当前出口摘要与未连接快速引导横幅，同时接入 ⌘K 命令面板实现无断层切配置选节点。
+            en: "End-to-end profile-switching & node-selection redesign: Unified ProfileSwitcherMenu across the toolbar, Overview, and menu bar, surfacing active exit summaries, primary-group navigation after activation, quick-connect banners, and ⌘K command palette support."
+          - zh: 代理页水平策略组胶囊条与多层级下钻：新增可滚动策略组胶囊条与全部策略组溢出菜单，支持从子策略组一键下钻直达实际叶子节点，切换配置或分组时自动重置瞬态过滤词。
+            en: "Proxy group pill strip & subgroup drill-down: Added a scrollable proxy-group strip with an All Groups overflow menu, one-hop leaf drill-down for nested groups, and automatic transient filter reset on profile or group switches."
+          - zh: 订阅公告折叠与真实节点统计：自动识别机场配置中携带剩余流量、有效期等信息的公告伪节点并折叠为订阅信息栏，不再将其计入节点总数或误展示为超时死节点。
+            en: "Subscription notice folding & accurate counts: Extracts provider status notices (quota, expiry, support notes) into a dedicated subscription info bar instead of counting or displaying them as unreachable proxy nodes."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 应用内更新弹窗排版优化：扩大 AppUpdateWindowView 更新日志阅读区至 340 pt，为新增功能、体验优化与问题修复分类增添条目数量徽章。
+            en: "In-app updater layout polish: Expanded the AppUpdateWindowView changelog viewport to 340 pt and added per-category item count pills."
+          - zh: 视图偏好持久化与双语交互完善：保留代理列表/网格视图布局选择，平滑过渡活跃策略组聚焦状态，并补全 215+ 行中英文界面词条。
+            en: "Persistent layout preferences & localization: Persists list/grid proxy layouts, refines active-group transitions, and updates English/Simplified Chinese localization strings."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复更新日志分组解析与元数据校验：重写 AppUpdateReleaseNotesParser 以准确识别各类 group/tag 分组标签并保留正文链接，同时新增发布说明结构化校验门禁。
+            en: "Fix release-notes section parsing & validation: Updated AppUpdateReleaseNotesParser to handle varied group/tag HTML containers while preserving inline URLs, backed by strict aethernative block validation."
+          - zh: 修复 SSR 互通夹具端口冲突：迁移测试固定端口并增加连续 TCP/UDP 空闲端口动态探测，消除宿主机后台占用引发的测试误报。
+            en: "Fix SSR interop fixture port conflicts: Relocated default SSR interop ports and added contiguous free TCP/UDP port probing to prevent spurious local port-collision failures."
   - version: "3.3.0"
     build: "2026112901"
     date: 2026-11-29
