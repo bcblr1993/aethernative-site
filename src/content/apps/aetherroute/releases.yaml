@@ -1,6 +1,40 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.4.2"
+    build: "2026120101"
+    date: 2026-12-01
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.4.2/AetherRoute-3.4.2-build-2026120101-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.4.2
+    sha256: f0550459e0dfb5a636e2060c54155359a8de88685c0774246813d2da1fc874df
+    sparkle:
+      edSignature: 1Tb7FU7guExCzxtGkabX/1YnnH06v8F3Bx4fm6xZY5rr/KUdzlRNii95x0W+zODt4YlLj40v7nNoMzP8BqBFCA==
+      length: 36599572
+    summary:
+      zh: 完成全应用 43 个视图系统性 UI 巡检与 50 项界面/交互修复：消除菜单栏节点选择器蓝色焦点框、连接页内存条与 Outlet 重叠、多处弹窗菜单边框坍缩及内嵌双层卡片与标签重复问题，切页 p95 降至 158 ms。
+      en: Completed a full 43-view SwiftUI UI audit and resolved 50 polish issues—eliminating the unintended menu bar blue focus ring, compact SessionBar text overlap, borderless menu button collapses, double chevrons, nested settings cards, and duplicated toggle labels.
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 原生菜单勾选与指示器统一：全应用 8 处代理组、规则与 DNS 菜单统一迁移至 .pickerStyle(.inline) 显示原生左侧 ✓ 对勾，节点编辑与策略组预设菜单隐藏重复指示箭头。
+            en: "Native inline menus and clean indicators: Converted 8 proxy group, rule, and DNS menus to .pickerStyle(.inline) for native checkmarks and hid duplicate chevrons on preset menus."
+          - zh: 设置侧边栏与弹窗适配精修：加宽设置侧边栏至 220–260 pt 完整展示 Privacy & Diagnostics，将关于页内嵌许可卡片改为原生扁平表单行并固定云同步/导入/重放弹窗页眉底栏。
+            en: "Settings sidebar and sheet ergonomics: Widened the Settings sidebar (220–260 pt) to stop title truncation, flattened embedded About license rows, and pinned headers/footers on cloud sync, import, and replay sheets."
+          - zh: 表格与滚动背景融合：为代理节点盘点表、进程选择器与编辑列表补充隐藏系统底色，并为代理策略组标签条增加柔和横向边缘渐变及小窗单行稳态保护。
+            en: "Unified table and scroll surfaces: Applied .scrollContentBackground(.hidden) across tables/lists, added soft horizontal scroll edge polish on proxy group tabs, and locked action controls to single-line layout."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复菜单栏节点选择器整面蓝色焦点框：为 MenuNodeSelectorPane 添加 .focusEffectDisabled() 并延迟焦点至列表就绪后，同步清除连接时长列关闭按钮焦点框与多余材质叠层。
+            en: "Fix unintended blue focus ring in MenuNodeSelectorPane: Added .focusEffectDisabled() and deferred focus assignment until member ordering completes; removed focus/material leaks on ConnectionDurationColumnCell."
+          - zh: 修复连接页小窗内存文本与 Outlet 重叠：修正 AetherSessionOptionalSlotLayout 收起返回零宽高并为调用处加上 .clipped()，补充 AetherMemoryStripLayout 三行回退及开关 labelsVisibility 适配。
+            en: "Fix SessionBar memory overlap at 780x560: Updated AetherSessionOptionalSlotLayout to collapse cleanly with .clipped(), added a 3-row fallback in AetherMemoryStripLayout, and respected @Environment(\\.labelsVisibility) in AetherRowToggleStyle."
+          - zh: 修复全局多处 .menuStyle(.borderlessButton) 按钮坍缩：清理配置文件行操作、添加应用、DNS 创建规则及许可菜单的 borderlessButton 样式，恢复统一胶囊边框视觉并补全 29 项 TDD 守卫。
+            en: "Fix collapsed borderless menus across Profiles, Rules, DNS, and Licenses: Replaced .menuStyle(.borderlessButton) with bordered button styling across 6 controls and enforced 29 UI audit TDD guards."
   - version: "3.4.1"
     build: "2026113003"
     date: 2026-11-30
