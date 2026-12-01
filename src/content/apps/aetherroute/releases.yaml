@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.4.3"
+    build: "2026120102"
+    date: 2026-12-01
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.4.3/AetherRoute-3.4.3-build-2026120102-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.4.3
+    sha256: de19f66c40f83a31b358f4b35d4ae73751297e897f70419096e934702f0524ac
+    sparkle:
+      edSignature: dbripN28Ti1TKzk+EwVj/GvziUIw/y7Cf3Ih75vD2dfK7JYhAqenoQKtyGHiKTQUbTVzBXkR1TLA0+4jZ4LoDw==
+      length: 36338147
+    summary:
+      zh: 修复高负载持续上传/下载时后台路由健康检查误触发「正在恢复」与 21 秒空转探测的问题，补充双向活跃流量感知与健康退避解耦，并保留切网瞬时自愈与 54/54 生命周期回归全绿。
+      en: Fixed false 'Recovering' status alerts during heavy sustained uploads by tracking active bidirectional data-plane traffic, decoupling route-health backoff from 1s speed telemetry, raising routine probe timeouts, and eliminating the 21s redundant retry loop.
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 活跃双向流量感知：新增 DataPlaneTrafficHealthTracker，在隧道正活跃转发双向流量且无近期切网时跳过或容忍拥塞探测超时，避免高速上传期间误报中断。
+            en: "Active bidirectional traffic awareness: Added DataPlaneTrafficHealthTracker so background health checks skip or forgive congestion-induced probe timeouts while connections actively forward traffic."
+          - zh: 健康退避与实时网速解耦：开启菜单栏实时网速时健康检查仍可在连续稳定后从 10s 退避至 60s，切网或异常时立即复位，降低后台探测开销。
+            en: "Decoupled health backoff from 1s telemetry: Route health checks now back off cleanly up to 60s across healthy streaks even while menu bar real-time speed polling is enabled."
+          - zh: 准确区分连接态与断线恢复态：TUN 保持连通时顶部盾牌与紧凑状态栏继续显示绿色「已连接」及连接时长，仅真实断线重连显示橙色「正在恢复」。
+            en: "Clear connected vs. recovering UI semantics: Kept the green Connected shield and session timer active during background automatic route checks instead of displaying an alarming Recovering banner."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: "放宽探测超时并消除 21 秒空转循环：activeRouteProbeTimeoutMilliseconds 提升至 6000 ms，常规检测改用 unifiedDelay: false 单次往返且上限收口为 3 次，子组重扫不可用时立即退出。"
+            en: "Eliminated 21s redundant probe loop & tightened congestion timeouts: Increased routine probe timeout to 6000 ms, switched to single-RTT probes (unifiedDelay: false), capped attempts to 3, and bailed out immediately when child rescans fail."
+          - zh: 修正失败阈值与测速联动清理：连续 2 轮失败才激活恢复标志，手动/菜单测速成功后立即清除对应组及委托父组的恢复计数。
+            en: "Fixed failure threshold & latency test sync: Enforced the 2-failure threshold before flagging recovery and cleared stale parent/child recovery counts once manual latency checks succeed."
   - version: "3.4.2"
     build: "2026120101"
     date: 2026-12-01
