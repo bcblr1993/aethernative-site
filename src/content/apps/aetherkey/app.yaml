@@ -73,8 +73,8 @@
     }
   },
   "notice": {
-    "zh": "3.0.0「全场景无界输入」大版本更新：建立 10 类宿主兼容画像（Cocoa、Office/WPS/Numbers、浏览器与 Electron/微信/飞书/Notion/Figma、终端与编辑器、Java/JetBrains、Spotlight/Raycast/Alfred 系统浮层、远程桌面与虚拟机、自绘/安全密码框），修复 commitComposition 崩溃与多处漏字/串扰 Bug，并补全 135 项全场景与 700 步 Fuzz 压测验证。",
-    "en": "AetherKey 3.0.0 introduces Universal Host Compatibility across 10 host categories (Cocoa, Office/WPS/Numbers, browsers/Electron/IM, terminals/editors, JetBrains IDEs, system overlays, remote desktop/VMs, and custom toolkits/secure input), fixes commitComposition crashes and session leaks, and adds 19 new compatibility and 700-step fuzz tests (135 total passing)."
+    "zh": "3.0.1 紧急修复更新：彻底修复 3.0.0 冷启动首次失焦调用 SmartPunctuation.resetState() 持锁访问惰性单例导致的主线程自死锁与桌面卡死问题；优化候选框与工具箱按需懒创建守卫，并补全冷启动独立子进程与并发压测回归（全量 137 项测试通过），完整保留 3.0.0 全场景兼容能力。",
+    "en": "AetherKey 3.0.1 hotfix resolves a cold-start main-thread deadlock in SmartPunctuation.resetState() during initial focus deactivation, adds lazy zero-overhead panel dismissal guards, and adds cold-start subprocess + multi-threaded stress regression tests (137/137 tests passing) while preserving all 3.0.0 Universal Host Compatibility features."
   },
   "gallery": [
     {

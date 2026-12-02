@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.0.1",
+      "build": "2026120203",
+      "date": "2026-12-02",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.0.1/AetherKey-3.0.1-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.0.1",
+      "sha256": "6997526f5641c405c350ab14772495d0746121a0b906642d134592f1c6a1f981",
+      "badge": {
+        "zh": "紧急稳定性修复 · 消除冷启动自死锁 · 137 项全量验证",
+        "en": "Stability Hotfix · Cold-Start Deadlock Fix · 137 Tests Passing"
+      },
+      "summary": {
+        "zh": "3.0.1 紧急稳定性修复版本：彻底修复 3.0.0 冷启动首次应用切换或失焦时 SmartPunctuation.resetState() 持锁触发惰性单例初始化引发的主线程自死锁及整机卡死问题；优化候选与工具箱面板懒创建守卫，并新增冷启动子进程与 8 线程并发压测回归（全量 137 项测试通过）。",
+        "en": "AetherKey 3.0.1 eliminates a critical cold-start main-thread deadlock in SmartPunctuation.resetState() when deactivating focus before the shared singleton was initialized, optimizes lazy panel holder dismissal guards, and adds cold-start subprocess & 8-thread concurrency regression tests (137/137 passing)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "彻底修复冷启动失焦自死锁与面板懒加载守卫",
+            "en": "Fixed Cold-Start Focus-Deactivation Deadlock & Lazy Panel Guards"
+          },
+          "items": [
+            {
+              "zh": "在 SmartPunctuation 中改用构造期固化的 isSharedInstance 标记替代锁内访问 Self.shared，彻底消除冷启动首次 deactivateServer(_:) 触发 dispatch_once 重入非递归 NSLock 的主线程自死锁风险。",
+              "en": "Replaced lock-guarded Self.shared identity checks in SmartPunctuation.resetState() with an immutable isSharedInstance flag so cold-start deactivateServer(_:) never re-enters globalResetLock via dispatch_once."
+            },
+            {
+              "zh": "将 CandidatePanelHolder 与 ToolboxPanelHolder 改为按需懒创建并通过 isPanelVisible / dismissIfCreated() 避免冷启动首轮事件无谓构造 SwiftUI 面板；新增独立子进程冷启动探测与 8 线程并发压测（全量 137 项测试零失败）。",
+              "en": "Converted CandidatePanelHolder and ToolboxPanelHolder to lazy creation with isPanelVisible/dismissIfCreated() guards, and added a dedicated cold-start subprocess probe plus an 8-thread concurrency stress test (137/137 passing)."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "p1WHnwL/6/XDcUL/jiLMKA9FymqsIHiG6tAj0j+2ogbhGs4AxNg8J/dgP88aKFT2Z1oHiZkCEJipnALHGOvEAg==",
+        "length": 10608046,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.0.1/AetherKey-3.0.1-update.zip"
+      }
+    },
+    {
       "version": "3.0.0",
       "build": "2026120202",
       "date": "2026-12-02",
