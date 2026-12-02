@@ -1,5 +1,32 @@
 # AetherFilm 版本记录
 releases:
+  - version: "1.0.0"
+    build: "10"
+    date: 2026-12-02
+    channel: stable
+    download: https://github.com/bcblr1993/AetherFilm/releases/download/v1.0.0/AetherFilm-1.0.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherFilm/releases/tag/v1.0.0
+    sha256: b7402287ef7974aa014eb9d93a38e674f60236cb5c35e34219480fdb2b3c2113
+    summary:
+      zh: 首个正式主版本发布：全新 Liquid Glass 影院级界面、统一 SMB / WebDAV NAS 向导与共享自动发现、自适应预读流式播放与中文字幕自动转码。
+      en: "First major release: redesigned Liquid Glass cinema UI, unified SMB & WebDAV NAS wizard with guest share discovery, adaptive read-ahead streaming, and automatic Chinese subtitle encoding normalization."
+    notes:
+      - title:
+          zh: 影院级原生界面
+          en: Cinema Native Interface
+        items:
+          - zh: 全新 Liquid Glass 视觉体系，新增首页「接着看」剧照架与 16:9 海报卡片网格 / 列表一键切换。
+            en: Redesigned Liquid Glass design system with Continue Watching shelf and 16:9 poster grid / list toggle.
+          - zh: 新增 NAS 路径面包屑导航、全屏沉浸播放 HUD、手势调节、分段式播放设置与播放队列弹窗。
+            en: Added NAS path breadcrumbs, immersive player HUD, gesture controls, segmented inspector, and episode queue popover.
+      - title:
+          zh: 主流 NAS 与播放重构
+          en: Mainstream NAS & Playback Engine
+        items:
+          - zh: 统一 SMB2/SMB3 与 WebDAV 连接向导，支持主流 NAS 预设、智能地址解析、访客共享自动发现与非破坏性连接测速。
+            en: Unified SMB2/SMB3 and WebDAV wizard with mainstream NAS presets, smart URL parsing, guest share discovery, and non-destructive latency test.
+          - zh: 升级自适应分块预读流式传输与 WebDAV 有界流，新增 GB18030 / Big5 / UTF-16 外挂字幕自动 UTF-8 转码。
+            en: Upgraded adaptive read-ahead streaming and bounded WebDAV reads, plus automatic UTF-8 normalization for GB18030 / Big5 / UTF-16 subtitles.
   - version: 0.1.0
     build: "1"
     date: 2026-10-06

@@ -16,8 +16,8 @@ tagline:
   zh: 轻一点的私人影院，流式播放你的本地与 NAS 视频
   en: A native personal video player streaming your local and NAS media
 summary:
-  zh: "在 Apple 芯片 Mac 播放本地视频与 SMB NAS 影片，支持 H.264 / HEVC 硬件解码、音轨和字幕选择、进度记忆。当前正式版为 0.1.0。"
-  en: "Play local videos and SMB NAS media on Apple silicon Mac, with H.264 / HEVC hardware decoding, audio and subtitle selection, and saved progress. The current formal release is 0.1.0."
+  zh: "在 Apple 芯片 Mac 播放本地视频与 SMB / WebDAV NAS 影片，支持 H.264 / HEVC 硬件解码、智能字幕转码、音轨选择与进度记忆。当前正式版为 1.0.0。"
+  en: "Play local videos and SMB / WebDAV NAS media on Apple silicon Mac, with H.264 / HEVC hardware decoding, smart subtitle normalization, audio selection, and saved progress. The current formal release is 1.0.0."
 platforms:
   - id: mac
     status: available
@@ -59,8 +59,8 @@ hero:
     zh: Apple M 系列芯片 Mac · macOS 26.0+
     en: Apple M-series Mac · macOS 26.0+
 notice:
-  zh: "Mac 正式下载版本为 0.1.0；仓库中的媒体组件包不是可安装的 AetherFilm 应用。"
-  en: "The formal Mac download is version 0.1.0. Media-component packages in the repository are not installable AetherFilm apps."
+  zh: "Mac 正式下载版本为 1.0.0；仓库中的媒体组件包不是可安装的 AetherFilm 应用。"
+  en: "The formal Mac download is version 1.0.0. Media-component packages in the repository are not installable AetherFilm apps."
 features:
   eyebrow:
     zh: 核心功能
@@ -139,14 +139,14 @@ faq:
         zh: 当前可以下载哪个版本？
         en: Which version can I download now?
       a:
-        zh: macOS 当前公开版本为 v0.1.0，适用于 Apple 芯片 Mac 和 macOS 26.0 及以上。iPhone / iPad 版本尚未公开分发。
-        en: The current public macOS release is v0.1.0, for Apple silicon Macs running macOS 26.0 or later. The iPhone and iPad version is not publicly distributed yet.
+        zh: macOS 当前公开正式版本为 v1.0.0，适用于 Apple 芯片 Mac 和 macOS 26.0 及以上。iPhone / iPad 版本已完成同步构建与模拟器回归，真机分发准备中。
+        en: The current public macOS release is v1.0.0, for Apple silicon Macs running macOS 26.0 or later. The iPhone and iPad version is built and simulator-tested alongside macOS, with public device distribution pending.
     - q:
-        zh: 新版图标和 NAS 优化什么时候提供？
-        en: When will the new icon and NAS improvements be available?
+        zh: v1.0.0 带来了哪些核心升级？
+        en: What is new in v1.0.0?
       a:
-        zh: 官网已采用选定的蓝紫玻璃 A 新图标。v0.1.1 候选包含 NAS 常用目录、上次目录与视频行恢复、自动连播开关，以及播放跳转与暂停恢复优化。macOS 候选安装包已完成签名和公证，完整使用体验仍在验收，尚未公开下载；正式发布后会更新版本记录和下载入口。
-        en: The website uses the selected blue and violet glass A icon. The v0.1.1 candidate adds NAS folder shortcuts, last-folder and video-row restoration, an auto-play toggle, and improvements to seeking and resuming from pause. The macOS candidate has been signed and notarized, while full usage acceptance is still in progress. It is not available for public download; release notes and downloads will be updated after publication.
+        zh: v1.0.0 全面升级为全新原生 Liquid Glass 影院级界面（首页接着看剧照架、16:9 海报网格、NAS 面包屑导航、沉浸式播放 HUD 与队列弹窗），新增统一 SMB / WebDAV NAS 连接向导（主流 NAS 预设、智能地址解析、访客共享自动发现与延迟测试）、自适应分块流式预读及外挂中文字幕自动编码转码。
+        en: v1.0.0 introduces a redesigned native Liquid Glass cinema interface (Continue Watching shelf, 16:9 poster grid, NAS breadcrumbs, immersive player HUD & queue popover), a unified SMB & WebDAV NAS wizard (mainstream NAS presets, smart URL parsing, guest share auto-discovery & latency test), adaptive streaming read-ahead, and automatic Chinese subtitle encoding normalization.
 cta:
   title:
     zh: 开启轻量顺畅的观影体验。
