@@ -1,6 +1,63 @@
 {
   "releases": [
     {
+      "version": "3.0.0",
+      "build": "2026120202",
+      "date": "2026-12-02",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.0.0/AetherKey-3.0.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.0.0",
+      "sha256": "d9b3a1ffd3332148fb49248287e55506e5a94137f6a0a993a3687e61876b04d8",
+      "badge": {
+        "zh": "全场景无界输入 · 10 类宿主画像 · 135 项全场景与 Fuzz 压测",
+        "en": "Universal Input · 10 Host Profiles · 135 Tests & 700-Step Fuzz"
+      },
+      "summary": {
+        "zh": "3.0.0「全场景无界输入」大版本更新：构建 10 类声明式宿主兼容画像，实现多控制器会话隔离、安全密码框自动透传、零漏键组合管线、零高度光标归一化与系统浮层层级抬升，修复 commitComposition 调用非正式协议 super 崩溃与混排吞字 Bug，并通过 135 项全场景模拟与 700 步 Fuzz 不变量验证。",
+        "en": "AetherKey 3.0.0 delivers Universal Host Compatibility via 10 declarative host profiles, per-controller punctuation and active-panel isolation, Secure Event Input pass-through, zero-leakage key handling (Numpad, Option/Meta, PUA function keys, inputText/didCommand/mouseDown parity), universal caret fallback with elevated overlay levels, and 135 passing tests including a 700-step deterministic fuzz suite."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "10 类宿主兼容画像与全场景光标/层级适配",
+            "en": "10-Category Host Compatibility Profiles & Universal Caret/Overlay Support"
+          },
+          "items": [
+            {
+              "zh": "在 ContextDetector 新增 HostCategory（10 类）与 HostCompatibilityProfile，覆盖 Native Cocoa、Office/WPS/Numbers、浏览器与 Electron/微信/飞书/钉钉/Slack/Notion/Figma、终端与代码编辑器（含 Antigravity）、Java/JetBrains IDEs、Spotlight/Raycast/Alfred 系统浮层、远程桌面/虚拟机及自定义自绘宿主。",
+              "en": "Added 10 HostCategory profiles and HostCompatibilityProfile in ContextDetector covering Cocoa, spreadsheets/office suites, browsers/Electron/IM, terminals/editors, JetBrains IDEs (without triggering terminal auto-English), system overlays, remote desktop/VMs, and custom toolkits."
+            },
+            {
+              "zh": "新增 CandidateCaretGeometry.normalizedCaretRect 归一化 Electron/Java/Terminal/Canvas 的零高度光标矩形；queryHostCaretRect 兜底查询 firstRect({0,0}) 并支持 0.02s/0.08s 异步重锚；系统浮层自动抬升候选框/工具箱/HUD 层级并强制前置。",
+              "en": "Added CandidateCaretGeometry.normalizedCaretRect for zero-height carets, universal firstRect({0,0}) fallback with 0.02s/0.08s async re-anchoring, and elevated window levels with forced re-ordering for system overlays."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "多控制器隔离、关键崩溃修复与零漏键管线",
+            "en": "Session Isolation, Crash Fixes & Zero-Leakage Composition Pipeline"
+          },
+          "items": [
+            {
+              "zh": "移除 commitComposition(_:) 中对非正式协议 super.commitComposition 的调用以彻底消除失焦提交崩溃，并改为循环排空长句分段；SmartPunctuation 支持控制器实例级隔离与全局重置代际同步，共享面板增加 currentActive 所有权守卫，接入 IsSecureEventInputEnabled() 保护密码输入框。",
+              "en": "Fixed the NSInvalidArgumentException crash in commitComposition(_:) and drained multi-syllable partial compositions completely; isolated per-controller SmartPunctuation state, guarded shared panels by active controller ownership, and added Secure Event Input pass-through."
+            },
+            {
+              "zh": "补全 inputText / didCommand 全功能对等与 mouseDown(onCharacterIndex:) 光标定位，修复 \"a好\" 混合串吞字与 EnglishMix 大小写重复候选 Bug，精确分流 Option/Meta 快捷键、小键盘及 0xF700–0xF8FF 功能键；新增 19 项宿主模拟与 700 步确定性 Fuzz 测试（共 135 项全绿）。",
+              "en": "Added full inputText/didCommand parity, mouseDown caret positioning, mixed-string 'a好' fix, EnglishMix casing deduplication, Option/Meta/Numpad/PUA function-key handling, and 19 new compatibility + 700-step fuzz tests (135/135 passing)."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "JolaIelEmSBvuIb8YBLh9Aj25StRc4IazwUB/jdQ3N3Mx2U/vpghxkZMjTUTbroiJH82LNkQV/AdGRmRAf+mBA==",
+        "length": 10606448,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.0.0/AetherKey-3.0.0-update.zip"
+      }
+    },
+    {
       "version": "2.0.5",
       "build": "2026120201",
       "date": "2026-12-02",
