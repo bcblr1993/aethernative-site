@@ -73,8 +73,8 @@
     }
   },
   "notice": {
-    "zh": "2.0.4 稳定更新：彻底移除顶部菜单栏独立图标，全部菜单与「立即同步词库与常用语」原生并入系统输入法下拉列表；升级、覆写重装与手动刷新停用破坏性 TISDisableInputSource 周期，配合 2.0.3「动感流线 A」矢量 menubar.pdf 图标带来完整原生体验。",
-    "en": "AetherKey 2.0.4 removes its standalone menu bar icon and merges all actions (including Sync Now) directly into the native macOS Input Menu dropdown, eliminates destructive TISDisableInputSource cycling on upgrades and repairs, and keeps the Kinetic Ribbon A vector badge."
+    "zh": "2.0.5 稳定更新：重点修复 Microsoft Excel / Office / WPS 等应用中选字上屏被吞、无法输入的问题，以及通过 ToDesk、向日葵、Apple 屏幕共享、VNC 等远程桌面连入本机后无法打字、选词或切换中英文的兼容问题。",
+    "en": "AetherKey 2.0.5 fixes text commit drops in Microsoft Excel, Office, and WPS apps, and adds full compatibility for remote desktop connections (Screen Sharing, VNC, ToDesk, Sunlogin, RustDesk, Jump Desktop) including zero-keyCode Unicode input, keybinding commands, and remote Shift/CapsLock toggles."
   },
   "gallery": [
     {

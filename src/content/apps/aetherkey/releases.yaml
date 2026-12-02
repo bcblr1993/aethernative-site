@@ -1,6 +1,63 @@
 {
   "releases": [
     {
+      "version": "2.0.5",
+      "build": "2026120201",
+      "date": "2026-12-02",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v2.0.5/AetherKey-2.0.5-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v2.0.5",
+      "sha256": "1590f72d5feb924d11c79c6b7f631a1027803434bf56b3e38b06a8a352b6d190",
+      "badge": {
+        "zh": "修复 Excel / Office 输入 · 修复远程桌面输入 · 全应用兼容",
+        "en": "Excel & Office Input Fix · Remote Desktop Support · All-App Compatibility"
+      },
+      "summary": {
+        "zh": "2.0.5 兼容修复更新：遵循 IMK 协议原子替换预编辑文本并补齐 TSM 属性与 Office/WPS 宿主选区保护，彻底解决 Microsoft Excel（含单元格就绪态直接打字）与 WPS 等应用中选字上屏被吞的问题；同时全面兼容 ToDesk、向日葵、屏幕共享、VNC 等远程桌面连入本机时的键码与状态切换。",
+        "en": "Fixes dropped commits in Microsoft Excel, Word, PowerPoint, and WPS Office by following atomic IMK insertText replacement, sending TSM-marked attributed preedit text, and bypassing unsafe surrounding-text queries; adds full remote-desktop compatibility for zero-keyCode Unicode events, empty-character keyCodes, didCommand selectors, and remote Shift/CapsLock toggles."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "修复 Microsoft Excel 及 Office / WPS 等应用无法输入的问题",
+            "en": "Fixed dropped text commits in Microsoft Excel, Office, and WPS"
+          },
+          "items": [
+            {
+              "zh": "移除 insertText 上屏前多余的 setMarkedText(\"\") 清空调用，避免 Excel 单元格在就绪态打字时退出临时编辑并丢弃上屏汉字。",
+              "en": "Removed the redundant pre-commit setMarkedText(\"\") call before insertText so Excel Ready-mode cells do not exit edit mode and drop committed text."
+            },
+            {
+              "zh": "setMarkedText 改传带 kTSMHiliteSelectedRawText 标记与下划线的 NSAttributedString，并针对 Excel / Word / PowerPoint / WPS 跳过同步 selectedRange() 与 attributedSubstring(from:) 查询，同时将首次光标测量延后至 setMarkedText 之后。",
+              "en": "Send TSM-marked NSAttributedString preedit text, skip unsafe selectedRange()/attributedSubstring(from:) queries on Office and WPS hosts, defer initial caret rect lookup until after setMarkedText, and fall back resolveClient to self.client()."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "修复远程桌面连入本机后无法使用输入法的问题",
+            "en": "Fixed input and mode switching over macOS remote desktop sessions"
+          },
+          "items": [
+            {
+              "zh": "全面兼容 ToDesk、向日葵、Apple 屏幕共享、VNC、RustDesk、Jump Desktop 等远程工具注入的 keyCode == 0 Unicode 事件与空 characters 纯键码事件，覆盖打字、退格、Esc、Tab、方向键及翻页。",
+              "en": "Normalized keyCode == 0 Unicode-injected events and empty-character keyCode-only events across typing, editing, navigation, and paging."
+            },
+            {
+              "zh": "实现 didCommand(by:client:) 回调并保护非 ASCII 直注不污染编码；优化远程同帧 0ms Shift 单击、CapsLock 开启态下 Shift 切换及 keyCode == 0 的 CapsLock 切换。",
+              "en": "Implemented didCommand(by:client:), committed active buffers cleanly before non-ASCII passthrough, and hardened remote Shift and CapsLock flagsChanged mode toggling."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "X5DYzTUgjpAq1b3obd1aiaEUZE9kVOIOxpE5prp81fTaPRUuqgxg+CeEfcpIPonKqKEmLsn8zTorFCGoI6ROCA==",
+        "length": 10578841,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v2.0.5/AetherKey-2.0.5-update.zip"
+      }
+    },
+    {
       "version": "2.0.4",
       "build": "2026112404",
       "date": "2026-11-24",
