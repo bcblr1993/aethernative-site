@@ -1,5 +1,35 @@
 # AetherSwitch 版本记录
 releases:
+  - version: "2.0.0"
+    build: "2026120201"
+    date: 2026-12-02
+    channel: stable
+    download: https://github.com/bcblr1993/AetherSwitch/releases/download/v2.0.0/AetherSwitch-2.0.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherSwitch/releases/tag/v2.0.0
+    sha256: 65b268950357d85029bbfcb1a7e76a02fc531a558a2598adcbe282d7ff3b8b26
+    sparkle:
+      edSignature: /NjrpP0EAJYq59OGtG/I/i7pVniJT2RLkl6HM4rkqX1FtCHMQHt4fzMKwTAEmkmUQE+6lj9/6aeW+j6j6bxgAQ==
+      length: 3626133
+    summary:
+      zh: 全面内核安全与并发加固、完整中英双语本地化、AppIntents 快捷指令集成与多屏亮度抽屉重构
+      en: Kernel & concurrency hardening, full bilingual L10n, native AppIntents, and multi-display brightness drawer overhaul
+    notes:
+      - title:
+          zh: 核心与可靠性修复
+          en: Core & Reliability Fixes
+        items:
+          - zh: 修复多部件蓝牙外设电量去重、电源监听并发安全、Finder 重启等待、墙壁时钟定时常亮与睡眠唤醒重排
+            en: Fixed multi-part Bluetooth accessory battery deduplication, power source listener concurrency, Finder restart sync, and wall-time Keep Awake rescheduling
+          - zh: 修复多屏亮度渐变并发覆盖、DPMS 伽马曲线保留、IOReport 微焦换算、默认开启低电量（≤ 20%）自动释放及硬件句柄释放
+            en: Fixed smooth-fade brightness concurrency overwrites, DPMS gamma LUT preservation, IOReport μj scaling, default low-battery auto-release, and hardware handle cleanup
+      - title:
+          zh: 体验、本地化与构建门禁
+          en: UX, Localization & Quality Gates
+        items:
+          - zh: 全面补全中英双语本地化、InfoPlist 权限说明与 Metadata.appintents 快捷指令元数据打包校验
+            en: Completed full bilingual Chinese/English localization, InfoPlist strings, and validated AppIntents metadata bundling
+          - zh: 多屏亮度抽屉支持滚动防裁切，修复 253pt–270pt 文本截断与 CoW 内存峰值，补全主菜单快捷键与无损 PNG 图标优化
+            en: Added scrollable multi-display brightness drawer, zero-truncation responsive layout, CoW memory optimizations, main menu shortcuts, and lossless PNG icon optimization
   - version: "1.12.1"
     build: "2026112402"
     date: 2026-11-24
