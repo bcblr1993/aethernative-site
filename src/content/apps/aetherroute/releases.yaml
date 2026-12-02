@@ -1,6 +1,44 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.5.0"
+    build: "2026120202"
+    date: 2026-12-02
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.0/AetherRoute-3.5.0-build-2026120202-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.5.0
+    sha256: b414e4603728a8b51a51a6197b97eafdef69218b3aa7067dfd9cd33d045b78ce
+    sparkle:
+      edSignature: SIkY5BIvycAGjew7v1qujQ57laYTw7aH/KKyfOExw5dKSE8V8RJhbj/en4lcUNSUOgppzp5Oo592xU93JumvBA==
+      length: 36389818
+    summary:
+      zh: macOS 原生旗舰视觉重塑：新增全链路 41 款自定义菜单栏图标光学联动与概览响应式双栏 Bento 仪表盘，开放画布代理页与 344pt 控制中心风格弹窗全面去噪提效，全量切页 p95 较 v3.4.3 再降 18–20 ms（代理页提速 35%–40%）。
+      en: "Native macOS flagship UI redesign: introduces full-chain 41-icon custom menu bar sync with optical calibration, a responsive two-column Overview Bento dashboard with hoverable area-gradient traffic charts, a flat open-canvas Proxies page, and a slim 344pt Control Center popover—while cutting overall p95 page-switch latency by 18–20 ms (Proxies 35%–40% faster)."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 全链路自定义菜单栏图标联动：新增「应用内图标跟随菜单栏图标」设置开关（默认开启），41 款光学缩放校准的 SF Symbols 同步驱动侧边栏品牌徽章、概览状态徽章与菜单栏弹窗，并为恢复中与失败状态配备独立右下角微徽章角标。
+            en: "Full-chain custom menu bar icon sync: Added the 'Sync In-App Icons with Menu Bar Icon' setting (on by default) applying all 41 optically calibrated SF Symbols across the sidebar badge, overview medallion, and menu bar popover, with distinct bottom-trailing corner badges for recovering and failed states."
+          - zh: 概览页响应式双栏 Bento 仪表盘与渐变面积流量图：顶部状态栏收敛为单行横向控制条，宽屏自动呈现 42/58 双栏 Bento 网格、纯 SwiftUI Path 青紫渐变面积实时流量图（支持悬停十字准星与读数胶囊）以及并排线路检查与出口/AI 可用性卡片。
+            en: "Responsive Overview Bento dashboard and area-gradient traffic chart: Consolidated the connection hero into a single-row strip and introduced a 42/58 two-column Bento grid with pure SwiftUI Path cyan/purple area-gradient traffic charts, hover crosshair inspection, and side-by-side Route Check and Egress/AI cards."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 克制单色侧边栏与微色阶行图标：全面移除高饱和彩虹导航方块，升级为单色层级侧边栏符号与克制浅底行图标，所有动效严格遵循系统「减弱动态效果」。
+            en: "Restrained monochrome sidebar and subtle row icons: Replaced saturated rainbow sidebar and popover tiles with monochrome hierarchical sidebar symbols and subtle tinted row icons, strictly respecting macOS Reduce Motion."
+          - zh: 代理页开放画布与高信号节点卡片：去除外层大块空面板与重复分组标题，合并紧凑工具栏，并将节点卡片胶囊堆砌重构为地区码、单行名称、极简中点元数据与语义延迟圆点的双行排版。
+            en: "Open-canvas Proxies page and high-signal node cards: Removed the outer panel box and duplicated group headers, unified the utility toolbar, and replaced pill soup with crisp two-row typography and semantic latency dots."
+          - zh: 344pt 控制中心风格紧凑弹窗与切页性能大幅提升：菜单栏弹窗与置顶浮动面板收窄至 344pt 并升级纯 Path 面积火花线；引入 Bento 布局缓存与无 Canvas 纹理渲染后，全量切页 p95 降至 155.7–157.8 ms，代理页提速 35%–40%。
+            en: "Slim 344pt Control Center popover and faster page switches: Slimmed the menu bar popover and detached panel to 344pt with pure Path area sparklines; Bento layout caching and zero-Canvas chart rendering reduced overall p95 switch latency to 155.7–157.8 ms and sped up Proxies by 35%–40%."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 完善关键控件无障碍语义描述：为侧边栏版本按钮补齐本地化版本标签，并为 41 图标选择器网格与选中态策略组标签补充无障碍容器描述，通过无头虚拟机无障碍审计。
+            en: "Improved accessibility descriptions: Added a localized human-readable version label for the sidebar version button and container accessibility labels for the 41-icon picker grid and active proxy group tab."
   - version: "3.4.3"
     build: "2026120102"
     date: 2026-12-01
