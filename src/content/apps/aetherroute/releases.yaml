@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.5.2"
+    build: "2026120302"
+    date: 2026-12-03
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.2/AetherRoute-3.5.2-build-2026120302-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.5.2
+    sha256: 799c3703e8262762df3b36058955dbc86ec198d102e22801f9bdb9d9a0293226
+    sparkle:
+      edSignature: k5pK4/e7ez9fgn3/XeHrSh2fWyMIcoXw7fH9MR4s3Q1ywPLLnrH3QKGjD0vck/m1RC+rAyhUGaZZchcd9QetCQ==
+      length: 36425357
+    summary:
+      zh: 全面重塑「代理」与「配置」双核心页面的视觉秩序与工具栏交互精度：代理页新增一体化内嵌策略组停靠栏、分段式辅助工具栏、悬浮切换配置文件弹窗与清晰的子组下钻层级；配置页改用轻盈线性图标、标题栏内联搜索与独立圆角卡片，信息扫读更轻快直观。
+      en: "Refines the visual hierarchy and toolbar ergonomics across Proxies and Profiles: Proxies gains a unified inset group dock, segmented utility cluster, floating Profile Switcher popover with quota details, and cleaner subgroup drilldown pills; Profiles transitions to subtle row icons, inline header search, individual rounded cards, and a compact empty providers bar."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 代理页策略组停靠栏与分段式工具栏重构：将策略组标签与新建分组 + 按钮收拢至圆角内嵌停靠轨道，选中组改用轻量状态圆点与立体表面区分；将选择、排序、视图切换与定位整合进统一分段胶囊，并将「测试延迟」升级为主强调按钮。
+            en: "Unified Proxies group dock and segmented toolbar: Tucked group tabs and the + button inside a cohesive rounded inset rail with subtle status dots and elevated active tabs, grouped secondary utility actions into one segmented cluster, and styled Test latency with prominent accent emphasis."
+          - zh: 工具栏「配置切换器」原生悬浮弹窗：将代理页顶部配置切换器升级为原生悬浮 Popover，直接展示各订阅剩余流量额度、节点数与来源，并在底部并排提供「管理配置…」与一键「全部更新」操作。
+            en: "Floating toolbar Profile Switcher popover: Upgraded the Proxies toolbar Profile Switcher to a native floating popover displaying subscription remaining quota, node counts, and side-by-side 'Manage Profiles…' and 'Update All' footer actions."
+          - zh: 策略组子卡片层级与内置出站说明优化：子策略组卡片移除右上角对勾避免与 > 碰撞，改用前置强调圆点搭配独立胶囊下钻入口，并为内置 DIRECT 与 REJECT 卡片补充「本地网络直连」与「拦截匹配流量」副标题。
+            en: "Cleaner subgroup cards and built-in outlet subtitles: Suppressed the top-right checkmark on subgroup cards so it never collides with the > drilldown pill, added a leading active dot, and added descriptive 'Local network direct' and 'Blocks matched traffic' subtitles to DIRECT and REJECT cards."
+          - zh: 配置页独立卡片化、内联搜索与克制图标体系：全局替换为轻盈 AetherSubtleRowIcon，将搜索框内联至「我的配置」标题栏右侧，每份配置呈独立圆角卡片展示且「当前」胶囊与出口摘要内联标题旁、尾侧操作单行居中对齐；空「外部规则与代理集合」收拢为紧凑单行提示条。
+            en: "Individual profile cards, inline header search, and subtle icons: Replaced saturated tiles across Profiles with AetherSubtleRowIcon, moved compact search inline into the 'My profiles' header, rendered each profile as an elevated card with inline 'Current' pill and single-row trailing actions, and collapsed empty External Rule & Proxy Providers into a compact single-row bar."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: "修复工具栏配置弹窗与策略组停靠栏辅助功能树归属：为 ProfileSwitcherMenu 内联列表补充 .accessibilityElement(children: .contain) 避免父标识符覆盖子按钮，为策略组滚动容器补充「代理组」语义标签并移除选中标签冗余手势包装，确保辅助功能审计全部通过。"
+            en: "Fixed accessibility container metadata for the toolbar popover and group dock: Added .accessibilityElement(children: .contain) to ProfileSwitcherMenu's drawer so footer and row buttons retain their identifiers, labeled the Proxies group scroll container for assistive technologies, and removed a redundant tap-gesture wrapper on selected tabs."
   - version: "3.5.1"
     build: "2026120301"
     date: 2026-12-03
