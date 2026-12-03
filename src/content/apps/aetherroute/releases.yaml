@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.5.1"
+    build: "2026120301"
+    date: 2026-12-03
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.1/AetherRoute-3.5.1-build-2026120301-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.5.1
+    sha256: 040b7ed901ba74542c0c66fab59b2ec4e809236ef86584be596a13c3c899fabe
+    sparkle:
+      edSignature: 8pwmurw0sf0tsFtYZutOxNSJML/fYM6Krn0B9P8fGlYkyL2s0wz8dFYfT4OPQOFgKqQBFJYhuy+co/mXcBiLAw==
+      length: 36407580
+    summary:
+      zh: 打磨概览页交互精度与设置窗口视觉一致性：配置与出口节点改为原生悬浮弹窗彻底消除流量卡片被拉高留白，线路检查升级为顶部状态栏原地即时校验，出口与 AI 可用性释放为 100% 全宽 1×3 与 1×4 网格，概览切页 p95 再快约 20 ms。
+      en: "Refines Overview layout precision and Settings visual consistency: Profile and Exit Node switchers now open in native floating popovers with zero Traffic card stretch, Route Check verifies the active path in place inside the hero bar, Egress & AI Availability expands to full-width 1×3 and 1×4 grids, and Overview p95 switch latency drops by ~20 ms."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 概览双栏控制台像素级对齐与信息精炼：左栏底部新增本地代理端口快捷复制栏并移除行内冗余问号按钮，右栏峰值徽章内联至顶栏并将内存条精简为单行双色读数，左右卡片自然等高、零底部黑块留白。
+            en: "Self-balanced Overview console and cleaner telemetry strip: Added a compact local proxy copy footer on the left, moved the traffic Peak badge inline into the header, and streamlined the memory strip to a single-line readout so both columns align naturally without dead space."
+          - zh: 100% 全宽「出口与 AI 可用性」卡片：释放完整横向空间，顶栏单行汇总地区码、IP 纯净度与解锁计数并持久化展开状态，顶部指标呈 1×3 并排、AI 与流媒体服务呈 1×4 四列整齐排布，彻底消除 2+1 折行。
+            en: "Full-width Egress & AI Availability card: Expanded across 100% of Overview width with persisted collapse state, single-row header summary pills, a 1×3 top metrics row, and clean 1×4 AI and Streaming service grids with zero 2+1 orphan wrapping."
+          - zh: 完整诊断直达入口与设置窗口单色图标统一：在快捷诊断展开底部新增「打开完整诊断与日志…」入口，并将设置侧边栏与「隐私承诺」行图标统一为克制单色层级符号与浅底图标；概览页切页 p95 进一步降至 129.4–129.9 ms。
+            en: "Explicit full-diagnostics link and restrained Settings icons: Added an 'Open Full Diagnostics & Logs…' action in Quick Diagnostics, unified the Settings sidebar and Privacy view with monochrome sidebar symbols and subtle row icons, and lowered Overview p95 switch latency to 129.4–129.9 ms."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复展开配置或出口节点导致右栏流量卡片被拉高的问题：将概览页「配置」与「出口节点」切换升级为原生悬浮 Popover 浮层并取消双栏强制等高拉伸，展开列表时流量卡片高度变化严格为 0px。
+            en: "Fixed Overview accordion stretching the Live Traffic card: Migrated the Overview Profile and Exit Node switchers to native floating popovers with independent column heights, keeping Live Traffic height change strictly at 0px when expanded."
+          - zh: 修复点击「线路检查」意外跳转设置窗口的问题：移除独立半宽线路检查卡片，改为顶部连接状态栏胶囊原地执行活动线路探测并实时更新延迟，不再打断当前操作弹出设置窗口。
+            en: "Fixed Route Check unexpectedly opening the Settings window: Replaced the standalone half-width Route Check card with an in-place verification capsule inside the connection hero bar that probes the active route and refreshes latency without leaving Overview."
   - version: "3.5.0"
     build: "2026120202"
     date: 2026-12-02
