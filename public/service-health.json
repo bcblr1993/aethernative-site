@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-03T07:44:47.393Z",
+  "checkedAt": "2026-12-04T08:02:41.233Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.5.1",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.1/AetherRoute-3.5.1-build-2026120301-arm64.dmg",
-      "sha256": "040b7ed901ba74542c0c66fab59b2ec4e809236ef86584be596a13c3c899fabe",
-      "length": 36407580,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.1/AetherRoute-3.5.1-build-2026120301-arm64.dmg",
-      "updateLength": 36407580,
-      "edSignature": "8pwmurw0sf0tsFtYZutOxNSJML/fYM6Krn0B9P8fGlYkyL2s0wz8dFYfT4OPQOFgKqQBFJYhuy+co/mXcBiLAw==",
+      "version": "3.5.2",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.2/AetherRoute-3.5.2-build-2026120302-arm64.dmg",
+      "sha256": "799c3703e8262762df3b36058955dbc86ec198d102e22801f9bdb9d9a0293226",
+      "length": 36425357,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.2/AetherRoute-3.5.2-build-2026120302-arm64.dmg",
+      "updateLength": 36425357,
+      "edSignature": "k5pK4/e7ez9fgn3/XeHrSh2fWyMIcoXw7fH9MR4s3Q1ywPLLnrH3QKGjD0vck/m1RC+rAyhUGaZZchcd9QetCQ==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 36407580,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/8a352dd1-b486-4823-8201-762f4b36bada",
+          "bytes": 36425357,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/5dce1991-54f7-4d09-8f9a-1d1cf814b584",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "040b7ed901ba74542c0c66fab59b2ec4e809236ef86584be596a13c3c899fabe",
+          "actual": "799c3703e8262762df3b36058955dbc86ec198d102e22801f9bdb9d9a0293226",
           "message": "SHA256 一致"
         },
         {
@@ -191,26 +191,26 @@
     {
       "id": "antigravity-multiplexer",
       "name": "Aether Antigravity Multiplexer",
-      "version": "1.0.4",
-      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.4/Aether-Antigravity-Multiplexer-v1.0.4-macos-arm64.zip",
-      "sha256": "bb97d271095663faaf086f7d7a66ee748fd566d6836a4173fbde0db882150d1e",
-      "length": 3252318,
-      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.4/Aether-Antigravity-Multiplexer-v1.0.4-macos-arm64.zip",
-      "updateLength": 3252318,
-      "edSignature": "4jyNnHC9ptYkSXPkQPdl1CLL/H50p6JcrbC28SP5RY45Bh8O/teKdVTpnQYBR1niKDBzQphonHSGgWp6T0z0Cg==",
+      "version": "1.0.5",
+      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.5/Aether-Antigravity-Multiplexer-v1.0.5-macos-arm64.zip",
+      "sha256": "bbfd791f3e79ae1d65f038c85a3568f42c0eba5ae250159ad6a63d039a480395",
+      "length": 3252527,
+      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.5/Aether-Antigravity-Multiplexer-v1.0.5-macos-arm64.zip",
+      "updateLength": 3252527,
+      "edSignature": "P2ODKIpEvHjvJi7BPQIs52FJP6wy/gODRlzuu0xAhq6Y6vQ1QLegBvBmy7fyGNONPm5+uL2wsz2K4F8FBalHBg==",
       "appcast": "/apps/antigravity-multiplexer/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 3252318,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/c34eeba8-cb43-4607-a364-c4daacba2829",
+          "bytes": 3252527,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/a23fc7aa-227e-455f-9277-8c24a664e669",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "bb97d271095663faaf086f7d7a66ee748fd566d6836a4173fbde0db882150d1e",
+          "actual": "bbfd791f3e79ae1d65f038c85a3568f42c0eba5ae250159ad6a63d039a480395",
           "message": "SHA256 一致"
         },
         {
@@ -339,23 +339,23 @@
     {
       "id": "aethertransfer",
       "name": "AetherTransfer",
-      "version": "0.7.0",
-      "download": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.7.0/AetherTransfer-0.7.0-arm64.dmg",
-      "sha256": "dfd49a222aace902dbf1a336c9dc64e6574f4f550cbffac15637c73989493d64",
-      "updateDownload": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.7.0/AetherTransfer-0.7.0-arm64.dmg",
+      "version": "0.8.0",
+      "download": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.8.0/AetherTransfer-0.8.0-arm64.dmg",
+      "sha256": "67453ebb5984d02d04ef4e993aee07f70e60f89a95183ed35c3d380b1fd8ae12",
+      "updateDownload": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.8.0/AetherTransfer-0.8.0-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 11424333,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1408572433/29058db0-5843-4025-bda3-ddc8f882c390",
+          "bytes": 11840144,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1408572433/31e44590-ba0c-4b5b-aa97-18e4186a89bc",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "dfd49a222aace902dbf1a336c9dc64e6574f4f550cbffac15637c73989493d64",
+          "actual": "67453ebb5984d02d04ef4e993aee07f70e60f89a95183ed35c3d380b1fd8ae12",
           "message": "SHA256 一致"
         },
         {
