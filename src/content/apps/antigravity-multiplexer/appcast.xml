@@ -4,13 +4,27 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>1.0.5</title>
-            <pubDate>Fri, 04 Dec 2026 09:20:16 +0800</pubDate>
-            <sparkle:version>105</sparkle:version>
-            <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
+            <title>1.0.6</title>
+            <pubDate>Fri, 04 Dec 2026 22:21:03 +0800</pubDate>
+            <sparkle:version>106</sparkle:version>
+            <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v1.0.5 (Build 105) — 2026-12-04
+            <description sparkle:format="markdown"><![CDATA[## v1.0.6 (Build 106) — 2026-12-04
+
+### 🛠 核心稳定性、第二实例唤起与主账号识别重磅修复 (Stability & Compatibility Fix)
+- **修复第二个及后续分身实例点击打不开 / 无窗口的问题**：
+  - 针对官方 Antigravity 使用 Electron `BaseWindow` 作为 Hub 主窗口、同时存在隐藏 `500×500` 辅助捕获 `BrowserWindow` 的新架构，升级 `create_instance.py` 与 `upgrade_all.py` 注入补丁（`AetherPatchVersion = 2`）：通过 `_getHubWins()` 结合 `hubWindows.isAuxWindow` 过滤辅助窗口，并使用 `win` 直连 `_attachHubWindowHooks(win)` 处理非破坏性关闭与隐藏，彻底解决误命中隐藏窗口导致无法新建/恢复 Hub 窗口的问题，支持管理器内一键 `↻ 修复窗口补丁`。
+- **彻底解决管理器高 CPU 占用与界面卡死问题**：
+  - 移除 `BentoInstanceCard` 中持续触发 60–120 FPS 全树重布局的 `.repeatForever` 动画及 `GeometryReader` 动画循环；
+  - 移除后台线程不安全的 `NSAppleScript` 调用，并将 `AXUIElement` 辅助功能操作迁出主线程且增加 `AXIsProcessTrusted()` 与 `0.5s` `AXUIElementSetMessagingTimeout` 守卫；
+  - 对 `MainView` 的 `NSWorkspace` 全局应用事件按 `com.google.antigravity` / `local.antigravity.*` 过滤并与 `StatusBarController` 一起做防抖与节流处理，消除磁盘并发重扫与焦点抢占问题。
+- **修复官方主实例（MAIN 01）已登录却显示「未登录」的问题**：
+  - `AccountDetector` 新增无弹窗 macOS Keychain 属性查询（`SecItemCopyMatching` + `kSecReturnAttributes` 探测 `gemini/antigravity`，绝不触发密码弹窗）与 `credential-user-scope` 本地凭据校验，准确识别主实例登录邮箱与账号状态。
+- **持续支持官方最新 Antigravity `2.38.0`**：
+  - 完整保留 `2.38.0`（`keyring_bypass_offset: 40567552`）及 `Studio Bento` / `Dark Obsidian` / `Light Frost` 双主题工作台体验。
+
+## v1.0.5 (Build 105) — 2026-12-04
 
 ### 🚀 全面适配官方最新 Antigravity 2.38.0 Apple Silicon 版 (Official Antigravity 2.38.0 Compatibility)
 - **核心二进制与凭据隔离入口定位**：
@@ -763,10 +777,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.5/Aether-Antigravity-Multiplexer-v1.0.5-macos-arm64.zip" length="3252527" type="application/octet-stream" sparkle:edSignature="P2ODKIpEvHjvJi7BPQIs52FJP6wy/gODRlzuu0xAhq6Y6vQ1QLegBvBmy7fyGNONPm5+uL2wsz2K4F8FBalHBg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.6/Aether-Antigravity-Multiplexer-v1.0.6-macos-arm64.zip" length="3250145" type="application/octet-stream" sparkle:edSignature="29MTk7YSr1FVdd+l1hMPPHHW/9Ec2vdVKFSsWACqpaBkQq9LuGNdon1uJsW7YBZeaZqyI/u3YruZIYXTeRccAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: l1fWDQomv6iFrEGolKJDfh5bdFIdHx67FUFNE/t+azWiaPzHixIqNAQs/7aaZDtOxvF1AD7fOLbDrzGuiJnmCA==
-length: 110164
+edSignature: fZfoDl8WOFEc2pTJpoTOtclI0USKWnBvJzlCvafAAcfBkoamee0BNlZeGAoFeoiPuY1NRGn3uCWbhcAO3mEnAQ==
+length: 112130
 -->
