@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T08:00:22.811Z",
+  "checkedAt": "2026-12-05T20:40:40.684Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -43,26 +43,26 @@
     {
       "id": "notchquota",
       "name": "AetherNotchQuota",
-      "version": "0.1.38",
-      "download": "https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.1.38/AetherNotchQuota-0.1.38-macos-arm64.dmg",
-      "sha256": "dc65b7298a34c0f04c43a73e7d231b1136c584aef9eaac3d6bc07f9eed769865",
-      "length": 5539848,
-      "updateDownload": "https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.1.38/AetherNotchQuota-0.1.38-macos-arm64.dmg",
-      "updateLength": 5539848,
-      "edSignature": "8+VAvWhKLxmBQBYp4rYNC62ttdk6Kpf8Ovelynrpx7J+1H4qfR75NWNVHupuL9p3CydVhc7i7A+UfNpKMXq1BA==",
+      "version": "0.3.0",
+      "download": "https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.3.0/AetherNotchQuota-0.3.0-macos-arm64.dmg",
+      "sha256": "bb9f021e950c2e8b87e8eb4287b59d42f5ad600c06e51bb0760215d4a5d0b753",
+      "length": 6355699,
+      "updateDownload": "https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.3.0/AetherNotchQuota-0.3.0-macos-arm64.dmg",
+      "updateLength": 6355699,
+      "edSignature": "jbECIZwZoVM7sWEN89DEnbXytE2syAb6sUDCbaec1fSLiUeRkt7E9WMkTRqmI8SHjQQLUSOJzgorAgH+zOcfAA==",
       "appcast": "/apps/notchquota/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 5539848,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391592112/de2d41e4-d801-4080-964f-eb229f124193",
+          "bytes": 6355699,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391592112/1b06b36d-6fab-47a7-a659-f3121381134e",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "dc65b7298a34c0f04c43a73e7d231b1136c584aef9eaac3d6bc07f9eed769865",
+          "actual": "bb9f021e950c2e8b87e8eb4287b59d42f5ad600c06e51bb0760215d4a5d0b753",
           "message": "SHA256 一致"
         },
         {
@@ -339,23 +339,23 @@
     {
       "id": "aethertransfer",
       "name": "AetherTransfer",
-      "version": "0.8.0",
-      "download": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.8.0/AetherTransfer-0.8.0-arm64.dmg",
-      "sha256": "67453ebb5984d02d04ef4e993aee07f70e60f89a95183ed35c3d380b1fd8ae12",
-      "updateDownload": "https://github.com/bcblr1993/AetherTransfer/releases/download/v0.8.0/AetherTransfer-0.8.0-arm64.dmg",
+      "version": "1.0.0",
+      "download": "https://github.com/bcblr1993/AetherTransfer/releases/download/v1.0.0/AetherTransfer-1.0.0-arm64.dmg",
+      "sha256": "090e5be2080d8caa6d0f952156c8733b52b8b9aadc20020c89620f44d70f7aaf",
+      "updateDownload": "https://github.com/bcblr1993/AetherTransfer/releases/download/v1.0.0/AetherTransfer-1.0.0-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 11840144,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1408572433/31e44590-ba0c-4b5b-aa97-18e4186a89bc",
+          "bytes": 11815761,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1408572433/4dcfd26a-918b-4111-8c3f-c7f6606ac1f1",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "67453ebb5984d02d04ef4e993aee07f70e60f89a95183ed35c3d380b1fd8ae12",
+          "actual": "090e5be2080d8caa6d0f952156c8733b52b8b9aadc20020c89620f44d70f7aaf",
           "message": "SHA256 一致"
         },
         {
