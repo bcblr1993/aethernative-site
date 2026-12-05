@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>AetherNotchQuota</title>
         <item>
-            <title>0.1.38</title>
-            <pubDate>Thu, 26 Nov 2026 17:11:34 +0800</pubDate>
-            <sparkle:version>0.1.38</sparkle:version>
-            <sparkle:shortVersionString>0.1.38</sparkle:shortVersionString>
+            <title>0.2.0</title>
+            <pubDate>Sat, 05 Dec 2026 19:02:29 +0800</pubDate>
+            <sparkle:version>0.2.0</sparkle:version>
+            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.1.38/AetherNotchQuota-0.1.38-macos-arm64.dmg" length="5539848" type="application/octet-stream" sparkle:edSignature="8+VAvWhKLxmBQBYp4rYNC62ttdk6Kpf8Ovelynrpx7J+1H4qfR75NWNVHupuL9p3CydVhc7i7A+UfNpKMXq1BA=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/AetherNotchQuota/releases/download/v0.2.0/AetherNotchQuota-0.2.0-macos-arm64.dmg" length="6177364" type="application/octet-stream" sparkle:edSignature="21CRmzXQqA4DDXmLoIPm9WCN6QLHbBmn31BY16x6UyFcGBY3RufPmEiytKd+asu0Ipp6zz8DqF6TDIGSkRq+BQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 1IZK8QIW58wZ2B4EihSG9urdMR5eA0quhDtYyd1ZcjwqxI1EHjlwtVXro+uwuuAdBrCmOMxZwrU76rI2h/L/DQ==
-length: 1166
+edSignature: n2y8LCO0nvq/n/J5bbuz29sjSwSSYPyeFkpD4WplHLrWG8iySsouGEYl4SzUtVdqPs8si0PwY+1iyv53DWB/AQ==
+length: 1161
 -->
