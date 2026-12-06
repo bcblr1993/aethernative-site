@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-05T20:40:40.684Z",
+  "checkedAt": "2026-12-06T07:46:41.694Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.5.2",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.2/AetherRoute-3.5.2-build-2026120302-arm64.dmg",
-      "sha256": "799c3703e8262762df3b36058955dbc86ec198d102e22801f9bdb9d9a0293226",
-      "length": 36425357,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.2/AetherRoute-3.5.2-build-2026120302-arm64.dmg",
-      "updateLength": 36425357,
-      "edSignature": "k5pK4/e7ez9fgn3/XeHrSh2fWyMIcoXw7fH9MR4s3Q1ywPLLnrH3QKGjD0vck/m1RC+rAyhUGaZZchcd9QetCQ==",
+      "version": "3.5.3",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.3/AetherRoute-3.5.3-build-2026120401-arm64.dmg",
+      "sha256": "bd88c1a5f3ad061f065b6344348358b3783ec63dde354d4df32c63e20d0aa23d",
+      "length": 36780656,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.3/AetherRoute-3.5.3-build-2026120401-arm64.dmg",
+      "updateLength": 36780656,
+      "edSignature": "0kHxSUnuCobs/nlGm9xTh1SWk+nABYfhiuBTnxPW8+OteTiARMNnKiI7IQXHm+WsvU4f9LaVJ0ipxnyNJZiYAg==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 36425357,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/5dce1991-54f7-4d09-8f9a-1d1cf814b584",
+          "bytes": 36780656,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/2d8a985c-bc21-49ee-8f37-57ed1ad78b3c",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "799c3703e8262762df3b36058955dbc86ec198d102e22801f9bdb9d9a0293226",
+          "actual": "bd88c1a5f3ad061f065b6344348358b3783ec63dde354d4df32c63e20d0aa23d",
           "message": "SHA256 一致"
         },
         {
@@ -35,6 +35,37 @@
           "kind": "appcast",
           "status": "ok",
           "message": "更新源版本、下载地址和大小一致，包含对应签名字段"
+        }
+      ],
+      "failures": 0,
+      "status": "ok"
+    },
+    {
+      "id": "aethermail",
+      "name": "AetherMail",
+      "version": "1.4.1",
+      "download": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.1/AetherMail-1.4.1-arm64.dmg",
+      "sha256": "1df0f871a998af65173405f82e6392684410e09d22304284cc6fa1e3b53a9d58",
+      "updateDownload": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.1/AetherMail-1.4.1-arm64.dmg",
+      "appcast": null,
+      "checks": [
+        {
+          "kind": "package",
+          "status": "ok",
+          "bytes": 18234533,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1484342555/c1392fe7-a2e7-4a74-a70a-6d0fbd0d9bb5",
+          "message": "安装包可下载"
+        },
+        {
+          "kind": "sha256",
+          "status": "ok",
+          "actual": "1df0f871a998af65173405f82e6392684410e09d22304284cc6fa1e3b53a9d58",
+          "message": "SHA256 一致"
+        },
+        {
+          "kind": "size",
+          "status": "skipped",
+          "message": "发布记录未提供文件大小"
         }
       ],
       "failures": 0,
@@ -267,76 +298,6 @@
       "status": "ok"
     },
     {
-      "id": "aetherfilm",
-      "name": "AetherFilm",
-      "version": "1.0.0",
-      "download": "https://github.com/bcblr1993/AetherFilm/releases/download/v1.0.0/AetherFilm-1.0.0-macos-arm64.dmg",
-      "sha256": "b7402287ef7974aa014eb9d93a38e674f60236cb5c35e34219480fdb2b3c2113",
-      "updateDownload": "https://github.com/bcblr1993/AetherFilm/releases/download/v1.0.0/AetherFilm-1.0.0-macos-arm64.dmg",
-      "appcast": null,
-      "checks": [
-        {
-          "kind": "package",
-          "status": "ok",
-          "bytes": 31661716,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1402310225/ef28a803-63e6-4a5c-a816-c064a2049993",
-          "message": "安装包可下载"
-        },
-        {
-          "kind": "sha256",
-          "status": "ok",
-          "actual": "b7402287ef7974aa014eb9d93a38e674f60236cb5c35e34219480fdb2b3c2113",
-          "message": "SHA256 一致"
-        },
-        {
-          "kind": "size",
-          "status": "skipped",
-          "message": "发布记录未提供文件大小"
-        }
-      ],
-      "failures": 0,
-      "status": "ok"
-    },
-    {
-      "id": "aetherzip",
-      "name": "AetherZip",
-      "version": "1.0.2",
-      "download": "https://github.com/bcblr1993/AetherZip/releases/download/v1.0.2/AetherZip-1.0.2-arm64.dmg",
-      "sha256": "76c3b984c8415103ef526dbc184c26ee0964705a4908a0f9816f024270f9fc2c",
-      "length": 4436768,
-      "updateDownload": "https://github.com/bcblr1993/AetherZip/releases/download/v1.0.2/AetherZip-1.0.2-arm64.dmg",
-      "updateLength": 4436768,
-      "edSignature": "6fTpvFp58LaD2T36ILe28H45yQZx4w1c9vKezL1lPqsdlILDGLdiTOJm+MwATeOw6ZYRKVQ55KbMtvskaet7Bg==",
-      "appcast": "/apps/aetherzip/appcast.xml",
-      "checks": [
-        {
-          "kind": "package",
-          "status": "ok",
-          "bytes": 4436768,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1415218374/057fedb1-f6e3-4321-b7b9-785b361a315b",
-          "message": "安装包可下载"
-        },
-        {
-          "kind": "sha256",
-          "status": "ok",
-          "actual": "76c3b984c8415103ef526dbc184c26ee0964705a4908a0f9816f024270f9fc2c",
-          "message": "SHA256 一致"
-        },
-        {
-          "kind": "size",
-          "status": "ok",
-          "message": "文件大小一致"
-        },
-        {
-          "kind": "appcast",
-          "status": "ok",
-          "message": "更新源版本、下载地址和大小一致，包含对应签名字段"
-        }
-      ],
-      "failures": 0,
-      "status": "ok"
-    },
-    {
       "id": "aethertransfer",
       "name": "AetherTransfer",
       "version": "1.0.0",
@@ -439,6 +400,76 @@
           "kind": "appcast",
           "status": "ok",
           "message": "更新源版本、下载地址和大小一致，包含对应签名字段"
+        }
+      ],
+      "failures": 0,
+      "status": "ok"
+    },
+    {
+      "id": "aetherzip",
+      "name": "AetherZip",
+      "version": "1.0.2",
+      "download": "https://github.com/bcblr1993/AetherZip/releases/download/v1.0.2/AetherZip-1.0.2-arm64.dmg",
+      "sha256": "76c3b984c8415103ef526dbc184c26ee0964705a4908a0f9816f024270f9fc2c",
+      "length": 4436768,
+      "updateDownload": "https://github.com/bcblr1993/AetherZip/releases/download/v1.0.2/AetherZip-1.0.2-arm64.dmg",
+      "updateLength": 4436768,
+      "edSignature": "6fTpvFp58LaD2T36ILe28H45yQZx4w1c9vKezL1lPqsdlILDGLdiTOJm+MwATeOw6ZYRKVQ55KbMtvskaet7Bg==",
+      "appcast": "/apps/aetherzip/appcast.xml",
+      "checks": [
+        {
+          "kind": "package",
+          "status": "ok",
+          "bytes": 4436768,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1415218374/057fedb1-f6e3-4321-b7b9-785b361a315b",
+          "message": "安装包可下载"
+        },
+        {
+          "kind": "sha256",
+          "status": "ok",
+          "actual": "76c3b984c8415103ef526dbc184c26ee0964705a4908a0f9816f024270f9fc2c",
+          "message": "SHA256 一致"
+        },
+        {
+          "kind": "size",
+          "status": "ok",
+          "message": "文件大小一致"
+        },
+        {
+          "kind": "appcast",
+          "status": "ok",
+          "message": "更新源版本、下载地址和大小一致，包含对应签名字段"
+        }
+      ],
+      "failures": 0,
+      "status": "ok"
+    },
+    {
+      "id": "aetherfilm",
+      "name": "AetherFilm",
+      "version": "1.0.0",
+      "download": "https://github.com/bcblr1993/AetherFilm/releases/download/v1.0.0/AetherFilm-1.0.0-macos-arm64.dmg",
+      "sha256": "b7402287ef7974aa014eb9d93a38e674f60236cb5c35e34219480fdb2b3c2113",
+      "updateDownload": "https://github.com/bcblr1993/AetherFilm/releases/download/v1.0.0/AetherFilm-1.0.0-macos-arm64.dmg",
+      "appcast": null,
+      "checks": [
+        {
+          "kind": "package",
+          "status": "ok",
+          "bytes": 31661716,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1402310225/ef28a803-63e6-4a5c-a816-c064a2049993",
+          "message": "安装包可下载"
+        },
+        {
+          "kind": "sha256",
+          "status": "ok",
+          "actual": "b7402287ef7974aa014eb9d93a38e674f60236cb5c35e34219480fdb2b3c2113",
+          "message": "SHA256 一致"
+        },
+        {
+          "kind": "size",
+          "status": "skipped",
+          "message": "发布记录未提供文件大小"
         }
       ],
       "failures": 0,
