@@ -1,5 +1,45 @@
 # AetherMail 版本记录
 releases:
+  - version: "1.4.2"
+    build: "8"
+    date: 2026-12-06
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.4.2/AetherMail-1.4.2-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.4.2
+    sha256: 23c739564c26b83f7363c90d8599676592bf40a4e073277326fd37d7bd728bbe
+    badge:
+      zh: 正式版 · 零缺陷架构加固
+      en: Release · Zero-bug hardening
+    summary:
+      zh: 全面加固 HTML 邮件渲染、暗黑对比与外层滚动，解除 200 封收件箱展示上限并新增 9 操作符规则编辑与发信草稿恢复；升级 Rust 文件夹隔离同步、`UIDVALIDITY` 校验、MIME 编码回退与 `is:unread`/`folder:` 检索语法，并通过 Gate v2 真实 E2E 门禁（59/59 Swift + 74/74 Rust 测试全绿）。
+      en: Hardens HTML rendering, dark mode contrast, and outer scrolling; removes the 200-message cap with per-view pagination, 9-operator rules editing, and compose draft recovery; upgrades Rust per-folder sync with `UIDVALIDITY`, MIME encoding fallbacks, and `is:unread`/`folder:` search operators, verified by Gate v2 E2E suites (59/59 Swift + 74/74 Rust passing).
+    notes:
+      - title:
+          zh: HTML 渲染、暗黑对比与滚动加固
+          en: HTML Rendering, Dark Mode & Scroll Hardening
+        items:
+          - zh: 自动解包整页 HTML 外壳（`<!DOCTYPE>`、`<html>`、`<head>`、`<body>` 等），将 `<style>` 限定作用域至 `#__aether_root` 并中和嵌套 `height:100%`/`100vh`、`overflow:hidden|auto` 与 `position:fixed|sticky` 滚动陷阱。
+            en: Unwraps full-document HTML shells (`<!DOCTYPE>`, `<html>`, `<head>`, `<body>`), scopes `<style>` rules to `#__aether_root`, and neutralizes nested `height:100%`/`100vh`, `overflow:hidden|auto`, and `position:fixed|sticky` scroll traps.
+          - zh: 修复 `ScrollForwardingWKWebView` 对角/垂直触控板滚动死区，兼顾宽表格水平滚动与暗黑模式对比度，精确匹配 `cid:` 边界并同步在切信时复位滚动条。
+            en: Fixes `ScrollForwardingWKWebView` diagonal/vertical trackpad scroll dead zones while keeping wide tables horizontally scrollable, improves Dark Mode contrast, fixes `cid:` boundary matching, and resets scroll synchronously on message switch.
+      - title:
+          zh: 收件箱分页、规则编辑与更新器增强
+          en: Inbox Pagination, Rules & Updater
+        items:
+          - zh: 通过按视图 `ListMessagesQuery` 与辅助视图计数刷新解除全局 200 封上限；并发标记已读、异常操作自动回滚，并在收信/发信/QuickLook/钥匙串流程展示清晰本地化诊断。
+            en: Removes the global 200-message cap via per-view `ListMessagesQuery` pagination and auxiliary count refreshes, awaits mark-read concurrently, rolls back failed archive/trash mutations, and surfaces localized diagnostics.
+          - zh: 发送失败自动保留并恢复草稿，新增 OAuth2 PKCE CSRF `state` 校验、完整 9 操作符规则编辑器/编辑弹窗与聚合补跑，以及 `AppUpdaterService.cancelUpdate()` 安全中止与清洁重试。
+            en: Preserves drafts for recovery on send failure, adds OAuth2 PKCE CSRF `state` verification, a full 9-operator Rules editor with edit sheets and aggregated backfill, and `AppUpdaterService.cancelUpdate()` clean abort and retry.
+      - title:
+          zh: Rust 内核同步、MIME 解码与检索升级
+          en: Rust Core Sync, MIME & Search
+        items:
+          - zh: 按目录隔离 IMAP 邮件主键并增加 `UIDVALIDITY` 校验，精确维护 SQLite Blob 引用计数，多目录汇总收件箱改写为 per-folder Top-K `UNION ALL` 查询（10 万封 `P95=0.387 ms`）。
+            en: Isolates IMAP message IDs per folder with `UIDVALIDITY` checks, maintains exact SQLite blob reference deltas, and rewrites multi-folder unified inbox queries into per-folder Top-K `UNION ALL` plans (`P95=0.387 ms` at 100k rows).
+          - zh: 支持误标 `us-ascii` 的 UTF-8/GB18030 自动编码回退、RFC 2231 参数续行、发件人子域名后缀扩展匹配（如 `from:cmbchina.com`）与 `is:unread`/`is:read`/`folder:` 检索操作符，通过 Gate v2 全套真窗口滚动与流式更新 E2E 验证。
+            en: Adds UTF-8/GB18030 fallback on mislabeled `us-ascii` parts, RFC 2231 continuations, subdomain suffix expansion for `from:` queries, and `is:unread`/`is:read`/`folder:` operators, verified by Gate v2 `59/59` Swift and `74/74` Rust tests.
+
   - version: "1.4.1"
     build: "7"
     date: 2026-12-06

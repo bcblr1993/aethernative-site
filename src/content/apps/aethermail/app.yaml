@@ -29,7 +29,7 @@ platforms:
       en: Apple M-series · macOS 15+
 
 cardStats:
-  - value: "0.53 ms"
+  - value: "0.55 ms"
     label:
       zh: 10 万封本地检索 P50
       en: 100k search P50
@@ -81,6 +81,10 @@ gallery:
       zh: 应用内签名在线更新
       en: Verified In-App Updater
     zh: ./media/shot_05_updater.png
+  - label:
+      zh: 超长 HTML 邮件与暗黑阅读
+      en: Long HTML Mail & Dark Reading
+    zh: ./media/shot_06_long_mail.png
 
 experience:
   eyebrow:
@@ -94,8 +98,8 @@ experience:
         zh: 零延迟本地检索与归档
         en: Zero-lag local search & archive
       body:
-        zh: Rust 底层驱动 SQLite 游标分页与 Tantivy + jieba-rs 中文分词索引，10 万封历史邮件实测 P50 检索仅 0.534 毫秒，同时通过 Zstd 本地压缩归档库显著节省磁盘空间。
-        en: Rust powers SQLite keyset pagination and a Tantivy + jieba-rs index, delivering 0.534 ms P50 search across 100,000 messages while Zstd compression keeps local archives compact.
+        zh: Rust 底层驱动 SQLite 游标分页与 Tantivy + jieba-rs 中文分词索引，10 万封历史邮件实测 P50 检索仅 0.553 毫秒，同时通过 Zstd 本地压缩归档库显著节省磁盘空间。
+        en: Rust powers SQLite keyset pagination and a Tantivy + jieba-rs index, delivering 0.553 ms P50 search across 100,000 messages while Zstd compression keeps local archives compact.
     - title:
         zh: 实时推送与离线优先写回
         en: Real-time push & offline writeback
@@ -142,10 +146,10 @@ features:
         zh: 内置 Rust Tantivy 倒排索引与 jieba-rs 中文分词引擎，覆盖主题、正文、发件人、附件文件名与智能提取标签，支持组合条件与毫秒高亮预览。
         en: Built-in Rust Tantivy inverted index with jieba-rs Chinese segmentation searches subjects, bodies, senders, attachment names, and extracted tags with instant highlighting.
       details:
-        - zh: 10 万封邮件全量索引吞吐达 68,570 封/秒
-          en: Indexes 100,000 messages at 68,570 msgs/s in release benchmarks
-        - zh: 支持 `from:`、`has:attachment` 等快捷过滤词一键试搜
-          en: Quick filter chips including `from:` and `has:attachment`
+        - zh: 10 万封邮件全量索引吞吐达 52,157 封/秒
+          en: Indexes 100,000 messages at 52,157 msgs/s in release benchmarks
+        - zh: 支持 `from:`、`has:attachment`、`is:unread`、`folder:` 等快捷过滤词一键试搜
+          en: Quick filter chips including `from:`, `has:attachment`, `is:unread`, and `folder:`
     - kicker: 03 / AUTOMATION
       title:
         zh: 1 毫秒触发的本地自动化规则流水线
@@ -183,31 +187,31 @@ benchmarks:
     zh: 10 万封邮件规模下的硬核实测数据。
     en: Measured at 100,000-message scale.
   lead:
-    zh: "以下数据来自 AetherMail v1.4.1 发布门禁中的 Rust `--release` 10 万封实测与隔离运行态采样（Apple Silicon arm64，macOS）。"
-    en: "Measured in AetherMail v1.4.1 release-gate Rust `--release` 100k benchmarks and isolated runtime profiling on Apple Silicon (arm64)."
+    zh: "以下数据来自 AetherMail v1.4.2 发布门禁中的 Rust `--release` 10 万封实测与隔离运行态采样（Apple Silicon arm64，macOS）。"
+    en: "Measured in AetherMail v1.4.2 release-gate Rust `--release` 100k benchmarks and isolated runtime profiling on Apple Silicon (arm64)."
   stats:
-    - value: "0.096 ms"
+    - value: "0.119 ms"
       label:
         zh: 10 万封 SQLite 分页 P50
         en: 100k SQLite query P50
       note:
-        zh: P95 0.204 ms · 7,570 次/秒
-        en: P95 0.204 ms · 7,570 qps
-    - value: "0.534 ms"
+        zh: P95 0.387 ms · 5,022 次/秒
+        en: P95 0.387 ms · 5,022 qps
+    - value: "0.553 ms"
       label:
         zh: 10 万封 Tantivy 搜索 P50
         en: 100k Tantivy search P50
       note:
-        zh: 10 万封全量建索引仅需 1.46 秒
-        en: 100k full index built in 1.46 s
-    - value: "~154 MB"
+        zh: 10 万封全量建索引仅需 1.92 秒
+        en: 100k full index built in 1.92 s
+    - value: "~155 MB"
       label:
         zh: 静默驻留物理内存
         en: Idle resident memory
       note:
-        zh: 空闲 CPU 约 0.6% · 原生二进制
-        en: ~0.6% idle CPU · Native binary
-    - value: "68,570/s"
+        zh: 隔离实测峰值 < 200 MB · 原生二进制
+        en: Isolated footprint < 200 MB · Native binary
+    - value: "52,157/s"
       label:
         zh: 本地分词索引吞吐
         en: Local indexing throughput
