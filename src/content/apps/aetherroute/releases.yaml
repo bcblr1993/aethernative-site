@@ -1,6 +1,50 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.6.0"
+    build: "2026120602"
+    date: 2026-12-06
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.6.0/AetherRoute-3.6.0-build-2026120602-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.6.0
+    sha256: b973e79888809ff43c31a9bf7be52740892b7ca378aae166b6c6d0962c5205d8
+    sparkle:
+      edSignature: cYYMb3GwYbWFCZq1SwAwMIj4TXitDJXvnhULZvKD7dGT3XCvXDWjib45qE0uRtcKOSosNel2bwm2rsQ5pIEOCg==
+      length: 45070946
+    summary:
+      zh: Phase 2 全栈功能与 Rust 内核重大升级正式版：推出零 System Extension 的独立纯系统代理模式（与企业 VPN 共存），落地 YAML 编辑/热重载/Mixin/JS Override Script/快照回滚、实时日志一级页面、完整 External Controller 与本地 /ui 控制台及 CLI 3.6.0，并升级 Hysteria2 Brutal CC、AnyTLS Padding/连接池、QUIC SNI 嗅探、macOS TUN UDP 进程分流与 Mihomo DNS/proxy-providers 全栈兼容。
+      en: "Phase 2 major macOS UX and Rust core upgrade: introduces standalone Pure System Proxy mode (zero System Extension, coexists with corporate VPNs), built-in YAML editing with external hot-reload, YAML Mixin/JS Override Script, encrypted snapshots, Live Logs page, full External Controller with local /ui dashboard and CLI 3.6.0, plus Hysteria2 Brutal CC, AnyTLS padding/session pool, QUIC SNI sniffing, macOS TUN UDP process matching, and full Mihomo DNS/proxy-providers compatibility."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 独立纯系统代理模式（与企业 VPN 共存）：新增基于进程内 FlowCoreEngine 的 System Proxy 引擎模式，无需安装 System Extension 即可提供完整 Clash 路由与局域网代理，与 AnyConnect、GlobalProtect、Tailscale 等企业 VPN 稳定共存。
+            en: "Standalone Pure System Proxy mode: adds an in-process FlowCoreEngine system-proxy mode with full Clash routing and LAN proxy support without installing a System Extension, coexisting seamlessly with corporate VPNs such as AnyConnect, GlobalProtect, and Tailscale."
+          - zh: YAML 内置编辑、外部热重载、Mixin / JS Script 与快照回滚：支持内置 YAML 编辑、实时预检与 Diff 预览及外部编辑器保存热重载；新增任意 YAML Mixin 深度合并与 JavaScriptCore 沙盒 main(config)；AES-256-GCM 自动保留最近 5 个版本快照并支持一键回滚。
+            en: "YAML editor, external hot-reload, Mixin/JS overrides, and snapshots: adds live-validated YAML editing with Diff preview, external file-watcher hot-reload, deep YAML Mixin merging (including prepend/append-rules), sandboxed JavaScriptCore main(config) overrides, and AES-256-GCM 5-version snapshot rollback."
+          - zh: 实时日志（Live Logs）一级页面：侧边栏新增独立隔离的实时日志页（⌘7），支持流式滚动、暂停/恢复、分级过滤、模块筛选、搜索与导出，仅可见时轮询且零耦合主状态流。
+            en: "Live Logs top-level page: adds an isolated real-time log viewer (⌘7) with streaming auto-scroll, pause/resume, severity and module filters, search, and export, polling only while visible."
+          - zh: 完整 External Controller、本地 /ui 控制台与 CLI 3.6.0：补齐 /providers/*、/group/*、/cache/dns/flush、/dns/query 与 /aether/* 接口及零外链、不内嵌 Secret 的本地 /ui 控制台；aetherroute CLI 升级至 3.6.0 并新增 8 项子命令。
+            en: "Full External Controller, local /ui dashboard, and CLI 3.6.0: completes /providers/*, /group/*, /cache/dns/flush, /dns/query, and /aether/* endpoints with a zero-CDN local /ui dashboard that never embeds secrets, and upgrades aetherroute CLI to 3.6.0 with 8 new subcommands."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: Rust 内核 Hysteria2 Brutal CC、AnyTLS 连接池、QUIC SNI 与 macOS TUN UDP 进程分流：Hysteria2 接入 Quinn Brutal 拥塞控制、Hysteria-CC-RX 协商与 hop-interval 及小数/多单位带宽；AnyTLS 实现完整 PaddingScheme、控制帧与空闲 SessionPool；新增 QUIC（UDP 443）Initial 解密 SNI 嗅探与 MITM 降级；macOS TUN 新增 UDP/QUIC 进程分流。
+            en: "Rust core Hysteria2 Brutal CC, AnyTLS pool, QUIC SNI, and TUN UDP process routing: wires Hysteria2 Brutal CC with Hysteria-CC-RX negotiation, hop-interval, and fractional/unit bandwidths; adds full AnyTLS PaddingScheme, control frames, and idle SessionPool; adds QUIC v1/v2 Initial SNI sniffing with MITM downgrade; adds macOS TUN UDP/QUIC PROCESS-NAME/PATH matching."
+          - zh: "Mihomo DNS、proxy-providers 与 smux.brutal-opts 全面兼容：支持 system nameserver、逗号分隔与 geosite:/rule-set: nameserver-policy 及 FallbackFilter 增强；新增零依赖 PCRE 前瞻/后顾正则支持 filter/exclude-filter/exclude-type、override:、Base64/URI 订阅解码与 proxy: 拉取；smux.brutal-opts 告警降级兼容。"
+            en: "Full Mihomo DNS, proxy-providers, and smux.brutal-opts compatibility: supports system nameservers, comma-separated and geosite:/rule-set: nameserver-policy, enhanced FallbackFilter, zero-dependency PCRE lookaround provider/group filters, override fields, Base64/URI subscription decoding, provider proxy fetching, and graceful smux.brutal-opts downgrade."
+          - zh: 连接态热重载与高频交互升级：解除连接态重命名/改订阅/改端口/导入 GeoDB 硬锁；代理页新增自定义测速 URL/超时、收藏置顶、地区/协议筛选与节点详情；连接页新增批量断开、筛选、CSV/JSON 导出及直达 Rule Tester；规则页新增命中计数徽章；支持快捷键自由录制、静默开机自启与 ⌘K 全量操作。
+            en: "Connected hot-reload and power-user UX upgrades: lifts connected edit locks with automatic hot-reload; adds custom latency URL/timeout, favorites pinning, region/protocol chips, and node details; adds batch connection close, filters, CSV/JSON export, Rule Tester jump, rule hit badges, custom shortcut recording, silent login launch, and expanded ⌘K palette."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 消除 RuleDispatch 强引用环内存泄漏：将 Rust 内核 RuleDispatch 的 Router 与 OutboundManager 句柄升级为无锁 Weak 引用，500 周期连续启停峰值 RSS 由 46.0 MiB 降至 12.8 MiB（FD 增长 0），彻底根除热重载与重连周期内存泄漏。
+            en: "Eliminated RuleDispatch strong Arc cycle leak: converts RuleDispatch router and outbound manager handles to lock-free Weak references, dropping 500-cycle smoke peak RSS from 46.0 MiB to 12.8 MiB with zero FD growth."
+          - zh: 不受支持 Shadowsocks 插件节点软跳过与 UI 内存收口：配置校验对单个不受支持的 SS 插件节点执行软跳过并返回告警（高危字段保持硬拦截）；优化实时日志离页缓冲释放与规则命中计数去重，切页延迟 p95 降至 169.1–170.7 ms。
+            en: "Soft-skip unsupported Shadowsocks plugin nodes and UI memory tightening: softly skips unsupported SS plugin nodes with warnings while keeping hard security blocks intact, releases Live Logs buffers off-tab, and cuts page-switch p95 latency to 169.1–170.7 ms."
   - version: "3.5.3"
     build: "2026120401"
     date: 2026-12-06
