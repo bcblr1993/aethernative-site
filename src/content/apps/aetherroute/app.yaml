@@ -3,6 +3,7 @@
 name: AetherRoute
 order: 1
 featured: true
+category: network
 icon: ./media/mark-1024.png
 iconScale: 1.04
 repo: https://github.com/bcblr1993/AetherRoute
@@ -14,13 +15,13 @@ tagline:
   zh: 为 Apple 芯片 Mac 精心设计的私密路由
   en: Private routing, thoughtfully designed for Apple silicon Mac
 summary:
-  zh: "Apple 芯片 Mac 原生网络工具，支持 12 类协议、透明代理与 TUN、iCloud 加密配置同步。可向局域网共享代理，并自定义菜单栏图标。"
-  en: "A native network tool for Apple silicon Mac with 12 protocols, Transparent Proxy and TUN engines, and encrypted iCloud profile sync. Share a proxy over your LAN and customize the menu bar icon."
+  zh: "Apple 芯片 Mac 原生网络工具，支持 12 类协议、透明代理与 TUN 双引擎、CloudKit 私有库跨端加密同步、出口 IP 纯净度与 AI 可用性检测、局域网代理鉴权与自定义菜单栏图标。"
+  en: "A native network tool for Apple silicon Mac with 12 proxy protocols, Transparent Proxy and TUN engines, encrypted CloudKit profile sync, egress IP purity & AI availability checks, LAN proxy auth, and 41 menu bar icons."
 
 platforms:
   - id: mac
     status: available
-    requirement: { zh: Apple M 系列芯片 · macOS 26+, en: Apple M-series · macOS 26+ }
+    requirement: { zh: Apple M 系列芯片 · macOS 15+, en: Apple M-series · macOS 15+ }
 
 cardStats:
   - { value: ~210 MB, label: { zh: 整体内存, en: Total memory } }
@@ -34,18 +35,15 @@ hero:
     zh: "原生、轻快的网络连接体验。\n专为 Apple M 系列芯片深度定制，追求极致性能与能效优化。"
     en: "Native, effortless connections.\nPurpose-built for Apple M-series chips and tuned for performance and efficiency."
   requirements:
-    zh: Apple M 系列芯片 Mac · macOS 26 及以上系统 · 自备订阅或节点
-    en: "Apple M-series Mac · macOS 26 or later · Bring your own nodes"
+    zh: Apple M 系列芯片 Mac · macOS 15 及以上系统 · 自备订阅或节点
+    en: "Apple M-series Mac · macOS 15 or later · Bring your own nodes"
 
 gallery:
-  - { label: { zh: 连接概览, en: Overview }, zh: ./media/mac/overview-zh-light.png, en: ./media/mac/overview-en-light.png, zhDark: ./media/mac/overview-zh-dark.png, enDark: ./media/mac/overview-en-dark.png }
-  - { label: { zh: 节点管理, en: Proxies }, zh: ./media/mac/proxies-zh-light.png, en: ./media/mac/proxies-en-light.png, zhDark: ./media/mac/proxies-zh-dark.png, enDark: ./media/mac/proxies-en-dark.png }
-  - { label: { zh: 实时连接, en: Connections }, zh: ./media/mac/connections-zh-light.png, en: ./media/mac/connections-en-light.png, zhDark: ./media/mac/connections-zh-dark.png, enDark: ./media/mac/connections-en-dark.png }
-  - { label: { zh: 配置管理, en: Profiles }, zh: ./media/mac/profiles-zh-light.png, en: ./media/mac/profiles-en-light.png, zhDark: ./media/mac/profiles-zh-dark.png, enDark: ./media/mac/profiles-en-dark.png }
-  - { label: { zh: 规则分流, en: Rules }, zh: ./media/mac/rules-zh-light.png, en: ./media/mac/rules-en-light.png, zhDark: ./media/mac/rules-zh-dark.png, enDark: ./media/mac/rules-en-dark.png }
-  - { label: { zh: DNS, en: DNS }, zh: ./media/mac/dns-zh-light.png, en: ./media/mac/dns-en-light.png, zhDark: ./media/mac/dns-zh-dark.png, enDark: ./media/mac/dns-en-dark.png }
-  - { label: { zh: 菜单栏, en: Menu bar }, zh: ./media/mac/panel-zh-light.png, en: ./media/mac/panel-en-light.png, zhDark: ./media/mac/panel-zh-dark.png, enDark: ./media/mac/panel-en-dark.png }
-  - { label: { zh: 设置, en: Settings }, zh: ./media/mac/settings-zh-light.png, en: ./media/mac/settings-en-light.png, zhDark: ./media/mac/settings-zh-dark.png, enDark: ./media/mac/settings-en-dark.png }
+  - { label: { zh: "Bento 概览与出口诊断", en: "Bento Overview & Egress" }, zh: ./media/mac-v35/overview-zh.png, en: ./media/mac-v35/overview-en.png }
+  - { label: { zh: "策略组 Dock 与节点", en: "Group Dock & Nodes" }, zh: ./media/mac-v35/proxies-zh.png, en: ./media/mac-v35/proxies-en.png }
+  - { label: { zh: 配置卡片与用量, en: Profiles & Quota }, zh: ./media/mac-v35/profiles-zh.png, en: ./media/mac-v35/profiles-en.png }
+  - { label: { zh: DNS 与隐私安全, en: DNS & Privacy }, zh: ./media/mac-v35/settings-zh.png, en: ./media/mac-v35/settings-en.png }
+  - { label: { zh: 菜单栏控制面板, en: Menu bar Panel }, zh: ./media/mac-v35/panel-zh.png, en: ./media/mac-v35/panel-en.png }
 
 ios:
   badge: { zh: 即将上架, en: Coming soon }
@@ -258,14 +256,14 @@ features:
         - zh: 规则模拟与分层测速：内置规则匹配模拟器，提供 TCP 连通探测与真实协议层握手的双重真实测速。
           en: "Route simulator & real latency: inspect rule matching instantly with genuine protocol latency proofs."
     - kicker:
-        zh: 局域网与菜单栏
-        en: LAN and menu bar
+        zh: 局域网与 CloudKit 同步
+        en: LAN, Auth & CloudKit Sync
       title:
-        zh: 共享连接，也看清状态
-        en: Share connections and see status
+        zh: 局域网鉴权共享、CloudKit 同步与 41 款图标
+        en: LAN proxy auth, CloudKit sync & 41 menu bar icons
       body:
-        zh: 局域网共享支持 SOCKS5 IPv6 目标；网络接口变化后重新绑定监听。41 款菜单栏图标采用统一尺寸，适配 Retina 与浅深色外观。
-        en: LAN sharing supports SOCKS5 IPv6 destinations and rebinds its listener when the network interface changes. Choose from 41 consistently sized menu bar icons for Retina and light or dark appearances.
+        zh: 局域网共享代理支持 HTTP Basic / SOCKS5 账号认证、源 IP/CIDR 白名单与跨网段 SSRF 防护；配置可通过 CloudKit 私有库 AES-256-GCM 加密同步（突破 980 KiB KVS 限制），并内置 41 款适配浅深色的菜单栏图标。
+        en: LAN proxy sharing adds constant-time HTTP Basic / SOCKS5 auth, IP/CIDR allowlists, and SSRF guards. Profiles sync encrypted via CloudKit private database (lifting the 980 KiB KVS limit), paired with 41 Retina light/dark menu bar icons.
 
 benchmarks:
   eyebrow: { zh: Mac 版实测 · 少一点占用，多一点从容, en: Mac benchmarks · Less overhead. More room. }
@@ -356,10 +354,10 @@ faq:
     - q: { zh: 为什么不需要降低系统安全性或关闭 SIP？, en: Why Reduced Security and disabling SIP are not required }
       a: { zh: AetherRoute 100% 构建于 Apple 官方公开的用户空间 Network Extension 架构之上，完全不需要内核扩展（kext），因此绝对不需要关闭系统完整性保护（SIP），也不需要在恢复模式降低系统安全性。软件已获得 Apple Developer ID 签名并由 Apple 官方双重公证（Notarized），安全合规。, en: "AetherRoute is built 100% on Apple's modern user-space Network Extension APIs. It requires no kernel extensions (kexts), no disabling of SIP, and no Reduced Security mode. It is Developer ID signed and Apple double-notarized for security compliance." }
     - q: { zh: 第一次使用，需要准备什么？, en: What do I need to get started? }
-      a: { zh: 准备一台运行 macOS 26 或更高版本的 Apple M 系列芯片 Mac，以及你自己的订阅或节点。安装后导入配置，按系统提示批准网络扩展，再连接。, en: "You need an Apple M-series Mac running macOS 26 or later and your own subscription or nodes. Install the app, import your profile, approve the Network Extension when prompted, and connect." }
+      a: { zh: 准备一台运行 macOS 15 或更高版本的 Apple M 系列芯片 Mac，以及你自己的订阅或节点。安装后导入配置，按系统提示批准网络扩展，再连接。, en: "You need an Apple M-series Mac running macOS 15 or later and your own subscription or nodes. Install the app, import your profile, approve the Network Extension when prompted, and connect." }
     - q: { zh: 软件免费吗？包含节点吗？, en: Is it free? Are servers included? }
       a: { zh: 客户端免费使用，无需付费激活。软件不提供节点或订阅服务，需要自行准备。, en: The client is free to use without paid activation. Servers and subscription services are not included; bring your own. }
 
 cta:
   title: { zh: 让连接，回归简单。, en: Make connecting simple again. }
-  note: { zh: Apple M 系列芯片 · macOS 26+ · 自备订阅或节点, en: Apple M-series · macOS 26+ · Bring your own nodes }
+  note: { zh: Apple M 系列芯片 · macOS 15+ · 自备订阅或节点, en: Apple M-series · macOS 15+ · Bring your own nodes }

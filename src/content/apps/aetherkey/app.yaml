@@ -1,6 +1,7 @@
 {
   "name": "AetherKey",
-  "order": 12,
+  "order": 11,
+  "category": "productivity",
   "repo": "https://github.com/bcblr1993/AetherKey",
   "icon": "./media/icon.png",
   "minimumSystemVersion": "14.0",
@@ -23,8 +24,8 @@
       "id": "mac",
       "status": "available",
       "requirement": {
-        "zh": "Apple M 系列芯片 · macOS 26+",
-        "en": "Apple M-series · macOS 26+"
+        "zh": "Apple M 系列芯片 · macOS 14+",
+        "en": "Apple M-series · macOS 14+"
       }
     }
   ],
@@ -68,8 +69,8 @@
       "en": "Fix pinyin in place and pin the words you use most.\nCompact candidates follow your caret and fit their words."
     },
     "requirements": {
-      "zh": "Apple M 系列芯片（M1 及更新）· macOS 26 或更新版本",
-      "en": "Apple M-series silicon · macOS 26 or later"
+      "zh": "Apple M 系列芯片（M1 及更新）· macOS 14 或更新版本",
+      "en": "Apple M-series silicon · macOS 14 or later"
     }
   },
   "notice": {
@@ -808,8 +809,8 @@
       "en": "Write your next sentence with AetherKey."
     },
     "note": {
-      "zh": "无需账号 · 本机处理 · Apple M 系列芯片 · macOS 26+",
-      "en": "No account · On-device · Apple M-series · macOS 26+"
+      "zh": "无需账号 · 本机处理 · Apple M 系列芯片 · macOS 14+",
+      "en": "No account · On-device · Apple M-series · macOS 14+"
     }
   },
   "sparklePublicKey": "+7eRUcpR39mrlReC1QPjuEEtIXSBq/qWj5hSzVqPJWQ="

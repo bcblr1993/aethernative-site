@@ -32,6 +32,9 @@ const apps = defineCollection({
       name: z.string(),
       order: z.number().default(100),
       featured: z.boolean().default(false),
+      category: z.enum(['network', 'dev', 'productivity', 'system', 'media']).default('system'),
+      cardBadge: L.optional(),
+      galleryTone: z.enum(['auto', 'dark', 'light']).default('auto'),
       icon: image(),
       /** Normalize the visible artwork to the same optical size without altering the source. */
       iconScale: z.number().min(0.5).max(1.2).default(1),

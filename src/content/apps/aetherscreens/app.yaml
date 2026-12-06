@@ -1,101 +1,162 @@
 # AetherScreens 软件介绍
 name: AetherScreens
-order: 6
+order: 8
+category: network
 repo: https://github.com/bcblr1993/AetherScreens
 icon: ./media/icon-v2.png
-iconScale: 0.8
-iconMask: true
+iconScale: 1
+iconMask: false
 minimumSystemVersion: "14.0"
 sparklePublicKey: /e1Yixj71lecuhZw5idF9FCy1nCAk8rxqz6AroPNSgA=
-tech: [Swift, SwiftUI, Metal, Network.framework, RFB 3.8]
+tech: [Swift, SwiftUI, Metal, RDP, SSH Tunnel]
 
 tagline:
-  zh: 通过 Tailscale 与局域网远程控制你的 Mac
-  en: Control your Mac remotely over Tailscale and your local network
+  zh: 通过 Tailscale 与局域网远程控制你的 Mac、Windows 与 Linux
+  en: Control your Macs, Windows PCs, and Linux hosts over Tailscale and LAN
 
 summary:
-  zh: "从 Mac 连接远程 Mac 或 VNC 桌面，支持 Metal 渲染、原生键鼠、Bonjour 发现、Tailscale 导入、会话恢复与应用内更新。"
-  en: "Connect from your Mac to remote Macs or VNC desktops with Metal rendering, native keyboard and mouse, Bonjour discovery, Tailscale import, session recovery and in-app updates."
+  zh: "面向 Apple 芯片打造的原生远程桌面客户端，支持 macOS 屏幕共享（VNC/RFB）、Windows RDP（驱动器挂载与双向文件剪贴板）及 SSH 隧道；v3.0.0 带来全新设备库、⌘K 快速切换器、细化计算机检查器、毛玻璃悬浮会话栏与原生标签页。"
+  en: "A native remote desktop client for Apple silicon supporting macOS Screen Sharing (VNC/RFB), Windows RDP (drive redirection & bidirectional file clipboard), and SSH tunneling; v3.0.0 brings redesigned library cards, a ⌘K Quick Switcher, refined inspector sheets, frosted session bars, and native tabs."
 
 platforms:
   - id: mac
     status: available
-    requirement: { zh: Apple M 系列芯片 · macOS 26+, en: Apple M-series · macOS 26+ }
+    requirement:
+      zh: Apple M 系列芯片 · macOS 14+
+      en: Apple M-series · macOS 14+
 
 cardStats:
-  - value: "Swift"
-    label: { zh: 原生协议实现, en: Native protocol }
   - value: "Metal"
-    label: { zh: GPU 画面渲染, en: GPU Rendering }
-  - value: "SwiftUI"
-    label: { zh: 原生 Mac 界面, en: Native Mac UI }
+    label:
+      zh: GPU 零拷贝渲染
+      en: GPU Zero-Copy Rendering
+  - value: "VNC + RDP"
+    label:
+      zh: 跨系统远程控制
+      en: Cross-Platform Control
+  - value: "SSH Tunnel"
+    label:
+      zh: 加密隧道与密钥认证
+      en: Encrypted Tunneling
 
 hero:
-  eyebrow: { zh: 远程桌面 · Tailscale · 局域网, en: Remote Desktop · Tailscale · LAN }
-  title: { zh: "你的 Mac，\n就在手边。", en: "Your Mac,\nright at hand." }
+  eyebrow:
+    zh: 远程桌面 · VNC / RDP · Tailscale · SSH 隧道
+    en: Remote Desktop · VNC / RDP · Tailscale · SSH Tunnel
+  title:
+    zh: "每一台电脑，\n就在手边。"
+    en: "Every computer,\nright at hand."
   lead:
-    zh: "直接连接 macOS 自带的屏幕共享，无需在被控端安装任何软件。\n在家用局域网，在外走 Tailscale 加密直连。"
-    en: "Connects to built-in macOS Screen Sharing, with nothing to install on the remote Mac.\nUse your LAN at home, or an encrypted Tailscale connection when away."
+    zh: "直接连接 macOS 自带屏幕共享、Windows 远程桌面（RDP）与 Linux VNC，支持 SSH 隧道安全穿透。\n在家用局域网，在外走 Tailscale 加密直连，一切都保持原生顺滑。"
+    en: "Connect straight to macOS Screen Sharing, Windows Remote Desktop (RDP), and Linux VNC with optional SSH tunneling.\nFast on your LAN at home, end-to-end encrypted over Tailscale when away."
   requirements:
-    zh: 客户端：Apple M 系列芯片 Mac（macOS 26+）· 被控端：开启屏幕共享的 Mac
-    en: "Client: Apple M-series Mac (macOS 26+) · Remote: a Mac with Screen Sharing on"
+    zh: 客户端：Apple M 系列芯片 Mac（macOS 14+）· 被控端：macOS 屏幕共享 / Windows RDP / Linux VNC
+    en: "Client: Apple M-series Mac (macOS 14+) · Remote: macOS Screen Sharing, Windows RDP, or Linux VNC"
 
 notice:
-  zh: Mac 正式版现已提供下载。可使用 Mac 账号密码连接，也可在屏幕共享设置中单独启用 VNC 密码。
-  en: The formal Mac release is available now. Connect with a Mac account, or separately enable a VNC password in Screen Sharing settings.
+  zh: "v3.0.0 里程碑正式版现已发布：全面重构设备库、⌘K 快速切换器、计算机检查器、毛玻璃悬浮会话栏与原生标签页窗口。应用与 DMG 均通过 Apple 公证及装订，支持 Sparkle 应用内更新。"
+  en: "v3.0.0 landmark release is now available with redesigned library cards, a ⌘K Quick Switcher, refined computer inspector sheets, a frosted session bar, and native tabbed windows. Apple notarized & stapled with Sparkle in-app updates."
 
 features:
-  eyebrow: { zh: 功能, en: Features }
-  title: { zh: 为 Mac 键鼠原生设计。, en: Designed for native Mac input. }
+  eyebrow:
+    zh: v3.0.0 特性
+    en: v3.0.0 Features
+  title:
+    zh: 为 Mac 原生键鼠与多机管理而造。
+    en: Built for native Mac input and multi-host workflows.
   lead:
-    zh: 纯 Swift 协议与渲染内核，完整适配 Mac 的原生键盘、鼠标与窗口操作。
-    en: A pure-Swift protocol and rendering core adapted to native Mac keyboard, mouse and window interactions.
+    zh: 纯 Swift 协议内核与 Metal 渲染管线，兼顾低延迟控制、高效率切换与系统级集成。
+    en: Pure Swift protocol cores and Metal rendering built for crisp responsiveness, fast switching, and macOS integration.
   items:
-    - kicker: { zh: 连接, en: Connect }
-      title: { zh: 局域网自动发现与 Tailscale 同步, en: LAN discovery and Tailscale sync }
+    - kicker:
+        zh: 设备库与 ⌘K
+        en: Library & ⌘K
+      title:
+        zh: 重塑设备库与 Spotlight 风格 ⌘K 快速切换
+        en: Redesigned library cards & Spotlight-style ⌘K switcher
       body:
-        zh: 自动列出局域网内开启屏幕共享的 Mac；填入 Tailscale API Token 后可一次导入整个 Tailnet 的设备。
-        en: Lists nearby Macs with Screen Sharing on, and imports devices from your whole Tailnet with a Tailscale API token.
+        zh: 为 Mac、Windows 与 Linux 重绘设备卡片渐变封面，集成 Live 在线状态徽章、协议/SSH/共享目录微标与悬停快捷胶囊；按下 ⌘K 即可跨已打开会话、已保存主机与附近 Mac 即时检索并一键直连或仅观察接入。
+        en: OS-specific gradient cards display live online pills, protocol/SSH/shared-folder badges, and hover quick actions. Press ⌘K to search open sessions, saved hosts, and nearby Macs, or launch directly in Observe-Only mode.
       details:
-        - { zh: 支持向睡眠中的 Mac 发送网络唤醒（Wake-on-LAN）数据包。, en: Sends Wake-on-LAN packets to sleeping Macs. }
-        - { zh: 设备密码保存在系统钥匙串中。, en: Device passwords are stored in the system Keychain. }
-    - kicker: { zh: 画面, en: Display }
-      title: { zh: Metal 渲染与缩放平移, en: Metal rendering with zoom and pan }
+        - zh: 支持 Bonjour 局域网自动发现去重、Tailscale API Token 一键导入整个 Tailnet，以及向休眠 Mac 发送 Wake-on-LAN 唤醒包。
+          en: Supports Bonjour LAN discovery with deduplication, one-click Tailscale Tailnet import, and Wake-on-LAN packets for sleeping Macs.
+        - zh: 细化计算机检查器集成实时端口连通性测试（Test Connection）、自定义 Windows RDP 分辨率（W×H）与原生共享目录选择器。
+          en: Refined inspector sheets feature inline Test Connection reachability probes, custom W×H RDP resolutions, and a native macOS folder picker.
+    - kicker:
+        zh: VNC · RDP · SSH
+        en: VNC · RDP · SSH
+      title:
+        zh: 跨系统协议、Windows 驱动器映射与双向文件流
+        en: Cross-OS protocols, RDP drive redirection & clipboard files
       body:
-        zh: 远端画面直接上传为 GPU 纹理渲染；iPhone / iPad 支持双指缩放与本地平移；Mac 提供适合窗口、实际尺寸、缩放和平移菜单。
-        en: Remote frames are uploaded straight to GPU textures; pinch zoom and local pan on iPhone and iPad; Mac offers fit, actual size, zoom and pan controls.
+        zh: 原生支持 macOS Screen Sharing（RFB 3.8）、Windows RDP（FreeRDP / 音频 / 多分辨率 / 驱动器挂载）以及内置 SSH 隧道穿透，在远程 Windows 与本地 Mac 间双向流式复制粘贴文件，并支持将文件夹映射为远端磁盘。
+        en: Native support for macOS Screen Sharing (RFB 3.8), Windows RDP with drive redirection and audio, plus built-in SSH tunneling. Copy and paste files bidirectionally with Windows and mount local folders directly inside remote sessions.
       details:
-        - {"zh":"性能面板显示本地绘制帧率、带宽与测得的 TCP 往返延迟；尚未测得时显示为 —。","en":"The HUD shows local draw rate, bandwidth and measured TCP round-trip time; unmeasured latency is shown as —."}
-        - {"zh":"支持 Tight、ZRLE、Zlib、CopyRect 与 Raw 编码；标准 RFB 会话可选自动压缩，服务器可能忽略画质提示。","en":"Supports Tight, ZRLE, Zlib, CopyRect and Raw encodings. Standard RFB sessions offer optional automatic compression; servers may ignore quality hints."}
-    - kicker: { zh: 输入, en: Input }
-      title: { zh: 虚拟触控板与 Mac 快捷键工具栏, en: Virtual trackpad and Mac shortcut toolbar }
+        - zh: 支持 Tight、ZRLE、Zlib、CopyRect 与 Raw 编码，以及脏矩形零拷贝 Metal GPU 纹理更新，大幅降低带宽与 CPU 占用。
+          en: Supports Tight, ZRLE, Zlib, CopyRect, and Raw encodings alongside zero-copy dirty-rect Metal texture updates.
+        - zh: 设备密码与私钥口令安全存储在系统 macOS 钥匙串中。
+          en: Passwords and SSH key passphrases are securely stored in your macOS Keychain.
+    - kicker:
+        zh: 会话体验
+        en: Session UX
+      title:
+        zh: 毛玻璃悬浮栏、原生标签页与完整菜单快捷键
+        en: Frosted floating bar, native tabs & macOS shortcuts
       body:
-        zh: iPhone / iPad 上用轻点、双指点按、长按拖拽和双指滚动操作；工具栏提供 ⌘ ⌥ ⌃ ⇧ 粘滞修饰键、F1–F12 与常用系统快捷键。
-        en: Tap, two-finger tap, long-press drag and two-finger scroll on iPhone and iPad; the toolbar adds sticky ⌘ ⌥ ⌃ ⇧ modifiers, F1–F12 and common system shortcuts.
+        zh: 远程会话顶部悬浮栏采用深色磨砂玻璃质感，支持一键切换「仅观察模式（⌘⇧O）」与自动隐藏；多台主机会话可合并至原生 macOS 窗口标签页，并支持单机/全局预设缩放比例（适应窗口 / 1:1 实际尺寸）与性能 HUD。
+        en: The frosted ultra-thin session top bar offers one-click Observe Only (⌘⇧O) and auto-hide controls. Merge sessions into native macOS window tabs with per-host scaling defaults (Fit / Actual Size) and an optional Performance HUD.
       details:
-        - {"zh":"在 Mac 上直接透传物理键盘、修饰键和鼠标滚轮。","en":"On the Mac, the physical keyboard, modifiers and scroll wheel pass straight through."}
-        - { zh: 可把本机剪贴板文字插入远端输入框；暂不支持双向剪贴板同步。, en: Inserts local clipboard text into the remote field; bidirectional clipboard sync is not supported. }
-    - kicker: { zh: 更新, en: Updates }
-      title: { zh: 应用内下载与重启安装, en: Download and restart to install }
+        - zh: 完整覆盖新建（⌘N）、快速切换（⌘K）、设置（⌘,）、全屏、缩放与观察模式切换等原生 macOS 菜单快捷键。
+          en: Full macOS menu bar keyboard shortcuts for Library, View, Settings (⌘,), Zoom, and Session controls.
+        - zh: 实时透传物理键盘、组合修饰键与平滑触控板滚轮。
+          en: Passes physical keyboard modifiers and smooth trackpad scrolling straight through to the remote host.
+    - kicker:
+        zh: 安全更新
+        en: Signed Updates
+      title:
+        zh: Apple 公证装订与 Sparkle 签名应用内升级
+        en: Apple notarized & Sparkle signed in-app updates
       body:
-        zh: 在 Mac 的 AetherScreens 菜单中选择「检查更新…」，即可下载签名更新包并重启安装，默认由你手动发起。
-        en: Choose “Check for Updates…” in the Mac app menu to download a signed update and restart to install. Checks are started manually by default.
+        zh: 在 AetherScreens 菜单选择「检查更新…」即可下载经 Ed25519 独立签名校验的更新包并重启安装；App 与 DMG 均已通过 Apple 公证与装订。
+        en: Choose “Check for Updates…” in the app menu to download and install Ed25519-verified updates. Both the App and DMG are Apple notarized and stapled.
       details:
-        - { zh: 1.0.0 需先手动安装一次 1.1.0，之后的版本可在应用内更新。, en: Install 1.1.0 manually once from 1.0.0; subsequent versions can be updated in the app. }
-        - {"zh":"应用与 DMG 均通过 Apple 公证，更新包在安装前验证签名。","en":"The app and DMG are Apple notarized, and update signatures are checked before installation."}
+        - zh: 内置连接历史与会话审计日志，连接异常一目了然。
+          en: Built-in connection history and session audit logs make troubleshooting straightforward.
+        - zh: 仅适配 Apple M 系列芯片（macOS 14+），无第三方广告或追踪埋点。
+          en: Purpose-built for Apple silicon (macOS 14+) with zero ads or tracking telemetry.
 
 faq:
   eyebrow: FAQ
-  title: { zh: 常见问题, en: Questions }
-  lead: { zh: 关于 AetherScreens 的常见问题。, en: Common questions about AetherScreens. }
+  title:
+    zh: 常见问题
+    en: Questions
+  lead:
+    zh: 关于被控端配置、协议支持与隐私边界。
+    en: Remote setup, protocol support, and privacy details.
   items:
-    - q: { zh: 被控的 Mac 需要安装什么？, en: What do I install on the remote Mac? }
-      a: { zh: 不需要安装软件。在「系统设置 → 通用 → 共享」中打开「屏幕共享」，允许对应用户访问后，可用 Mac 用户名和账号密码连接；也可单独开启 VNC 密码，并在客户端留空用户名。, en: "Nothing. Turn on Screen Sharing in System Settings → General → Sharing, allow your Mac user, then connect with that username and account password. Alternatively, enable a VNC password and leave the client username empty." }
-    - q: { zh: 在外面怎么连回家里的 Mac？, en: How do I reach my Mac from outside? }
-      a: { zh: 让客户端设备和被控 Mac 登录同一个 Tailscale 网络，然后用 Mac 的 100.x.y.z 地址连接。连接经 Tailscale 端到端加密。, en: "Sign both devices in to the same Tailscale network and connect to the Mac’s 100.x.y.z address. The connection is end-to-end encrypted by Tailscale." }
-    - q: { zh: 会上传我的数据吗？, en: Is any of my data uploaded? }
-      a: { zh: 不会上传远程画面与输入。检查更新时访问官网清单与 GitHub 安装包；填写 Tailscale API Token 并同步设备时访问 Tailscale 官方接口。, en: Remote screen and input data are not uploaded. Update checks contact the website feed and GitHub downloads; the Tailscale API is contacted when you enter a token and sync devices. }
+    - q:
+        zh: 被控的 Mac 或 Windows 需要装额外软件吗？
+        en: Do I need to install extra software on the remote computer?
+      a:
+        zh: 不需要。Mac 只需在「系统设置 → 通用 → 共享」打开「屏幕共享」；Windows 专业版/企业版开启系统自带的「远程桌面（RDP）」即可直接连接，也支持通过 SSH 隧道安全接入内网 Linux VNC。
+        en: "No extra agent is required. Turn on Screen Sharing in macOS System Settings, enable Windows Remote Desktop (RDP), or connect to Linux VNC directly or over an SSH tunnel."
+    - q:
+        zh: 在外面怎么安全连回家里或公司的电脑？
+        en: How do I reach my computers securely when away?
+      a:
+        zh: 让两端设备登录同一个 Tailscale 网络即可端到端加密直连（支持通过 API Token 一键导入整个 Tailnet 设备列表）；也可在计算机检查器中配置 SSH 跳板隧道。
+        en: "Sign both devices into the same Tailscale network for encrypted peer-to-peer access (with one-click Tailnet device import), or configure an SSH jump tunnel directly in the computer inspector."
+    - q:
+        zh: 会上传我的屏幕画面或密码吗？
+        en: Are my remote screens or passwords uploaded anywhere?
+      a:
+        zh: 不会。远程画面与键鼠数据仅在你的设备与目标主机之间直连传输，凭据保存在系统钥匙串。仅在主动同步 Tailnet 时访问 Tailscale API，或检查更新时请求官网清单与 GitHub 发布包。
+        en: Never. Screen frames and input stay strictly between your devices, and credentials remain in your system Keychain. External requests occur only when syncing Tailscale devices or checking for signed updates.
 
 cta:
-  title: { zh: 下载 AetherScreens for Mac。, en: Download AetherScreens for Mac. }
-  note: {"zh":"Apple M 系列芯片 Mac · macOS 26+","en":"Apple M-series Mac · macOS 26+"}
+  title:
+    zh: 轻快原生，掌控每一台远程主机。
+    en: Fast, native control for every remote machine.
+  note:
+    zh: Apple M 系列芯片 · macOS 14+ · Apple 公证 · Sparkle 更新
+    en: Apple M-series · macOS 14+ · Apple notarized · Sparkle updates

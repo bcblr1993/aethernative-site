@@ -1,6 +1,7 @@
 # AetherSwitch 软件介绍
 name: AetherSwitch
-order: 4
+order: 5
+category: dev
 repo: https://github.com/bcblr1993/AetherSwitch
 minimumSystemVersion: "14.0"
 sparklePublicKey: Ks+dYalMGrthBEP6rSTv8Cjs9Um5R9a5VO6cXH6tDq0=

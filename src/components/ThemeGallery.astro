@@ -27,13 +27,20 @@ const first = themes[0].shots[0];
     <div class="tg-top">
       <span class="eyebrow">{name} for Mac</span>
       <div class="tools">
-        <label class="theme-label">
-          <span>{zh ? '应用主题' : 'App theme'}</span>
+        <div class="theme-picker">
+          <span class="theme-label">{zh ? '应用主题' : 'App theme'}</span>
+          <button type="button" class="icon-btn theme-step" data-theme-prev aria-label={zh ? '上一套主题' : 'Previous theme'} title={zh ? '上一套主题' : 'Previous theme'}>‹</button>
           <span class="select-wrap">
+            <span class="appearance-dot" data-appearance-dot data-appearance={themes[0].appearance} aria-hidden="true"></span>
             <select data-app-theme aria-label={zh ? '选择应用主题' : 'Choose app theme'}>{themes.map(theme => <option value={theme.id}>{theme.name}</option>)}</select>
             <svg class="select-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
           </span>
-        </label>
+          <button type="button" class="icon-btn theme-step" data-theme-next aria-label={zh ? '下一套主题' : 'Next theme'} title={zh ? '下一套主题' : 'Next theme'}>›</button>
+        </div>
+        <button type="button" class="icon-btn" data-theme-zoom>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          <span>{zh ? '放大预览' : 'Zoom'}</span>
+        </button>
         <a data-theme-full class="more" href={first.full} target="_blank" rel="noopener">{zh ? '查看原图 ↗' : 'View full size ↗'}</a>
       </div>
     </div>
@@ -44,7 +51,7 @@ const first = themes[0].shots[0];
         <button type="button" data-image-retry>{zh ? '重新加载' : 'Try again'}</button>
       </div>
       <figure style={`--w:${first.scale}%`}>
-        <img src={first.src} srcset={first.srcset} sizes="(max-width: 1120px) calc(100vw - 64px), 1072px" width={first.width} height={first.height} alt={first.alt} loading="lazy" decoding="async" data-full={first.full} />
+        <img class="tg-zoomable" src={first.src} srcset={first.srcset} sizes="(max-width: 1120px) calc(100vw - 64px), 1072px" width={first.width} height={first.height} alt={first.alt} loading="lazy" decoding="async" data-full={first.full} />
       </figure>
     </div>
     <div class="view-tabs" role="group" aria-label={zh ? '查看应用界面' : 'View app screens'}>
@@ -68,6 +75,10 @@ const first = themes[0].shots[0];
     const status=gallery.querySelector<HTMLElement>('[data-theme-status]')!;
     const loading=gallery.querySelector<HTMLElement>('[data-image-loading]')!;
     const error=gallery.querySelector<HTMLElement>('[data-image-error]')!;
+    const dot=gallery.querySelector<HTMLElement>('[data-appearance-dot]');
+    const prevThemeBtn=gallery.querySelector<HTMLButtonElement>('[data-theme-prev]');
+    const nextThemeBtn=gallery.querySelector<HTMLButtonElement>('[data-theme-next]');
+    const zoomBtn=gallery.querySelector<HTMLButtonElement>('[data-theme-zoom]');
     let view=0;
     const updateImageState=()=>{ const pending=!active.complete; preview.setAttribute('aria-busy',String(pending)); loading.hidden=!pending;error.hidden=pending||active.naturalWidth>0; };
     active.addEventListener('load',updateImageState);active.addEventListener('error',updateImageState);
@@ -78,9 +89,31 @@ const first = themes[0].shots[0];
       if(active.getAttribute('srcset')!==shot.srcset){active.srcset=shot.srcset;active.src=shot.src;}
       active.width=shot.width;active.height=shot.height;active.alt=shot.alt;active.dataset.full=shot.full;
       figure.style.setProperty('--w',`${shot.scale}%`);full.href=shot.full;status.textContent=shot.alt;
+      if (dot) dot.dataset.appearance = theme.appearance;
       buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===view));button.textContent=theme.shots[i]?.label??button.textContent;});
       updateImageState();
     };
+    const stepTheme=(delta:number)=>{
+      const cur=themes.findIndex(t=>t.id===select.value);
+      const next=(cur+delta+themes.length)%themes.length;
+      select.value=themes[next].id;
+      render();
+      try{sessionStorage.setItem('aetherterm-preview-theme',select.value);}catch{}
+    };
+    prevThemeBtn?.addEventListener('click',()=>stepTheme(-1));
+    nextThemeBtn?.addEventListener('click',()=>stepTheme(1));
+    const openLightbox=()=>{
+      const lb=(window as unknown as {__anLightbox?:{open:(o:unknown)=>void}}).__anLightbox;
+      const theme=themes.find(t=>t.id===select.value)??themes[0];
+      if(!lb) return;
+      lb.open({
+        items: theme.shots.map(s=>({src:s.full,title:s.alt,full:s.full})),
+        index: view,
+        onIndexChange: (nextIdx:number)=>{view=nextIdx;render();try{sessionStorage.setItem('aetherterm-preview-view',String(view));}catch{}},
+      });
+    };
+    zoomBtn?.addEventListener('click',openLightbox);
+    active.addEventListener('click',openLightbox);
     try {
       const savedView=Number(sessionStorage.getItem('aetherterm-preview-view'));
       if(Number.isInteger(savedView)&&savedView>=0&&savedView<buttons.length)view=savedView;
@@ -119,18 +152,44 @@ const first = themes[0].shots[0];
     flex-wrap: wrap;
     gap: 12px 16px;
   }
-  .theme-label {
+  .theme-picker {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .theme-label {
     font-size: 13px;
     color: var(--text-2);
     font-weight: 500;
+    margin-right: 4px;
+  }
+  .theme-step {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
   }
   .select-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
+  }
+  .appearance-dot {
+    position: absolute;
+    left: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: #f5f5f7;
+  }
+  .appearance-dot[data-appearance='dark'] {
+    background: #1c1d22;
+    border-color: rgba(255, 255, 255, 0.3);
   }
   select {
     appearance: none;
@@ -143,11 +202,12 @@ const first = themes[0].shots[0];
     border: 1px solid var(--line);
     box-shadow: var(--specular);
     border-radius: 999px;
-    padding: 5px 30px 5px 13px;
+    padding: 5px 30px 5px 26px;
     max-width: 100%;
     cursor: pointer;
     transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
   }
+  .tg-zoomable { cursor: zoom-in; }
   select:hover {
     border-color: var(--line-strong);
     background: var(--surface-3);

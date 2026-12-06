@@ -1,0 +1,22 @@
+date: 2026-12-06
+title:
+  zh: AetherMail 正式上线官网，同步更新全系图标、v3.x/v1.x 截图与交互舞台
+  en: AetherMail arrives on Aether Native alongside refreshed icons, screenshots, and an interactive preview stage
+summary:
+  zh: 全新原生 macOS 邮件客户端 AetherMail（v1.4.1）现已上线官网；同步刷新 AetherScreens、AetherNotchQuota、AetherRoute 等应用最新图标、截图与交互看图体验。
+  en: Our native SwiftUI + Rust email client AetherMail (v1.4.1) is now live on the site, alongside refreshed icons, latest app screenshots, and an upgraded interactive preview stage.
+body:
+  - zh: "全新原生 macOS 邮件客户端 AetherMail（最新 v1.4.1）正式加入 Aether Native 软件家族。采用 SwiftUI + Rust + SQLite + Tantivy 打造，支持多邮箱统一聚合、10 万封邮件毫秒级中文分词全文检索、验证码与账单物流智能提取，以及零云端中转的本地自动化规则引擎。"
+    en: "AetherMail (v1.4.1), our native macOS email client built with SwiftUI, Rust, SQLite, and Tantivy, has officially joined the Aether Native lineup with multi-inbox aggregation, sub-millisecond search across 100k messages, smart OTP/invoice/logistics extraction, and local automation rules."
+  - zh: "本次官网也完成了一次全面焕新：首页顶部工作室舞台升级为支持 13 款应用无缝导览的交互式预览区；各产品详情页新增缩略图胶片条与高清放大灯箱；全面校准各款应用的真实 macOS 最低版本要求，并同步刷新 AetherScreens（v3.0.0）、AetherNotchQuota（v0.3.0）、AetherRoute（v3.5.3）、AetherFilm（v1.0.0）与 AetherSwitch（v2.0.0）的最新图标、实机截图与特性说明。"
+    en: "The site itself has also been upgraded with an interactive multi-app hero preview stage and full 13-app dock, filmstrip thumbnails and a full-screen screenshot lightbox on product pages, accurate per-app minimum macOS badges, and refreshed icons, screenshots, and release copy across AetherScreens, AetherNotchQuota, AetherRoute, AetherFilm, and AetherSwitch."
+links:
+  - label: { zh: 查看 AetherMail, en: Explore AetherMail }
+    href: /apps/aethermail/
+  - label: { zh: 浏览全部 13 款应用, en: Browse all 13 apps }
+    href: /#apps
+apps:
+  - aethermail
+pinned: false
+push: false
+draft: false

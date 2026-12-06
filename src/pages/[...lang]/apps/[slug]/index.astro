@@ -57,6 +57,16 @@ const fulls = await Promise.all(d.gallery.map(async (s) => (await getImage({ src
 const fullsDark = hasDark
   ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: darkOf(s)!, format: 'webp', quality: 90 })).src))
   : [];
+const thumbs = d.gallery.length > 1
+  ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: shotOf(s), width: 220, format: 'webp', quality: 70 })).src))
+  : [];
+const thumbsDark = d.gallery.length > 1 && hasDark
+  ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: darkOf(s)!, width: 220, format: 'webp', quality: 70 })).src))
+  : [];
+const showcaseFulls = d.showcase
+  ? await Promise.all(d.showcase.items.map(async (x) => (await getImage({ src: x.image, format: 'webp', quality: 90 })).src))
+  : [];
+const minSysLabel = d.minimumSystemVersion ? `macOS ${d.minimumSystemVersion.replace(/\.0$/, '')}+` : 'macOS';
 const ogImage = d.gallery[0] ? (await getImage({ src: shotOf(d.gallery[0]), width: 1200, format: 'png' })).src : undefined;
 
 const subnav = [
@@ -114,7 +124,7 @@ const featClass = (i: number, total: number) => {
         <p class="req muted"><Text v={d.hero.requirements} lang={lang} /></p>
         <p class="hero-trust muted">
           <span>{zh ? 'Apple M 系列芯片' : 'Apple M-Series'}</span>
-          <span>macOS 26+</span>
+          <span>{minSysLabel}</span>
           <span>{zh ? 'Apple 公证' : 'Apple Notarized'}</span>
           {latest?.sha256 && <span>{zh ? 'SHA-256 校验' : 'SHA-256 Verified'}</span>}
           <a class="more" href="#reviews">{zh ? '评分与评论 ↓' : 'Reviews & ratings ↓'}</a>
@@ -126,9 +136,12 @@ const featClass = (i: number, total: number) => {
     <div class="wrap">
       {d.themeGallery && <ThemeGallery gallery={d.themeGallery} name={d.name} lang={lang} />}
       {!d.themeGallery && d.gallery.length > 0 && (
-        <div class="stage" data-reveal data-has-dark={hasDark ? 'true' : undefined} data-look="light">
+        <div class="stage" data-reveal data-has-dark={hasDark ? 'true' : undefined} data-stage-tone={d.galleryTone} data-look="light">
           <div class="stage-top">
-            <span class="eyebrow">{d.name} for Mac</span>
+            <div class="stage-head-meta">
+              <span class="eyebrow">{d.name} for Mac</span>
+              {d.gallery.length > 1 && <span class="stage-counter" data-stage-counter>1 / {d.gallery.length}</span>}
+            </div>
             <div class="stage-tools">
               {d.gallery.length > 1 && <button class="icon-btn" type="button" data-autoplay aria-pressed="true">{zh ? '暂停轮播' : 'Pause slideshow'}</button>}
               {hasDark && (
@@ -138,24 +151,43 @@ const featClass = (i: number, total: number) => {
                   <button type="button" data-look-btn="dark" aria-pressed="false">{u.lookDark}</button>
                 </div>
               )}
+              <button class="icon-btn" type="button" data-stage-zoom>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+                <span>{zh ? '放大预览' : 'Zoom'}</span>
+              </button>
               <a class="more" id="stage-full" href={fulls[0]} target="_blank" rel="noopener">{u.openFull}</a>
             </div>
           </div>
           <div class="stage-shots">
+            {d.gallery.length > 1 && (
+              <>
+                <button class="stage-arrow stage-prev" type="button" data-stage-prev aria-label={zh ? '上一张截图' : 'Previous screenshot'}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="stage-arrow stage-next" type="button" data-stage-next aria-label={zh ? '下一张截图' : 'Next screenshot'}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </>
+            )}
             {d.gallery.map((s, i) => (
-              <figure data-shot={i} data-active={i === 0 ? 'true' : undefined} data-seen={i === 0 ? 'true' : undefined} style={`--w: ${shotWidth(s)}%`}>
-                <Image class="layer layer-light" src={shotOf(s)} alt={`${d.name} — ${t(s.label, lang)}`} widths={[480, 800, 1400, 2000]} quality={75} sizes="(max-width: 1120px) 100vw, 1072px" loading={i === 0 ? 'eager' : 'lazy'} data-full={fulls[i]} />
+              <figure data-shot={i} data-label={t(s.label, lang)} data-active={i === 0 ? 'true' : undefined} data-seen={i === 0 ? 'true' : undefined} style={`--w: ${shotWidth(s)}%`}>
+                <Image class="layer layer-light" src={shotOf(s)} alt={`${d.name} — ${t(s.label, lang)}`} widths={[480, 800, 1400, 2000]} quality={78} sizes="(max-width: 1120px) 100vw, 1072px" loading={i === 0 ? 'eager' : 'lazy'} data-full={fulls[i]} />
                 {hasDark && (
-                  <Image class="layer layer-dark" src={darkOf(s)!} alt={`${d.name} — ${t(s.label, lang)} (${u.lookDark})`} widths={[480, 800, 1400, 2000]} quality={75} sizes="(max-width: 1120px) 100vw, 1072px" loading="lazy" data-full={fullsDark[i]} />
+                  <Image class="layer layer-dark" src={darkOf(s)!} alt={`${d.name} — ${t(s.label, lang)} (${u.lookDark})`} widths={[480, 800, 1400, 2000]} quality={78} sizes="(max-width: 1120px) 100vw, 1072px" loading="lazy" data-full={fullsDark[i]} />
                 )}
               </figure>
             ))}
           </div>
           {d.gallery.length > 1 && (
-            <div class="seg stage-tabs" role="group" aria-label={u.screenshots}>
-              <span class="seg-pill" aria-hidden="true"><i class="seg-progress"></i></span>
+            <div class="stage-filmstrip" role="group" aria-label={u.screenshots}>
               {d.gallery.map((s, i) => (
-                <button type="button" data-target={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t(s.label, lang)}</button>
+                <button class="film-item" type="button" data-target={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <span class="film-thumb">
+                    <img class="thumb-light" src={thumbs[i]} alt="" loading="lazy" decoding="async" />
+                    {hasDark && <img class="thumb-dark" src={thumbsDark[i]} alt="" loading="lazy" decoding="async" />}
+                  </span>
+                  <span class="film-label">{t(s.label, lang)}</span>
+                </button>
               ))}
             </div>
           )}
@@ -278,9 +310,14 @@ const featClass = (i: number, total: number) => {
           </div>
         </div>
         <div class:list={['sc-grid', { 'sc-even': d.showcase.items.length === 4 || d.showcase.items.length === 2 }]}>
-          {d.showcase.items.map((x) => (
-            <figure class="card sc-card">
-              <div class="sc-img"><Image src={x.image} alt={t(x.title, lang)} width={Math.round(x.image.width / 2)} densities={[1, 2]} /></div>
+          {d.showcase.items.map((x, idx) => (
+            <figure class="card sc-card" data-showcase-item={idx} data-full={showcaseFulls[idx]} data-title={t(x.title, lang)} data-caption={t(x.caption, lang)}>
+              <button class="sc-img sc-trigger" type="button" aria-label={`${t(x.title, lang)} — ${zh ? '点击放大' : 'Zoom'}`}>
+                <Image src={x.image} alt={t(x.title, lang)} width={Math.round(x.image.width / 2)} densities={[1, 2]} />
+                <span class="sc-zoom" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+                </span>
+              </button>
               <figcaption><b><Text v={x.title} lang={lang} /></b><span><Text v={x.caption} lang={lang} /></span></figcaption>
             </figure>
           ))}
@@ -471,9 +508,13 @@ const featClass = (i: number, total: number) => {
   const stage = document.querySelector<HTMLElement>('.stage');
   const full = document.getElementById('stage-full') as HTMLAnchorElement | null;
   const figures = Array.from(document.querySelectorAll<HTMLElement>('.stage-shots figure'));
-  const tabs = document.querySelector<HTMLElement>('.stage-tabs');
-  const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.stage-tabs button'));
+  const tabs = document.querySelector<HTMLElement>('.stage-filmstrip');
+  const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.stage-filmstrip button'));
   const lookButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look-btn]'));
+  const counterEl = document.querySelector<HTMLElement>('[data-stage-counter]');
+  const prevStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-prev]');
+  const nextStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-next]');
+  const zoomStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-zoom]');
   let current = 0;
 
   // 分段控件的滑块：移动到被按下的按钮下方
@@ -500,9 +541,9 @@ const featClass = (i: number, total: number) => {
     figures.forEach((f, k) => (k === i ? (f.dataset.active = 'true') : delete f.dataset.active));
     current = i;
     tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    placePill(tabs, tabButtons[i]);
+    if (counterEl) counterEl.textContent = `${i + 1} / ${figures.length}`;
     syncFull();
-    // 只横向滚动标签栏让当前项居中；不用 scrollIntoView，以免自动轮播时把整页拽走
+    // 只横向滚动胶片条让当前项居中；不用 scrollIntoView，以免自动轮播时把整页拽走
     const btn = tabButtons[i];
     if (tabs && btn && tabs.scrollWidth > tabs.clientWidth) {
       tabs.scrollTo({ left: btn.offsetLeft - (tabs.clientWidth - btn.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
@@ -608,7 +649,6 @@ const featClass = (i: number, total: number) => {
   }
 
   const layoutPills = () => {
-    placePill(tabs, tabButtons[current]);
     const look = stage?.dataset.look ?? 'light';
     placePill(lookButtons[0]?.parentElement ?? null, lookButtons.find((b) => b.dataset.lookBtn === look));
   };
@@ -616,6 +656,77 @@ const featClass = (i: number, total: number) => {
   addEventListener('resize', layoutPills);
   document.fonts?.ready.then(layoutPills);
   requestAnimationFrame(() => stage?.classList.add('pills-ready'));
+
+  prevStageBtn?.addEventListener('click', () => {
+    stopAutoplay();
+    show((current - 1 + figures.length) % figures.length);
+  });
+  nextStageBtn?.addEventListener('click', () => {
+    stopAutoplay();
+    show((current + 1) % figures.length);
+  });
+
+  const openStageLightbox = () => {
+    const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
+    if (!lb || !stage || !figures.length) return;
+    stopAutoplay();
+    const hasDarkMode = stage.dataset.hasDark === 'true';
+    const items = figures.map((f) => {
+      const light = f.querySelector<HTMLImageElement>('.layer-light');
+      const dark = f.querySelector<HTMLImageElement>('.layer-dark');
+      return {
+        src: light?.dataset.full ?? light?.src ?? '',
+        darkSrc: dark?.dataset.full ?? dark?.src,
+        full: light?.dataset.full,
+        darkFull: dark?.dataset.full,
+        title: f.dataset.label ?? light?.alt ?? '',
+      };
+    });
+    lb.open({
+      items,
+      index: current,
+      hasDark: hasDarkMode,
+      look: stage.dataset.look === 'dark' ? 'dark' : 'light',
+      onIndexChange: (nextIdx: number) => show(nextIdx),
+      onLookChange: (nextLook: 'light' | 'dark') => {
+        manualLook = nextLook;
+        setLook(nextLook);
+      },
+    });
+  };
+  zoomStageBtn?.addEventListener('click', openStageLightbox);
+  figures.forEach((f) => f.addEventListener('click', openStageLightbox));
+
+  const showcaseFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-item]'));
+  if (showcaseFigures.length) {
+    const scItems = showcaseFigures.map((el) => ({
+      src: el.dataset.full ?? el.querySelector('img')?.src ?? '',
+      full: el.dataset.full ?? el.querySelector('img')?.src ?? '',
+      title: el.dataset.title ?? '',
+      caption: el.dataset.caption ?? '',
+    }));
+    showcaseFigures.forEach((el, idx) => {
+      el.querySelector('.sc-trigger')?.addEventListener('click', () => {
+        const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
+        lb?.open({ items: scItems, index: idx });
+      });
+    });
+  }
+
+  const subLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.sn-links a[href^="#"]'));
+  if (subLinks.length && 'IntersectionObserver' in window) {
+    const targets = subLinks.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as Element[];
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible[0]) return;
+        const id = `#${visible[0].target.id}`;
+        subLinks.forEach((a) => a.toggleAttribute('data-current', a.getAttribute('href') === id));
+      },
+      { rootMargin: '-120px 0px -55% 0px', threshold: 0 },
+    );
+    targets.forEach((t) => navObserver.observe(t));
+  }
 </script>
 
 <style>
@@ -663,8 +774,13 @@ const featClass = (i: number, total: number) => {
   .sn-links a {
     transition: color 0.15s var(--ease-out);
   }
-  .sn-links a:hover {
+  .sn-links a:hover,
+  .sn-links a[data-current] {
     color: var(--text);
+  }
+  .sn-links a[data-current] {
+    color: var(--accent);
+    font-weight: 600;
   }
   .subnav .btn {
     flex: none;
@@ -756,11 +872,27 @@ const featClass = (i: number, total: number) => {
     padding: 0 6px 14px;
     flex-wrap: wrap;
   }
+  .stage-head-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stage-counter {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
   .stage-tools {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
   .stage-shots {
     position: relative;
@@ -771,9 +903,39 @@ const featClass = (i: number, total: number) => {
     background: radial-gradient(120% 100% at 50% 0%, #f1f3f7 0%, #e5e8ef 100%);
   }
   .stage[data-look='dark'] .stage-shots,
-  :global([data-theme='dark']) .stage:not([data-has-dark]) .stage-shots {
+  .stage[data-stage-tone='dark'] .stage-shots,
+  :global([data-theme='dark']) .stage:not([data-has-dark]):not([data-stage-tone='light']) .stage-shots {
     background: radial-gradient(120% 100% at 50% 0%, #191b22 0%, #0d0e13 100%);
   }
+  .stage-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(20, 22, 28, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+  .stage-shots:hover .stage-arrow,
+  .stage-shots:focus-within .stage-arrow {
+    opacity: 1;
+  }
+  .stage-arrow:hover {
+    background: rgba(20, 22, 28, 0.82);
+    transform: translateY(-50%) scale(1.06);
+  }
+  .stage-prev { left: 14px; }
+  .stage-next { right: 14px; }
   .stage-shots figure {
     position: absolute;
     inset: 0;
@@ -781,6 +943,7 @@ const featClass = (i: number, total: number) => {
     place-items: center;
     padding: 3.2% 3.6%;
     opacity: 0;
+    cursor: zoom-in;
     transform: translateY(6px) scale(0.992);
     transition: opacity 0.45s var(--ease-out), transform 0.52s var(--ease-out);
   }
@@ -882,16 +1045,79 @@ const featClass = (i: number, total: number) => {
     padding: 4px 12px;
     font-size: 12px;
   }
-  .stage-tabs {
+  .stage-filmstrip {
     display: flex;
-    width: max-content;
-    max-width: 100%;
+    gap: 10px;
     margin: 16px auto 0;
+    padding: 4px 2px 2px;
+    max-width: 100%;
+    width: max-content;
     overflow-x: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
   }
-  .stage-tabs::-webkit-scrollbar {
+  .film-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 116px;
+    flex: none;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+  .film-item:hover {
+    border-color: var(--line-strong);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+  .film-item[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .film-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .film-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .film-thumb .thumb-dark {
     display: none;
+  }
+  .stage[data-look='dark'] .film-thumb:has(.thumb-dark) .thumb-light {
+    display: none;
+  }
+  .stage[data-look='dark'] .film-thumb:has(.thumb-dark) .thumb-dark {
+    display: block;
+  }
+  .film-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .film-item[aria-pressed='true'] .film-label {
+    color: var(--accent);
+    font-weight: 600;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1034,16 +1260,44 @@ const featClass = (i: number, total: number) => {
     flex-direction: column;
   }
   .sc-img {
+    position: relative;
+    width: 100%;
     display: grid;
     place-items: center;
     min-height: 168px;
     padding: 20px;
     border-radius: 14px;
-    background: var(--bg-alt);
+    background: radial-gradient(110% 100% at 50% 0%, #f1f3f8 0%, #e6e9f0 100%);
     border: 1px solid var(--line);
+    cursor: zoom-in;
+    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
   }
-  .band-alt .sc-img {
-    background: var(--surface-2);
+  .sc-img:hover {
+    border-color: var(--line-strong);
+  }
+  .sc-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
+    color: var(--text-2);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+  }
+  .sc-img:hover .sc-zoom,
+  .sc-img:focus-visible .sc-zoom {
+    opacity: 1;
+    transform: scale(1);
+  }
+  :global([data-theme='dark']) .sc-img {
+    background: radial-gradient(110% 100% at 50% 0%, #1c1e26 0%, #121318 100%);
   }
   .sc-img :global(img) {
     max-width: 100%;
@@ -1387,7 +1641,11 @@ const featClass = (i: number, total: number) => {
     .stage-top { padding: 4px 6px 10px; }
     .stage-shots { aspect-ratio: 1145 / 760; border-radius: 14px; }
     .stage-shots figure { padding: 2.5%; }
-    .stage-tabs { justify-content: flex-start; }
+    .stage-arrow { opacity: 1; width: 32px; height: 32px; }
+    .stage-prev { left: 8px; }
+    .stage-next { right: 8px; }
+    .stage-filmstrip { justify-content: flex-start; }
+    .film-item { width: 96px; }
     .release-line { padding: 14px; }
     .rl-sum { flex-basis: 100%; }
     .sc-grid, .sc-grid.sc-even { grid-template-columns: 1fr; }

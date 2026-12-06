@@ -1,6 +1,8 @@
-# AetherNotchQuota 软件介绍（内容整理自 github.com/bcblr1993/AetherNotchQuota 的 README 与 PRIVACY.md）
+# AetherNotchQuota 软件介绍
 name: AetherNotchQuota
-order: 2
+order: 3
+category: dev
+galleryTone: dark
 repo: https://github.com/bcblr1993/AetherNotchQuota
 minimumSystemVersion: "13.0"
 sparklePublicKey: gFoiXS+rSGkGXDFDZ4Bty0KZkcDSBmCNXwggh3hljak=
@@ -8,173 +10,162 @@ sparklePublicKey: gFoiXS+rSGkGXDFDZ4Bty0KZkcDSBmCNXwggh3hljak=
 appcastMode: mirror
 icon: ./media/icon-025.png
 iconScale: 0.92
-tech: [ Swift / AppKit ]
+tech: [Swift / AppKit, AppIntents, HEIC Sprites]
 
 tagline:
-  zh: 你的 Mac 上的 AI 额度助手
-  en: An AI quota companion for your Mac
+  zh: 你的 Mac 上的 AI 订阅额度助手与桌面灵宠
+  en: Your Mac AI quota dashboard & living desktop companion
+
 summary:
-  zh: "查看 Codex、Claude 与 Antigravity 订阅额度和重置时间，支持刘海、菜单栏、侧边栏与多账号。抹茶小龟、枫糖小狐和小幽灵带来可开关的桌面互动。"
-  en: "Track Codex, Claude and Antigravity subscription quotas and resets across multiple accounts, in the notch, menu bar or sidebar. Matcha turtle, Maple fox and Little ghost add optional desktop interactions."
+  zh: "一站查看 Codex、Claude 与 Antigravity 多账号订阅额度与重置节奏；v0.3.0 新增 macOS 27 零遮挡顶部悬浮药丸、10pt 贴边侧栏微把手、全家桶一屏总览智能推荐、独立解耦的活体桌面灵宠（星尘灵狐 / 月影黑猫）与 App Intents 快捷指令。"
+  en: "Track Codex, Claude, and Antigravity subscription quotas and reset windows across multiple accounts; v0.3.0 adds a zero-occlusion below-menubar pill for macOS 27+, a slim 10pt edge-docked sidebar handle, a unified quota dashboard, independent living desktop spirits (Stardust Kitsune & Moonshadow Kitty), and App Intents."
 
 platforms:
   - id: mac
     status: available
-    requirement: { zh: Apple M 系列芯片 · macOS 26+, en: Apple M-series · macOS 26+ }
+    requirement: { zh: Apple M 系列芯片 · macOS 13+, en: Apple M-series · macOS 13+ }
+
+cardStats:
+  - value: "0.015%"
+    label: { zh: 灵宠静止 CPU, en: Idle spirit CPU }
+  - value: "4 种形态"
+    label: { zh: 悬浮·刘海·侧栏·菜单栏, en: Pill · Notch · Sidebar · Bar }
+  - value: "零额外请求"
+    label: { zh: 缓存驱动智能推荐, en: Cache-driven insights }
 
 hero:
-  eyebrow: { zh: Codex · Claude · Antigravity, en: Codex · Claude · Antigravity }
+  eyebrow: { zh: Codex · Claude · Antigravity · 0.3.0, en: Codex · Claude · Antigravity · 0.3.0 }
   title: { zh: "AI 额度，\n一眼就知道。", en: "Your AI quotas.\nAt a glance." }
   lead:
-    zh: "把 Codex、Claude、Antigravity 的订阅额度放在刘海、菜单栏或可拖动侧边栏。
-
-      按自己的习惯选账号、调顺序、换上绘本伙伴。"
-    en: "Keep Codex, Claude and Antigravity quotas in the notch, menu bar or a draggable sidebar.
-
-      Choose your accounts, set their order and pick a storybook companion."
+    zh: "把 Codex、Claude 与 Antigravity 的多账号订阅额度放在零遮挡悬浮药丸、菜单栏并排、或贴边收起的微型侧栏里。\n搭配独立开启的活体桌面灵宠「星尘灵狐」与「月影黑猫」，好看又毫不打扰。"
+    en: "Keep Codex, Claude, and Antigravity quotas in a zero-occlusion floating pill, side-by-side menu bar items, or an auto-collapsing edge sidebar.\nPair it with independent living desktop spirits — Stardust Kitsune and Moonshadow Kitty."
   requirements:
-    zh: Apple M 系列芯片 · macOS 26+ · 需要先在对应软件中登录订阅账号
-    en: "Apple M-series · macOS 26+ · Sign in to each service's own app first"
+    zh: Apple M 系列芯片 · macOS 13+ · 需要先在对应软件中登录订阅账号
+    en: "Apple M-series · macOS 13+ · Sign in to each service's own app first"
+
 notice:
   zh: AetherNotchQuota 是独立开发的非官方工具，与 OpenAI、Anthropic、Google 无关联。Codex、Claude、Antigravity 及相关标识归各自权利人所有。
-  en: AetherNotchQuota is an independent, unofficial tool and is not affiliated with OpenAI, Anthropic or Google. Codex, Claude, Antigravity and related marks belong to their respective owners.
+  en: AetherNotchQuota is an independent, unofficial tool and is not affiliated with OpenAI, Anthropic, or Google. Codex, Claude, Antigravity, and related marks belong to their respective owners.
+
+gallery:
+  - label:
+      zh: 0.3.0 · 全家桶一屏总览
+      en: 0.3.0 · Unified Quota Dashboard
+    zh: ./media/dashboard-030.png
+  - label:
+      zh: 0.3.0 · 侧边栏双周期详情
+      en: 0.3.0 · Sidebar Dual-Window Details
+    zh: ./media/sidebar-detail-030.png
+  - label:
+      zh: 0.3.0 · 外观模式与灵宠设置
+      en: 0.3.0 · Display & Companion Settings
+    zh: ./media/preferences-zh-030.png
+    en: ./media/preferences-en-030.png
 
 showcase:
-  eyebrow: { zh: 实际界面, en: Real interface }
-  title: { zh: 三种显示方式，随你摆放。, en: Three ways to see it. Put it anywhere. }
+  eyebrow:
+    zh: 灵动形态与活体灵宠
+    en: Adaptive Surfaces & Living Spirits
+  title:
+    zh: 零遮挡悬浮、贴边微把手与桌面灵宠。
+    en: "Zero-occlusion pills, edge handles & living desktop spirits."
   lead:
-    zh: 刘海附近紧凑显示、菜单栏点击查看，或在任意显示器上放置可拖动的侧边栏。
-    en: Compact in the notch, one click away in the menu bar, or a draggable sidebar on any display.
+    zh: 无论全屏写代码还是多屏协同，总能以最克制、最顺手的方式随时掌握额度余量。
+    en: Stay aware of remaining quotas without covering menu bars or distracting your focus.
   note:
-    zh: "额度界面图来自 0.1.24，账号、数值和时间为演示数据。当前 0.1.28 的伙伴外观与互动以实际安装版本为准。"
-    en: "Quota interface captures are from 0.1.24 with demo accounts, values and times. Companion artwork and interactions follow the installed 0.1.28 release."
+    zh: "以上界面采集自 0.2.0 / 0.3.0 实机验收截图（账号与额度为演示数据）。"
+    en: "Captured from 0.2.0 and 0.3.0 release verification runs with demo quota data."
   items:
     - title:
-        zh: 侧边栏详情
-        en: Sidebar details
+        zh: 零遮挡安全悬浮药丸
+        en: Zero-Occlusion Floating Pill
       caption:
-        zh: 多账号一起看，悬停查看详情、点击固定；背景跟随伙伴配色。
-        en: See all accounts together. Hover for details or click to pin, with a background matching your companion.
-      image: ./media/sidebar-detail-024.png
+        zh: 在 macOS 27+ 自动下移至菜单栏下方安全悬浮，绝不遮挡系统菜单与摄像头；旧版系统仍贴合刘海且可一键切换。
+        en: Hovers safely below the menu bar on macOS 27+ without covering system icons or the notch, with classic notch-hugging mode still available.
+      image: ./media/island-030.png
     - title:
-        zh: 菜单栏面板
-        en: Menu bar panel
+        zh: 贴边 10pt 彩色微把手
+        en: 10pt Edge-Docked Sidebar Strip
       caption:
-        zh: 一次显示一个账号的详细额度，点击头像循环切换。
-        en: One account at a time in full detail. Click the avatar to cycle.
-      image: ./media/menu-single-detail-024.png
+        zh: 侧边栏支持 5h / 7d 双周期微型进度条，闲置自动收起为 10pt 贴边彩色微把手，鼠标滑到边缘秒展开。
+        en: Shows dual 5h / 7d mini bars and auto-collapses into a 10pt colored edge strip when idle, expanding on hover.
+      image: ./media/sidebar-strip-030.png
     - title:
-        zh: 灵动岛展开
-        en: Notch details
+        zh: 星尘灵狐 · 星光能量球互动
+        en: Stardust Kitsune · Orb Play
       caption:
-        zh: 收起时只显示图标和百分比，展开后查看各周期数据。
-        en: Just an icon and a percentage when collapsed; every quota window when expanded.
-      image: ./media/details-024.png
+        zh: 24 帧透明 HEIC 精灵图集 GPU 切帧渲染，支持底边漫游、爬墙偷看、揉肚皮及 ⌥ 点击抛球互动，静止 CPU 仅 0.015%。
+        en: 24-frame transparent HEIC sprite sheets rendered on GPU with wall-peeking, belly rubs, and ⌥-click orb play at 0.015% idle CPU.
+      image: ./media/kitsune-orb-020.png
     - title:
-        zh: Antigravity 多实例
-        en: Antigravity instances
+        zh: 月影黑猫 · 独立桌面灵宠层
+        en: Moonshadow Kitty · Independent Spirit Layer
       caption:
-        zh: 支持多个 Antigravity 实例与账号，使用自定义别名显示。
-        en: Multiple Antigravity instances and accounts, shown with your own aliases.
-      image: ./media/multi-instance-024.png
+        zh: 0.3.0 将桌面灵宠独立解耦：无论用侧边栏、菜单栏还是悬浮药丸都可开启，双击灵宠即可一键呼出总览面板。
+        en: Decoupled in 0.3.0 so spirits work alongside any display mode; double-click your companion to open the unified dashboard.
+      image: ./media/astral-kitty-020.png
 
 features:
-  eyebrow: { zh: 日常使用, en: Everyday use }
-  title: { zh: 按你的习惯，放在手边。, en: Make it part of your desktop. }
-  lead: { zh: 显示方式、账号顺序和绘本外观都由你选择。, en: "Choose the display mode, account order and character that suit you." }
+  eyebrow: { zh: 0.3.0 核心升级, en: What’s in 0.3.0 }
+  title: { zh: 一屏对比多账号，灵动又省电。, en: Compare every account in one view. Light on every watt. }
+  lead: { zh: 从全局快捷键、消耗节奏提醒到 0 Hz 静止节能架构，专为重度 AI 开发者打磨。, en: "From global hotkeys and burn-pace hints to a 0 Hz idle spirit architecture built for heavy AI workflows." }
   items:
     - kicker:
-        zh: 三种模式
-        en: Three display modes
+        zh: 0.3.0 灵动形态
+        en: 0.3.0 Adaptive Modes
       title:
-        zh: 刘海、菜单栏或侧边栏
-        en: Notch, menu bar or sidebar
+        zh: 零遮挡悬浮药丸、并排菜单栏与贴边微把手
+        en: Zero-occlusion pill, multi-tool menu bar & edge sidebar
       body:
-        zh: 灵动岛常驻图标与百分比；菜单栏点击查看一个账号；侧边栏同时排列已选账号，可自由拖动到任意显示器。
-        en: A compact icon and percentage by the notch, one account at a time in the menu bar, or all selected accounts in a sidebar you can drag to any display.
+        zh: 菜单栏支持最多 4 个账号并排直显；侧边栏新增 5h / 7d 双周期微进度条与闲置 10pt 贴边微把手；顶部灵动模式在 macOS 27+ 自动切换至菜单栏下方安全悬浮，不挡系统控制中心。
+        en: Display up to 4 accounts side-by-side in the menu bar, dock a slim sidebar with 5h/7d mini bars that collapses into a 10pt edge strip, or hover safely below the menu bar on macOS 27+.
       details:
-        - zh: 灵动岛详情在 15 秒无操作后收起；菜单栏点击头像切换账号。
-          en: Notch details close after 15 seconds of inactivity. Click the avatar in the menu bar panel to switch accounts.
-        - zh: 灵动岛和菜单栏可每分钟自动轮换；侧边栏按设定顺序固定排列。
-          en: Optional one-minute rotation in notch and menu bar modes; the sidebar keeps accounts in your chosen order.
-        - zh: 侧边栏靠近左右边缘时吸附；鼠标跨屏不会带走它，只有主动拖动才换屏。
-          en: Dock the sidebar to either edge. Moving your pointer between displays does not move it; dragging does.
+        - zh: 支持全局快捷键（默认 ⌥⇧Q）随时在任何桌面或全屏空间呼出总览面板。
+          en: Summon the unified dashboard from anywhere using a customizable global hotkey (⌥⇧Q by default).
+        - zh: 侧边栏靠近左右边缘自动吸附；鼠标跨屏不会误带走，只有主动拖动才换屏。
+          en: Docks cleanly to either display edge and moves across screens only when explicitly dragged.
     - kicker:
-        zh: 绘本伙伴
-        en: Storybook companions
+        zh: 全家桶总览与节奏
+        en: Dashboard & Pace
       title:
-        zh: "三位绘本伙伴，陪你工作"
-        en: "Three storybook companions"
+        zh: 全家桶一屏总览 · 智能推荐充裕账号与主关注池
+        en: Unified Dashboard · Best-pool recommendation & star pinning
       body:
-        zh: "0.1.28 精选抹茶小龟、枫糖小狐与小幽灵。单击触发互动，拖动时呈现悬空与落地反馈；右键菜单可点播动作，或关闭日常动作与活泼互动。"
-        en: "Version 0.1.28 focuses on Matcha turtle, Maple fox and Little ghost. Click to interact, drag for lift-and-land feedback, and use the context menu to choose actions or turn off daily activities and playful interactions."
+        zh: 在总览页一屏对比 Codex、Claude 与 Antigravity 所有已选账号，零额外请求即可根据本地缓存智能推荐「当前最充裕」与「最快恢复」账号；支持点击星标置顶主关注池、折叠次要池与查看消耗节奏（即将重置 / 充裕 / 正常 / 偏紧）。
+        en: Compare Codex, Claude, and Antigravity side-by-side with zero extra network calls, surfacing the fullest and soonest-to-reset pools, star-pinned primary pools, and local burn-pace hints.
       details:
-        - zh: 每 10 分钟按顺序尝试提醒一个账号，提醒前先查询；失败或旧数据跳过。
-          en: Every 10 minutes, try one account at a time in order. Refresh before reminding and skip failed or stale results.
-        - zh: 监测到 5 小时或每周额度恢复至 100% 时，随机播放一种短暂庆祝动画。
-          en: When a five-hour or weekly quota is observed recovering to 100%, show a randomly chosen short celebration.
-        - zh: 提醒采用短暂回弹、轻摇或漂入，尊重系统减少动态效果和低电量模式。
-          en: Reminders use brief hops, sways or floating entrances and respect Reduce Motion and Low Power Mode.
-        - zh: 旧版伙伴偏好会回退到当前支持的外观；低电量与休眠时暂停日常动效。
-          en: Older character preferences fall back to a supported appearance. Daily animations pause on low power and during sleep.
+        - zh: 严格区分「真实 0% 耗尽」与「未知/未返回」，绝不臆测推算。
+          en: Strictly distinguishes true 0% exhaustion from unavailable or missing windows without guessing.
+        - zh: 支持 Antigravity 多实例独立识别、别名自定义与身份变更安全暂停。
+          en: Recognizes multiple Antigravity instances with custom aliases and identity-change safeguards.
     - kicker:
-        zh: 多账号
-        en: Multiple accounts
+        zh: 活体桌面灵宠
+        en: Living Desktop Spirits
       title:
-        zh: 只看你关心的账号
-        en: Show the accounts you care about
+        zh: 星尘灵狐 & 月影黑猫 · 0 Hz 静止节能架构
+        en: Stardust Kitsune & Moonshadow Kitty · 0 Hz idle engine
       body:
-        zh: 支持 Antigravity 多实例，用头像、身份和别名区分。勾选需要的账号，拖动调整顺序；额外实例默认不启用。
-        en: Identify Antigravity instances by avatar, identity and alias. Select your accounts and drag to reorder them; additional instances start disabled.
+        zh: 24 帧透明 HEIC 精灵图集搭配完整 2D 桌面物理：支持底边漫游、贴边爬墙偷看、搓肚子、轻抛反弹及抛球/饼干互动，还兼容旧版绘本伙伴。静止时彻底销毁 30 Hz 定时器，实测静止 CPU 低至 0.015%、0/s 空闲唤醒。
+        en: 24-frame transparent HEIC sprites with 2D physics — wall-peeking, belly rubs, gentle toss bounce, and orb/treat play. Completely destroys the 30 Hz timer at rest for 0.015% idle CPU and 0/s wakeups.
       details:
-        - zh: 普通运行中未勾选的账号不显示、不查询；只有一个账号时固定显示。
-          en: In normal use, unchecked accounts are neither shown nor queried. A single selected account stays fixed.
-        - zh: 受支持的实例可自动发现，也可手动指定应用与登录文件。
-          en: Supported instances can be discovered automatically or added with their app and sign-in file.
-        - zh: 账号身份变化时暂停该项，需重新确认；不同账号的额度不会相加。
-          en: An identity change pauses the instance until confirmed again. Quotas from different accounts are never added together.
+        - zh: 支持「边缘漫游 / 跟随光标 / 原地停留」三种模式，以及中/英/日三语词条。
+          en: Choose between Edge Roaming, Follow Cursor, or Stay Put across Simplified Chinese, English, and Japanese.
+        - zh: 0.3.0 起桌面灵宠与额度展示完全解耦，双击灵宠直接弹出总览面板。
+          en: Fully decoupled from display modes since 0.3.0 — double-click any spirit to open the dashboard.
     - kicker:
-        zh: 原生轻量
-        en: Native and lightweight
+        zh: 快捷指令与迁移
+        en: App Intents & Export
       title:
-        zh: 原应用关闭后也能查询
-        en: Query even with the original apps closed
+        zh: macOS 快捷指令、Spotlight 与纯偏好迁移
+        en: Shortcuts, Spotlight App Intents & credential-free backup
       body:
-        zh: 原生 Swift / AppKit，读取本机已有有效登录。不需要额外安装 Homebrew、Python 或 Node；仍需对应订阅授权和可用网络。
-        en: Native Swift and AppKit using valid sign-ins already on your Mac. No extra Homebrew, Python or Node installation; a supported subscription and working connection are still required.
+        zh: 原生接入 macOS App Intents，在 Spotlight 或快捷指令中无需打开窗口即可查询脱敏缓存额度；支持一键导出/导入纯 JSON 外观偏好，绝不包含任何登录凭据或密钥。
+        en: Native macOS App Intents query sanitized cached quotas from Shortcuts or Spotlight, alongside credential-free JSON preference export/import.
       details:
-        - zh: 正常运行每 3 分钟刷新已选账号，常规请求同账号至少间隔 30 秒。
-          en: Selected accounts refresh every 3 minutes in normal use, with at least 30 seconds between regular requests to the same account.
-        - zh: 自动轮换读取缓存，悬停和固定详情不额外查询；休眠时暂停新请求。
-          en: Rotation reads the cache. Hovering and pinning details do not query again; new requests pause during sleep.
-        - zh: 未提供的周期和重置时间明确标注，不自行推算。
-          en: Missing quota windows and reset times are labeled rather than estimated.
-    - kicker:
-        zh: 随时收起
-        en: Out of the way
-      title:
-        zh: 需要专注时，临时隐藏
-        en: Hide it when you need to focus
-      body:
-        zh: 可临时隐藏 15 分钟、1 小时、3 小时或 5 小时，也可通过菜单栏恢复入口立即显示。位置、外观和账号选择会保存在本机。
-        en: Hide for 15 minutes, 1 hour, 3 hours or 5 hours, or show it immediately from the menu bar recovery entry. Position, appearance and account choices are saved locally.
-      details:
-        - zh: 可以开启开机启动，退出应用后不保留后台进程。
-          en: Launch at login is optional. No app processes remain after quitting.
-    - kicker:
-        zh: 安装与更新
-        en: Install and update
-      title:
-        zh: 签名、公证，应用内升级
-        en: Signed and notarized with in-app updates
-      body:
-        zh: 面向 Apple M 系列芯片 Mac，支持 macOS 26+。正式 DMG 经过 Developer ID 签名和 Apple 公证，使用 Sparkle 检查、下载、校验并安装更新。
-        en: For Apple M-series Macs on macOS 26 or later. Official DMGs are Developer ID–signed and Apple-notarized; Sparkle checks, downloads, verifies and installs updates.
-      details:
-        - zh: 默认每天检查一次，也可手动检查；检查不会自动下载或安装。
-          en: Checks daily by default or on demand. Checking alone does not download or install updates.
-        - zh: 应用不收集使用遥测，不向开发者上传账号或额度；数据查询发送到对应服务。
-          en: No usage telemetry or account and quota uploads to the developer. Quota requests go to the matching service.
+        - zh: 正式 DMG 经 Apple Developer ID 签名与公证，应用内通过 Sparkle 双重签名清单检查更新。
+          en: Developer ID signed and Apple notarized DMG with Sparkle signed-feed in-app updates.
+        - zh: 正常运行仅按勾选账号每 3 分钟刷新一次，不收集任何遥测数据。
+          en: Refreshes checked accounts every 3 minutes with zero developer telemetry.
 
 faq:
   eyebrow: FAQ
@@ -187,15 +178,11 @@ faq:
       a: { zh: 不一定。周期、模型额度和重置时间取决于服务返回的数据。紧凑视图显示已知窗口中最少的剩余比例，展开后分别查看；未提供的字段会明确标注。, en: "Not always. Windows, model quotas and reset times depend on the service response. Compact views show the lowest known remaining percentage; open details for each window. Missing fields are labeled." }
     - q: { zh: 多个 Antigravity 账号怎么区分？, en: How are multiple Antigravity accounts distinguished? }
       a: { zh: 使用头像、账号身份、实例名称和自定义别名。可选择哪些显示并调整顺序；额外实例默认关闭，手动添加后也需勾选启用。, en: "By avatar, account identity, instance name and a custom alias. Choose which to show and set the order. Extra instances start disabled; manually added instances also need to be enabled." }
-    - q: { zh: 额度多久刷新一次？, en: How often do quotas refresh? }
-      a: { zh: 正常运行每 3 分钟刷新已勾选账号，常规请求同账号至少间隔 30 秒。每分钟自动轮换只读缓存；角色思考提醒每 10 分钟单独尝试一次，提醒前先查询。, en: "Selected accounts refresh every 3 minutes in normal use, with at least 30 seconds between regular requests to the same account. One-minute rotation reads the cache. Thought reminders separately try every 10 minutes and refresh before showing." }
     - q: { zh: 认证信息和额度会发送到哪里？, en: Where are credentials and quotas sent? }
       a: { zh: 为查询额度，认证信息仅通过 HTTPS 发往对应服务，不向开发者上传账号、额度或使用遥测。应用会保存本地偏好；头像下载和版本检查会产生普通网络请求，详细处理方式见隐私政策。, en: "For quota queries, credentials go over HTTPS only to the matching service. No accounts, quotas or usage telemetry are uploaded to the developer. Preferences are stored locally; avatar downloads and update checks make ordinary network requests. See the privacy policy for details." }
-    - q: { zh: 显示灰色或数据过期怎么办？, en: What if a quota is gray or stale? }
-      a: { zh: 灰色表示暂时无法读取。查看详情中的原因，检查网络或在原应用重新登录；旧数据会保留并标注。接口变化也可能导致兼容问题，反馈时不要上传凭据、Cookie 或完整认证文件。, en: "Gray means data is unavailable. Read the reason in details, check the connection or sign in again in the original app. Old data stays marked as stale. Upstream changes may also cause compatibility issues; never include credentials, cookies or complete sign-in files in reports." }
     - q: { zh: 支持第三方 API 中转站余额吗？, en: Does it support API relay balances? }
       a: { zh: 目前只适配订阅额度，不支持第三方 API 中转站余额，也不能用第三方 API Key 查询官方订阅额度。, en: "Only subscription quotas are supported. Third-party API relay balances and official subscription queries using third-party API keys are not supported." }
 
 cta:
   title: { zh: 把 AI 额度，放在手边。, en: Keep your AI quotas close. }
-  note: { zh: Apple M 系列芯片 · macOS 26+ · 签名并公证 · 应用内更新, en: Apple M-series · macOS 26+ · Signed & notarized · In-app updates }
+  note: { zh: Apple M 系列芯片 · macOS 13+ · 签名并公证 · 应用内更新, en: Apple M-series · macOS 13+ · Signed & notarized · In-app updates }

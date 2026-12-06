@@ -1,6 +1,7 @@
 name: AetherTransfer
 version: "1.0.0"
 order: 9
+category: network
 repo: https://github.com/bcblr1993/AetherTransfer
 icon: ./media/icon.png
 minimumSystemVersion: "26.0"

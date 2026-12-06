@@ -1,0 +1,107 @@
+# AetherMail 版本记录
+releases:
+  - version: "1.4.1"
+    build: "7"
+    date: 2026-12-06
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.4.1/AetherMail-1.4.1-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.4.1
+    sha256: 1df0f871a998af65173405f82e6392684410e09d22304284cc6fa1e3b53a9d58
+    badge:
+      zh: 正式版 · 长邮件滚动修复
+      en: Release · Long-HTML scroll fix
+    summary:
+      zh: 修复阅读窗格超长 HTML 邮件无法上下滚动与高度截断问题，切换邮件自动回顶并即时重置内联附件。
+      en: Fixes vertical scrolling and height clipping for long HTML emails in the reading pane, with automatic scroll-to-top on message switch.
+    notes:
+      - title:
+          zh: 修复与优化
+          en: Fixes & Improvements
+        items:
+          - zh: 引入 `ScrollForwardingWKWebView`，将垂直滚轮与触控板滑动平滑转发至外层阅读窗格，同时保留宽表格的水平滚动。
+            en: Introduced `ScrollForwardingWKWebView` to forward vertical scroll-wheel gestures to the outer ScrollView while keeping horizontal scrolling for wide tables.
+          - zh: 统一包裹 `#__aether_root` 并禁止内层垂直裁剪，将最大渲染高度上限从 4,800 px 提升至 40,000 px，并在远程图片加载或分栏调宽后自动重测高度。
+            en: Wrapped HTML bodies in `#__aether_root`, raised maximum rendered height from 4,800 px to 40,000 px, and re-measured dynamically after late image loads and pane resizes.
+          - zh: 使用 `ScrollViewReader` 在切换邮件时立即回到顶部并清空残留内联附件状态。
+            en: Added `ScrollViewReader` to reset scroll position to the top and clear inline attachment state immediately when switching messages.
+
+  - version: "1.4.0"
+    build: "6"
+    date: 2026-12-06
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.4.0/AetherMail-1.4.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.4.0
+    sha256: 201dd9e85bd1bc770d3832f450347808291d76a00a9191c2b121dc2cffe175bc
+    summary:
+      zh: 新增离线优先双向写回队列、IMAP IDLE 实时秒级推送、OAuth2 令牌自动刷新与渐进式后台历史邮件回填。
+      en: Adds an offline-first bidirectional writeback queue, real-time IMAP IDLE push supervisor, automatic OAuth2 token refresh, and progressive historical backfill.
+    notes:
+      - title:
+          zh: 新功能
+          en: New Features
+        items:
+          - zh: 离线优先双向写回队列（SQLite Schema v2 `pending_mutations`）：本地已读/星标/归档/删除操作立即落盘生效，并在网络恢复、系统唤醒或同步前自动回写至 IMAP、Gmail REST 与 Microsoft Graph。
+            en: Offline-first bidirectional writeback queue (`pending_mutations`) applies read, star, archive, and trash mutations locally and flushes them to IMAP, Gmail REST, and Microsoft Graph on reconnect or wake.
+          - zh: 每账号独立 IMAP IDLE 实时推流守护（遵循 RFC 2177 20 分钟保活与指数退避重连），验证码与重要邮件秒级送达。
+            en: Per-account IMAP IDLE supervisor with RFC 2177 20-minute keepalive and exponential backoff delivers OTPs and urgent emails within seconds.
+          - zh: 支持 OAuth2 令牌到期前 120 秒主动刷新并写回钥匙串；后台按 50 封分批渐进回填历史邮件（支持 30 天 / 1 年 / 全部历史保留策略）。
+            en: Proactive OAuth2 token refresh within 120s of expiry persisted to Keychain, plus batched 50-message background historical backfill with configurable retention windows.
+
+  - version: "1.3.0"
+    build: "5"
+    date: 2026-12-05
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.3.0/AetherMail-1.3.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.3.0
+    sha256: 2e96255fb199570c05d9ee6896066eca51d61def412a40bc41f340e46166d42f
+    summary:
+      zh: 批量高速 IMAP 同步与系统代理支持、真实发件人头像缓存、零轮询 Condvar 事件唤醒与单通道安全自动更新器。
+      en: Pipelined IMAP sync and system proxy tunneling, sender avatar caching, zero-polling Condvar event loop, and single-flight verified updater.
+    notes:
+      - title:
+          zh: 性能与体验提升
+          en: Performance & Experience
+        items:
+          - zh: 10-UID 流水线批量拉取邮件并复用 `TlsConnector`，自动探测 macOS 系统 HTTP/SOCKS5 代理；SQLite 切换至 `Immediate` 事务与 256 MB mmap，修复中文分词器 `O(N^2)` 瓶颈。
+            en: 10-UID pipelined IMAP fetch with `TlsConnector` reuse and macOS system proxy tunneling; SQLite `Immediate` transactions with 256 MB mmap and linear `O(N)` Jieba tokenization.
+          - zh: 新增发件人头像服务、右键重命名/移除账号、Condvar 零轮询后台唤醒（空闲 0.0% CPU）、验证码系统通知及防重入后台更新下载器。
+            en: Added cached sender avatars, sidebar rename/remove actions, Condvar zero-polling FFI wakeup, time-sensitive OTP notifications, and single-flight update downloads.
+
+  - version: "1.2.1"
+    build: "4"
+    date: 2026-12-05
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.2.1/AetherMail-1.2.1-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.2.1
+    sha256: f9e446a2522128be67bc12edf0864de9336520fd4452c8f77245f546429f38c9
+    summary:
+      zh: 显式绑定 `rustls` `aws_lc_rs` 加密提供程序修复真实 TLS IMAP/SMTP 连接，统一使用 `BODY.PEEK[]` 并暴露完整中文故障诊断提示。
+      en: Explicitly binds `rustls` `aws_lc_rs` crypto provider for live TLS IMAP/SMTP, switches sync fetch to `BODY.PEEK[]`, and exposes actionable error diagnostics.
+
+  - version: "1.2.0"
+    build: "3"
+    date: 2026-12-05
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.2.0/AetherMail-1.2.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.2.0
+    sha256: 10af15a67bdec0d5c32e7b18d81b6e5c9e43e078373624f5740f9d6b116e01a9
+    summary:
+      zh: 推出零门槛多邮箱聚合向导：支持域名自动识别端口、本机只读发现邮箱地址、剪贴板授权码探测与批量接力绑定多个邮箱。
+      en: Launches the zero-friction multi-mailbox onboarding wizard with domain endpoint detection, privacy-safe local email discovery, clipboard code detection, and batch account linking.
+
+  - version: "1.1.0"
+    build: "2"
+    date: 2026-12-05
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.1.0/AetherMail-1.1.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.1.0
+    sha256: a7d5165fe4c17d184d8e2e3a50f0e6b753a0df9e82020803328969ec71074e2b
+    summary:
+      zh: 首个公开正式版：接入应用内签名自动更新、RFC 2392 内联图片解析、CSP 外图拦截、Tantivy HTML 索引与多服务商同步/发信基础能力。
+      en: Initial public release featuring verified in-app updates, RFC 2392 inline image resolution, CSP tracker blocking, HTML indexing in Tantivy, and multi-provider sync & send.

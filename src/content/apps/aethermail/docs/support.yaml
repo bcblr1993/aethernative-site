@@ -1,0 +1,51 @@
+title:
+  zh: 使用帮助
+  en: Help
+heading:
+  zh: "十万封邮件，\n随时掌控。"
+  en: "AetherMail help\nstarts here."
+lead:
+  zh: AetherMail 安装、多邮箱接入与自动更新说明。
+  en: "Installing, adding mailboxes, and updating AetherMail."
+sections:
+  - heading:
+      zh: 安装与更新
+      en: Installation and updates
+    steps:
+      - zh: 下载 DMG 后打开，将 AetherMail 拖入“应用程序”文件夹并启动。
+        en: "Open the downloaded DMG, drag AetherMail into Applications, and launch it."
+      - zh: 后续可点击右上角「检查更新」或在“设置”中开启自动检查。更新包会核对 SHA-256 与 Developer ID 签名，验证通过后自动替换重启。
+        en: "Use Check for Updates in the toolbar or enable automatic checks in Settings. Updates verify both SHA-256 checksums and Developer ID signatures before relaunching."
+  - heading:
+      zh: 接入常见邮箱
+      en: Connecting mailboxes
+    list:
+      - zh: "Gmail / Outlook：支持通过 OAuth2 PKCE 一键登录授权，或在设置中保存自定义 OAuth2 Client ID；也可直接填入应用专用密码走 IMAP/SMTP 直连。"
+        en: "Gmail / Outlook: sign in with OAuth2 PKCE or use an app-specific password over IMAP/SMTP."
+      - zh: "QQ 邮箱 / 网易 163 / 126 / iCloud：在对应邮箱网页版开启 IMAP/SMTP 服务并生成 16 位授权码（或 App 专用密码），回到 AetherMail 时向导会自动探测剪贴板中的授权码并提示一键填入。"
+        en: "QQ / 163 / 126 / iCloud: enable IMAP/SMTP in webmail settings and copy your app-specific authorization code; AetherMail detects copied codes on return for one-click fill."
+      - zh: "企业邮箱 / 自定义 IMAP：输入完整邮箱地址即可自动探测常见端口与 TLS 配置，也支持手动指定 IMAP/SMTP 主机和端口，并自动遵循 macOS 系统 HTTP/SOCKS5 代理。"
+        en: "Enterprise / Custom IMAP: enter your address for automatic host/port detection or specify custom IMAP/SMTP servers, with automatic macOS HTTP/SOCKS5 proxy support."
+  - heading:
+      zh: 智能提取、检索与规则
+      en: "Smart extraction, search, and rules"
+    list:
+      - zh: "按 `⌘K` 打开极速全文检索，支持中文分词、发件人过滤（如 `from:招商银行`）与 `has:attachment` 快捷过滤。"
+        en: "Press `⌘K` for instant Tantivy full-text search with Chinese tokenization, sender filters, and `has:attachment`."
+      - zh: "在侧边栏「自动化规则引擎」中管理自动规则，可随时点击「预演」查看命中情况或「对历史邮件补跑规则」。"
+        en: "Manage rules in the sidebar Automation section with live dry-run previews and one-click historical backfill."
+      - zh: "在阅读窗格右上角可随时切换「屏蔽外图」开关；默认仅加载内联图片与纯文本/清洗后 HTML，保护隐私。"
+        en: "Toggle remote image blocking per message in the reading pane toolbar; tracking pixels are blocked by default."
+  - heading:
+      zh: 系统要求与反馈
+      en: Requirements and feedback
+    body:
+      - zh: 仅支持 Apple M 系列芯片（arm64）与 macOS 15.0 及以上系统。如遇连接或排版问题，请附上应用版本、系统版本与邮箱服务商类型提交反馈。
+        en: "Requires an Apple M-series Mac (arm64) on macOS 15.0 or later. Include your app version, macOS version, and mail provider when reporting issues."
+    links:
+      - label: GitHub Issues
+        href: https://github.com/bcblr1993/AetherMail/issues
+      - label:
+          zh: 官网反馈
+          en: Website feedback
+        href: /feedback/?app=aethermail

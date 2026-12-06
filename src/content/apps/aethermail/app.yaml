@@ -1,0 +1,258 @@
+# AetherMail 软件介绍
+name: AetherMail
+order: 2
+category: productivity
+cardBadge:
+  zh: 新上架
+  en: New
+galleryTone: dark
+repo: https://github.com/bcblr1993/AetherMail
+icon: ./media/icon.png
+iconScale: 1
+iconMask: false
+minimumSystemVersion: "15.0"
+tech: [SwiftUI, Rust, Tantivy, SQLite, Zstd, IMAP IDLE]
+
+tagline:
+  zh: 极速本地聚合的原生 macOS 邮件客户端
+  en: Ultra-fast local-first native macOS email client
+
+summary:
+  zh: "面向 Apple M 系列芯片打造的原生 macOS 邮件客户端（SwiftUI + Rust + Tantivy）。本地 Zstd 归档与毫秒级中文分词全文检索，支持 Gmail / Outlook / QQ / 163 / iCloud / 企业 IMAP 多邮箱统一聚合，内置验证码一键提取、账单发票与物流自动识别，以及零云端中转的本地自动化规则。"
+  en: "A native macOS email client built for Apple M-series silicon (SwiftUI + Rust + Tantivy). Combines Zstd local archiving and sub-millisecond Tantivy + Jieba full-text search with unified Gmail, Outlook, QQ, 163, iCloud, and IMAP aggregation, automatic OTP/invoice/logistics extraction, and local automation rules with zero cloud relay."
+
+platforms:
+  - id: mac
+    status: available
+    requirement:
+      zh: Apple M 系列芯片 · macOS 15+
+      en: Apple M-series · macOS 15+
+
+cardStats:
+  - value: "0.53 ms"
+    label:
+      zh: 10 万封本地检索 P50
+      en: 100k search P50
+  - value: "Rust + SwiftUI"
+    label:
+      zh: 原生引擎与界面
+      en: Native engine & UI
+  - value: "100% 本地"
+    label:
+      zh: 零云端中转 · 钥匙串加密
+      en: Zero cloud relay · Keychain
+
+hero:
+  eyebrow:
+    zh: 原生邮件客户端 · SwiftUI + Rust
+    en: Native Email Client · SwiftUI + Rust
+  title:
+    zh: "十万封邮件，\n毫秒直达。"
+    en: "100,000 emails.\nSearched in a blink."
+  lead:
+    zh: "用 Rust、SQLite 与 Tantivy 重新构筑 Mac 邮件体验，把所有邮箱收进一个统一、私密、随时可离线检索的原生工作台。\n没有网页套壳，没有第三方云端中转，连验证码、账单和快递都会在本地自动帮你整理好。"
+    en: "Rebuilt from the ground up with Rust, SQLite, and Tantivy to bring all your inboxes into one fast, private, offline-searchable native Mac workspace.\nNo web wrappers or cloud relays — even OTP codes, invoices, and deliveries are extracted locally."
+  requirements:
+    zh: Apple M 系列芯片（arm64）· macOS 15.0 及以上系统
+    en: Apple M-series silicon (arm64) · macOS 15.0 or later
+
+notice:
+  zh: 正式版已发布并支持应用内检查更新（自动核对 SHA-256 与 Developer ID 签名）。所有密码、授权码与 OAuth2 令牌仅加密保存于本机 macOS 钥匙串，直接连接邮箱服务商服务器，不经过任何第三方中转。
+  en: Formal release available with built-in SHA-256 and Developer ID verified updates. All passwords, app passwords, and OAuth2 tokens stay encrypted in your local macOS Keychain and connect directly to your mail providers without any third-party relay.
+
+gallery:
+  - label:
+      zh: 统一收件箱与智能提取
+      en: Unified Inbox & Smart Extract
+    zh: ./media/shot_01_inbox.png
+  - label:
+      zh: "⌘K 极速全文检索"
+      en: "⌘K Instant Search"
+    zh: ./media/shot_02_search.png
+  - label:
+      zh: 本地自动化规则引擎
+      en: Local Automation Rules
+    zh: ./media/shot_03_rules.png
+  - label:
+      zh: 多邮箱零门槛接入
+      en: Multi-Mailbox Onboarding
+    zh: ./media/shot_04_add_account.png
+  - label:
+      zh: 应用内签名在线更新
+      en: Verified In-App Updater
+    zh: ./media/shot_05_updater.png
+
+experience:
+  eyebrow:
+    zh: 设计哲学
+    en: Design Philosophy
+  title:
+    zh: 把邮件的速度、秩序与隐私，还给本地设备。
+    en: Speed, order, and privacy — back on your Mac.
+  cards:
+    - title:
+        zh: 零延迟本地检索与归档
+        en: Zero-lag local search & archive
+      body:
+        zh: Rust 底层驱动 SQLite 游标分页与 Tantivy + jieba-rs 中文分词索引，10 万封历史邮件实测 P50 检索仅 0.534 毫秒，同时通过 Zstd 本地压缩归档库显著节省磁盘空间。
+        en: Rust powers SQLite keyset pagination and a Tantivy + jieba-rs index, delivering 0.534 ms P50 search across 100,000 messages while Zstd compression keeps local archives compact.
+    - title:
+        zh: 实时推送与离线优先写回
+        en: Real-time push & offline writeback
+      body:
+        zh: 每个账号独立维护 IMAP IDLE 长连接监听秒级收信；标记已读、星标、归档或删除在本地立即生效，并经持久化变更队列自动双向同步至 Gmail、Outlook 与 IMAP 服务器。
+        en: Per-account IMAP IDLE supervisors deliver new mail within seconds. Read, star, archive, and trash actions apply immediately offline and sync back reliably via a durable writeback queue.
+    - title:
+        zh: 默认屏蔽追踪，绝不上云
+        en: Tracker-blocked, never cloud-relayed
+      body:
+        zh: HTML 邮件经过严格清洗后渲染，默认拦截远程追踪像素与外图加载，仅在需要时一键放行。所有解析、规则匹配与全文索引 100% 在你自己的 Mac 上完成。
+        en: HTML emails are sanitized and rendered with remote tracking pixels blocked by default. Parsing, rule evaluation, and full-text indexing run 100% locally on your Mac.
+
+features:
+  eyebrow:
+    zh: 核心能力
+    en: Capabilities
+  title:
+    zh: 为高频收信与海量归档而造。
+    en: Built for high-volume inboxes and lifelong archives.
+  lead:
+    zh: SwiftUI 原生界面协同本地 Rust 引擎，从多账号聚合、全文检索到自动化规则全部离线可控。
+    en: SwiftUI meets a local Rust engine — from unified multi-account sync and instant search to offline automation rules.
+  items:
+    - kicker: 01 / UNIFIED INBOX
+      title:
+        zh: 全邮箱统一收件箱与智能提取中心
+        en: Unified Inbox & Smart Extraction Hub
+      body:
+        zh: 将 Gmail API、Microsoft Graph 与 QQ / 163 / iCloud / 企业 IMAP 邮箱汇聚到同一工作台，并自动识别提炼验证码、电子账单发票与快递物流单号，点击即可一键复制或筛选核对。
+        en: Aggregate Gmail API, Microsoft Graph, QQ, 163, iCloud, and enterprise IMAP accounts in one workspace with local extraction for OTP codes, invoices, and parcel tracking.
+      details:
+        - zh: 支持验证码助手一键复制与通知中心实时提醒
+          en: One-click OTP copy banner and time-sensitive local notifications
+        - zh: 自动提取账单金额、发票附件与顺丰/京东/菜鸟在途状态
+          en: Extracts invoice amounts, PDF attachments, and shipment status automatically
+        - zh: 右键快速重命名邮箱标识、真头像缓存与未读 Dock 角标同步
+          en: Per-account renaming, cached sender avatars, and synced Dock badge counts
+    - kicker: 02 / TANTIVY + JIEBA
+      title:
+        zh: "⌘K 毫秒级中英文混合全文检索"
+        en: "⌘K Sub-Millisecond Bilingual Search"
+      body:
+        zh: 内置 Rust Tantivy 倒排索引与 jieba-rs 中文分词引擎，覆盖主题、正文、发件人、附件文件名与智能提取标签，支持组合条件与毫秒高亮预览。
+        en: Built-in Rust Tantivy inverted index with jieba-rs Chinese segmentation searches subjects, bodies, senders, attachment names, and extracted tags with instant highlighting.
+      details:
+        - zh: 10 万封邮件全量索引吞吐达 68,570 封/秒
+          en: Indexes 100,000 messages at 68,570 msgs/s in release benchmarks
+        - zh: 支持 `from:`、`has:attachment` 等快捷过滤词一键试搜
+          en: Quick filter chips including `from:` and `has:attachment`
+    - kicker: 03 / AUTOMATION
+      title:
+        zh: 1 毫秒触发的本地自动化规则流水线
+        en: 1 ms Local Automation Rules Engine
+      body:
+        zh: 每封新邮件入库后 1 毫秒内自动触发本地规则流水线：验证码自动打标与延后归档、银行账单发票自动归集、快递物流追踪分类或营销简报静默已读，全部在本机运行，支持对历史邮件一键补跑与预演。
+        en: Evaluates local rule pipelines within 1 ms of ingestion — tag and auto-archive OTPs, group invoices, track parcels, or silence newsletters, with dry-run previews and historical backfill runs.
+    - kicker: 04 / SYNC & WRITEBACK
+      title:
+        zh: IMAP IDLE 实时收信、后台回填与双向写回
+        en: IMAP IDLE Push, Backfill & Bidirectional Writeback
+      body:
+        zh: 首次接入先同步最新邮件保证秒开可用，后台按 50 封分批静默回填历史邮件（支持 30 天 / 1 年 / 全部历史保留策略）；断网期间的已读、星标、归档、删除操作进入 SQLite 变更队列，网络或唤醒恢复即自动写回云端。
+        en: Instant initial sync followed by background 50-message historical backfill (30 days, 1 year, or all). Offline read/star/archive/delete actions queue in SQLite and flush automatically on reconnect or wake.
+    - kicker: 05 / ONBOARDING
+      title:
+        zh: 零门槛多邮箱接入向导
+        en: Zero-Friction Multi-Mailbox Wizard
+      body:
+        zh: 输入任意邮箱地址即可自动识别服务商与 IMAP/SMTP 端口，支持本机 Git / Apple Mail / 钥匙串只读发现邮箱地址、剪贴板 16 位授权码自动探测，以及 Gmail / Outlook PKCE OAuth2 自动令牌刷新。
+        en: Auto-detects provider endpoints from any email address, offers privacy-safe local address discovery and clipboard auth-code detection, and handles Gmail / Outlook OAuth2 PKCE with proactive token refresh.
+    - kicker: 06 / READING & SECURITY
+      title:
+        zh: 安全 HTML 阅读、长邮件顺畅滚动与内联图片解析
+        en: Safe HTML Rendering & Tracker Defense
+      body:
+        zh: 严格 CSP 沙盒拦截追踪像素外图、保留 `cid:` 内联附件图文排版、支持超长 HTML 账单与订阅简报顺滑滚动不截断，并经 Developer ID 签名与内置 SHA-256 校验在线更新。
+        en: CSP-sandboxed WebView blocks tracking pixels while preserving `cid:` inline images and smooth outer scrolling across ultra-long HTML newsletters, backed by Developer ID signed in-app updates.
+
+benchmarks:
+  eyebrow:
+    zh: 实测性能
+    en: Benchmarks
+  title:
+    zh: 10 万封邮件规模下的硬核实测数据。
+    en: Measured at 100,000-message scale.
+  lead:
+    zh: "以下数据来自 AetherMail v1.4.1 发布门禁中的 Rust `--release` 10 万封实测与隔离运行态采样（Apple Silicon arm64，macOS）。"
+    en: "Measured in AetherMail v1.4.1 release-gate Rust `--release` 100k benchmarks and isolated runtime profiling on Apple Silicon (arm64)."
+  stats:
+    - value: "0.096 ms"
+      label:
+        zh: 10 万封 SQLite 分页 P50
+        en: 100k SQLite query P50
+      note:
+        zh: P95 0.204 ms · 7,570 次/秒
+        en: P95 0.204 ms · 7,570 qps
+    - value: "0.534 ms"
+      label:
+        zh: 10 万封 Tantivy 搜索 P50
+        en: 100k Tantivy search P50
+      note:
+        zh: 10 万封全量建索引仅需 1.46 秒
+        en: 100k full index built in 1.46 s
+    - value: "~154 MB"
+      label:
+        zh: 静默驻留物理内存
+        en: Idle resident memory
+      note:
+        zh: 空闲 CPU 约 0.6% · 原生二进制
+        en: ~0.6% idle CPU · Native binary
+    - value: "68,570/s"
+      label:
+        zh: 本地分词索引吞吐
+        en: Local indexing throughput
+      note:
+        zh: Rust + jieba-rs + Zstd 本地归档
+        en: Rust + jieba-rs + Zstd archive
+
+faq:
+  eyebrow: FAQ
+  title:
+    zh: 常见问题
+    en: Questions
+  lead:
+    zh: 关于支持邮箱、隐私边界与更新机制。
+    en: Mail providers, privacy boundaries, and updates.
+  items:
+    - q:
+        zh: 支持哪些邮箱服务商？
+        en: Which email providers are supported?
+      a:
+        zh: 支持 Gmail（OAuth2 API 与应用专用密码）、Outlook / Microsoft 365（Graph OAuth2 与应用密码）、QQ 邮箱、Foxmail、网易 163 / 126 / Yeah、iCloud 邮箱、阿里云邮箱、飞书邮箱、Fastmail 以及任意标准 IMAP/SMTP 企业邮箱。
+        en: Supports Gmail (OAuth2 API & App Password), Outlook / Microsoft 365 (Graph OAuth2 & App Password), QQ Mail, Foxmail, NetEase 163 / 126 / Yeah, iCloud Mail, Aliyun, Feishu, Fastmail, and custom IMAP/SMTP enterprise domains.
+    - q:
+        zh: 我的邮件、密码和授权令牌会上传到第三方服务器吗？
+        en: Are my emails, passwords, or tokens uploaded to any third-party server?
+      a:
+        zh: 不会。AetherMail 是纯本地客户端：凭据只加密保存在本机 macOS 钥匙串，邮件内容、Zstd 归档与 Tantivy 索引均留在本地磁盘，同步和发送请求直接连往你自己的邮箱服务商。
+        en: No. AetherMail is strictly local-first. Credentials reside in your macOS Keychain, messages and indexes stay on local disk, and all sync or send traffic goes directly to your mail providers.
+    - q:
+        zh: 对系统和硬件有什么要求？
+        en: What are the system and hardware requirements?
+      a:
+        zh: 仅支持搭载 Apple M 系列芯片（arm64）的 Mac，需要 macOS 15.0 Sequoia 或更新系统。
+        en: Requires an Apple M-series Mac (arm64) running macOS 15.0 Sequoia or later.
+    - q:
+        zh: 后续版本如何升级？
+        en: How do updates work?
+      a:
+        zh: 在软件右上角点击「检查更新」或在「设置」开启自动检查即可直接在线更新。下载更新包后会自动核对 SHA-256 校验值与 Apple Developer ID 签名，确认一致后原地原子替换并重启。
+        en: Click Check for Updates in the toolbar or enable automatic checks in Settings. Updates verify both SHA-256 checksums and Developer ID signatures before atomic bundle replacement.
+
+cta:
+  title:
+    zh: 为你的 Mac，换回真正的原生邮箱体验。
+    en: Bring a truly native inbox back to your Mac.
+  note:
+    zh: 开源免费 · Apple M 系列芯片 · macOS 15+
+    en: Open source & free · Apple M-series · macOS 15+

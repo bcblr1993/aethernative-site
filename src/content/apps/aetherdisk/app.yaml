@@ -1,6 +1,7 @@
 {
   "name": "AetherDisk",
-  "order": 12,
+  "order": 10,
+  "category": "system",
   "repo": "https://github.com/bcblr1993/AetherDisk",
   "icon": "./media/icon.png",
   "minimumSystemVersion": "14.0",

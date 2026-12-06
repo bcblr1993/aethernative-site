@@ -1,9 +1,10 @@
 # AetherFilm 软件介绍
 name: AetherFilm
-order: 7
+order: 13
+category: media
 repo: https://github.com/bcblr1993/AetherFilm
 icon: ./media/icon.png
-iconScale: 0.8
+iconScale: 0.88
 iconMask: true
 minimumSystemVersion: "26.0"
 tech:

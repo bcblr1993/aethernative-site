@@ -1,5 +1,6 @@
 name: AetherZip
-order: 8
+order: 12
+category: system
 repo: https://github.com/bcblr1993/AetherZip
 icon: ./media/icon.png
 iconScale: 0.98

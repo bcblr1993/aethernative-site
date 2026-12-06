@@ -1,22 +1,32 @@
 ---
 import type { App } from '../lib/apps';
-import { ui, type Lang } from '../lib/i18n';
+import { t, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   app: App;
   lang: Lang;
   tech?: boolean;
   maxTech?: number;
+  compact?: boolean;
 }
 
-const { app, lang, tech = true, maxTech = 2 } = Astro.props;
+const { app, lang, tech = true, maxTech = 2, compact = false } = Astro.props;
 const u = ui[lang];
 const techTags = tech ? app.data.tech.slice(0, maxTech) : [];
+
+const formatRequirement = (raw: string) => {
+  if (!compact) return raw;
+  return raw
+    .replace(/^Apple M 系列芯片\s*·\s*/u, 'M 芯片 · ')
+    .replace(/^Apple 芯片\s*·\s*/u, 'M 芯片 · ')
+    .replace(/^Apple M-series\s*·\s*/i, 'M-series · ')
+    .replace(/^Apple silicon\s*·\s*/i, 'Apple M · ');
+};
 ---
 <div class="badges">
   {app.data.platforms.filter((p) => p.id === 'mac').map((p) => {
     const status = u.status[p.status];
-    const baseLabel = lang === 'zh' ? 'M 芯片 · macOS 26+' : 'M-series · macOS 26+';
+    const baseLabel = formatRequirement(t(p.requirement, lang));
     return (
       <span class:list={['badge', { soon: p.status === 'coming' || p.status === 'dev' }]}>
         {baseLabel}{status && ` ${status}`}

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import AuthMenu from '../components/AuthMenu.astro';
 import ReplyNotifications from '../components/ReplyNotifications.astro';
 import BrandMark from '../components/BrandMark.astro';
+import ScreenshotLightbox from '../components/ScreenshotLightbox.astro';
 import { getApps } from '../lib/apps';
 import { altHref, href, site, t, ui, type Lang } from '../lib/i18n';
 
@@ -36,7 +37,9 @@ const nav = [
   { key: 'about', label: u.nav.about, to: href(lang, '/about/') },
   { key: 'support', label: u.nav.support, to: href(lang, '/support/') },
 ];
-const footerApps = isAdmin ? [] : (await getApps()).slice(0, 6);
+const allApps = isAdmin ? [] : await getApps();
+const footerApps = allApps.slice(0, 8);
+const totalApps = allApps.length;
 ---
 <!doctype html>
 <html lang={u.htmlLang}>
@@ -128,6 +131,7 @@ const footerApps = isAdmin ? [] : (await getApps()).slice(0, 6);
     <main id="content">
       <slot />
     </main>
+    {!isAdmin && <ScreenshotLightbox lang={lang} />}
     {isAdmin ? (
       <footer class="footer footer-compact">
         <div class="wrap">
@@ -152,15 +156,15 @@ const footerApps = isAdmin ? [] : (await getApps()).slice(0, 6);
               </a>
               <p class="f-bio">
                 {zh
-                  ? `专为 Apple M 系列芯片深度优化的原生 Mac 软件（支持 macOS 26 及以上系统），由${t(site.author, lang)}独立打造。`
-                  : `Native macOS apps deeply optimized for Apple M-series chips (macOS 26 or later), crafted by ${t(site.author, lang)}.`}
+                  ? `专为 Apple M 系列芯片深度优化的原生 Mac 软件家族，由${t(site.author, lang)}独立打造。`
+                  : `Native macOS apps deeply optimized for Apple M-series chips, crafted by ${t(site.author, lang)}.`}
               </p>
               <span class="f-badge">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="6" width="12" height="12" rx="2" />
                   <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
                 </svg>
-                {zh ? 'Apple M 系列芯片 · macOS 26+' : 'Apple M-Series · macOS 26+'}
+                {zh ? 'Apple M 系列芯片 · 原生 macOS' : 'Apple M-Series · Native macOS'}
               </span>
             </div>
             <div class="footer-col">
@@ -168,7 +172,7 @@ const footerApps = isAdmin ? [] : (await getApps()).slice(0, 6);
               {footerApps.map((app) => (
                 <a href={href(lang, `/apps/${app.id}/`)}>{app.data.name}</a>
               ))}
-              <a class="f-more" href={href(lang, '/#apps')}>{zh ? '全部软件 →' : 'All apps →'}</a>
+              <a class="f-more" href={href(lang, '/#apps')}>{zh ? `全部 ${totalApps} 款应用 →` : `All ${totalApps} apps →`}</a>
             </div>
             <div class="footer-col">
               <h2 class="f-heading">{zh ? '支持与动态' : 'Support & News'}</h2>

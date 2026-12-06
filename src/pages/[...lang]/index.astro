@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import AppCard from '../../components/AppCard.astro';
 import AppIcon from '../../components/AppIcon.astro';
-import { Image } from 'astro:assets';
-import { getApps, getRecentReleases, getReleases } from '../../lib/apps';
+import { Image, getImage } from 'astro:assets';
+import { downloadURL } from '../../lib/download-url';
+import { getApps, getRecentReleases, getReleases, latestAppDownload } from '../../lib/apps';
 import { fmtDate, href, langParams, t, ui, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = langParams;
@@ -13,41 +14,99 @@ const zh = lang === 'zh';
 
 const apps = await getApps();
 const cards = await Promise.all(apps.map(async (app) => ({ app, releases: await getReleases(app.id) })));
-const recent = await getRecentReleases(5);
+const recent = await getRecentReleases(6);
 const featured = cards.find(({ app }) => app.data.featured && app.data.gallery[0]) ?? cards.find(({ app }) => app.data.gallery[0]);
-const dockApps = cards.slice(0, 8).map(({ app }) => app);
+const dockApps = cards.map(({ app }) => app);
+
+const renderResponsive = async (src: Parameters<typeof getImage>[0]['src']) => {
+  const widths = [720, 1120, 1600];
+  const renditions = await Promise.all(widths.map((width) => getImage({ src, width, format: 'webp', quality: 84 })));
+  const full = await getImage({ src, format: 'webp', quality: 90 });
+  return {
+    src: renditions[1].src,
+    srcset: renditions.map((r, i) => `${r.src} ${widths[i]}w`).join(', '),
+    full: full.src,
+  };
+};
+
+interface StageEntry {
+  id: string;
+  name: string;
+  version: string;
+  tagline: string;
+  pageUrl: string;
+  downloadUrl: string;
+  iconSrc: string;
+  tone: 'auto' | 'dark' | 'light';
+  lightSrc: string;
+  lightSrcset: string;
+  lightFull: string;
+  darkSrc?: string;
+  darkSrcset?: string;
+  darkFull?: string;
+}
+
+const stageEntries: StageEntry[] = [];
+for (const { app, releases } of cards) {
+  const d = app.data;
+  const g0 = d.gallery[0];
+  const tgLight = d.themeGallery?.themes.find((th) => th.appearance === 'light')?.shots[0] ?? d.themeGallery?.themes[0]?.shots[0];
+  const tgDark = d.themeGallery?.themes.find((th) => th.appearance === 'dark')?.shots[0];
+  const lightAsset = g0 ? (lang === 'en' && g0.en ? g0.en : g0.zh) : tgLight ? (lang === 'en' && tgLight.en ? tgLight.en : tgLight.zh) : undefined;
+  if (!lightAsset) continue;
+  const darkAsset = g0?.zhDark
+    ? (lang === 'en' && g0.enDark ? g0.enDark : g0.zhDark)
+    : tgDark
+      ? (lang === 'en' && tgDark.en ? tgDark.en : tgDark.zh)
+      : undefined;
+  const lightImg = await renderResponsive(lightAsset);
+  const darkImg = darkAsset ? await renderResponsive(darkAsset) : undefined;
+  const iconImg = await getImage({ src: d.icon, width: 48, height: 48, format: 'webp', quality: 86 });
+  const latest = latestAppDownload(app, releases);
+  stageEntries.push({
+    id: app.id,
+    name: d.name,
+    version: latest ? `v${latest.version.replace(/^v/, '')}` : '',
+    tagline: t(d.tagline, lang),
+    pageUrl: href(lang, `/apps/${app.id}/`),
+    downloadUrl: latest?.download ? downloadURL(app.id, latest.version) : href(lang, `/apps/${app.id}/`),
+    iconSrc: iconImg.src,
+    tone: d.galleryTone ?? 'auto',
+    lightSrc: lightImg.src,
+    lightSrcset: lightImg.srcset,
+    lightFull: lightImg.full,
+    darkSrc: darkImg?.src,
+    darkSrcset: darkImg?.srcset,
+    darkFull: darkImg?.full,
+  });
+}
+
+const activeStage = stageEntries.find((s) => s.id === featured?.app.id) ?? stageEntries[0];
+const stageIds = new Set(stageEntries.map((s) => s.id));
 const heroShot = featured?.app.data.gallery[0];
 const heroLight = heroShot ? (lang === 'en' && heroShot.en ? heroShot.en : heroShot.zh) : undefined;
 const heroDark = heroShot?.zhDark ? (lang === 'en' && heroShot.enDark ? heroShot.enDark : heroShot.zhDark) : undefined;
 
-type AppCategory = 'network' | 'dev' | 'system' | 'media';
-const appCategoryMap: Record<string, AppCategory> = {
-  aetherroute: 'network',
-  aetherscreens: 'network',
-  aethertransfer: 'network',
-  aetherterm: 'dev',
-  'antigravity-multiplexer': 'dev',
-  notchquota: 'dev',
-  aetherswitch: 'dev',
-  aetherdisk: 'system',
-  aetherguard: 'system',
-  aetherkey: 'system',
-  aetherzip: 'system',
-  aetherfilm: 'media',
-  aethernote: 'media',
-};
-const getCategory = (id: string): AppCategory => appCategoryMap[id] ?? 'system';
-
-const categories = [
+const categoryDefs = [
   { id: 'all', label: zh ? '全部' : 'All' },
   { id: 'network', label: zh ? '网络与远程' : 'Network & Remote' },
-  { id: 'dev', label: zh ? '开发与效率' : 'Dev & Productivity' },
-  { id: 'system', label: zh ? '系统与安全' : 'System & Security' },
-  { id: 'media', label: zh ? '媒体与记录' : 'Media & Notes' },
+  { id: 'productivity', label: zh ? '效率与沟通' : 'Productivity & Mail' },
+  { id: 'dev', label: zh ? '开发与终端' : 'Dev & Terminal' },
+  { id: 'system', label: zh ? '系统与工具' : 'System & Utilities' },
+  { id: 'media', label: zh ? '影音与记录' : 'Media & Notes' },
 ] as const;
 
+const catCounts = new Map<string, number>();
+for (const { app } of cards) {
+  const c = app.data.category ?? 'system';
+  catCounts.set(c, (catCounts.get(c) ?? 0) + 1);
+}
+const categories = categoryDefs
+  .map((c) => ({ ...c, count: c.id === 'all' ? cards.length : (catCounts.get(c.id) ?? 0) }))
+  .filter((c) => c.id === 'all' || c.count > 0);
+
 const stats = [
-  { v: '100%', l: zh ? 'M 系列芯片 · macOS 26+' : 'M-series · macOS 26+' },
+  { v: '100%', l: zh ? 'Apple M 系列芯片原生' : 'Apple M-series native' },
   { v: '0', l: zh ? 'Electron / 网页壳' : 'Electron / web wrappers' },
   { v: '~0.1%', l: zh ? '后台静默 CPU*' : 'Background idle CPU*' },
   { v: `${apps.length}`, l: zh ? '款正式发布应用' : 'Released Mac apps' },
@@ -77,14 +136,14 @@ const icons = [
 const siliconSpecs = zh
   ? [
       { k: 'ARCH', l: '芯片架构', v: 'Apple M-Series (arm64)' },
-      { k: 'SYSTEM', l: '系统要求', v: 'macOS 26.0+' },
-      { k: 'UI LAYER', l: '界面框架', v: 'SwiftUI & AppKit' },
+      { k: 'RUNTIME', l: '原生栈', v: 'SwiftUI · AppKit · Rust' },
+      { k: 'TRUST', l: '签名安全', v: 'Apple Notarized · Keychain' },
       { k: 'MEMORY', l: '内存模型', v: 'Unified Memory Zero-Copy' },
     ]
   : [
       { k: 'ARCH', l: 'Chip Architecture', v: 'Apple M-Series (arm64)' },
-      { k: 'SYSTEM', l: 'OS Requirement', v: 'macOS 26.0+' },
-      { k: 'UI LAYER', l: 'Interface', v: 'SwiftUI & AppKit' },
+      { k: 'RUNTIME', l: 'Native Stack', v: 'SwiftUI · AppKit · Rust' },
+      { k: 'TRUST', l: 'Verification', v: 'Apple Notarized · Keychain' },
       { k: 'MEMORY', l: 'Memory Model', v: 'Unified Memory Zero-Copy' },
     ];
 ---
@@ -92,7 +151,7 @@ const siliconSpecs = zh
   <header class="hero">
     <div class="hero-ambient" aria-hidden="true"></div>
     <div class="wrap hero-center">
-      <span class="chip"><b></b>{zh ? '专为 Apple M 系列芯片打造 · 支持 macOS 26+' : 'Built for Apple M-Series · macOS 26+'}</span>
+      <span class="chip"><b></b>{zh ? '专为 Apple M 系列芯片原生打造 · 零网页壳' : 'Built natively for Apple M-Series · Zero web wrappers'}</span>
       <h1>
         {zh
           ? <>让 Mac 更轻，<br /><span class="grad">也更强。</span></>
@@ -100,8 +159,8 @@ const siliconSpecs = zh
       </h1>
       <p class="lead">
         {zh
-          ? '一系列专为 Apple M 系列芯片与 macOS 26 及以上系统打造的原生 Mac 工具。没有网页壳，没有臃肿后台——只把性能、电量和注意力，用在真正重要的地方。'
-          : 'A growing family of truly native Mac tools built for Apple M-series silicon and macOS 26 or later. No web wrappers or bloated background work — just thoughtful software that respects your performance, battery, and focus.'}
+          ? '一系列专为 Apple M 系列芯片打造的原生 Mac 工具。没有网页壳，没有臃肿后台——只把性能、电量和注意力，用在真正重要的地方。'
+          : 'A growing family of truly native Mac tools built for Apple M-series silicon. No web wrappers or bloated background work — just thoughtful software that respects your performance, battery, and focus.'}
       </p>
       <div class="cta">
         <a class="btn btn-p" href="#apps">{zh ? `探索 ${apps.length} 款应用` : `Explore ${apps.length} apps`} <span aria-hidden="true">↓</span></a>
@@ -110,33 +169,52 @@ const siliconSpecs = zh
       <ul class="hero-notes" aria-label={zh ? '产品特点' : 'Product qualities'}>
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? '仅支持 Apple M 系列芯片' : 'Apple M-series silicon only'}</span>
+          <span>{zh ? '仅支持 Apple M 系列芯片 (arm64)' : 'Apple M-series silicon only (arm64)'}</span>
         </li>
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? 'macOS 26 及以上系统' : 'macOS 26 or later'}</span>
+          <span>{zh ? 'SwiftUI · AppKit · Rust 原生架构' : 'SwiftUI · AppKit · Rust native'}</span>
         </li>
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? 'Apple 公证签名 · 零网页壳' : 'Apple notarized · Zero web wrappers'}</span>
+          <span>{zh ? 'Apple 公证签名 · 本地隐私优先' : 'Apple notarized · Local-first privacy'}</span>
         </li>
       </ul>
     </div>
 
     <div class="wrap stage-wrap">
-      {featured && heroLight && (
-        <div class="studio-window" aria-label={zh ? `${featured.app.data.name} 应用预览` : `${featured.app.data.name} app preview`}>
+      {featured && heroLight && activeStage && (
+        <div
+          class="studio-window"
+          data-hero-stage
+          data-stages={JSON.stringify(stageEntries)}
+          data-active-id={activeStage.id}
+          data-tone={activeStage.tone}
+          aria-label={zh ? `${activeStage.name} 应用预览` : `${activeStage.name} app preview`}
+        >
           <div class="studio-bar">
             <div class="studio-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="studio-title">
-              <AppIcon app={featured.app} size={18} eager />
-              <span>{featured.app.data.name}</span>
+              <img class="studio-icon" data-stage-icon src={activeStage.iconSrc} width="18" height="18" alt="" />
+              <span data-stage-name>{activeStage.name}</span>
+              {activeStage.version && <span class="studio-ver" data-stage-ver>{activeStage.version}</span>}
             </div>
-            <a class="studio-link" href={href(lang, `/apps/${featured.app.id}/`)}>
-              {zh ? '查看应用' : 'View app'} <span aria-hidden="true">↗</span>
-            </a>
+            <div class="studio-actions">
+              {stageEntries.length > 1 && (
+                <div class="studio-step-group">
+                  <button type="button" class="studio-step" data-hero-prev aria-label={zh ? '上一个应用预览' : 'Previous app preview'}>‹</button>
+                  <button type="button" class="studio-step" data-hero-next aria-label={zh ? '下一个应用预览' : 'Next app preview'}>›</button>
+                </div>
+              )}
+              <button type="button" class="studio-zoom" data-hero-zoom aria-label={zh ? '放大查看截图' : 'Zoom screenshot'} title={zh ? '放大预览' : 'Zoom'}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+              </button>
+              <a class="studio-link" data-stage-link href={activeStage.pageUrl}>
+                {zh ? '查看应用' : 'View app'} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
-          <div class:list={['studio-screen', { 'stage-has-dark': Boolean(heroDark) }]}>
+          <div class:list={['studio-screen', { 'stage-has-dark': Boolean(heroDark) }]} data-stage-screen>
             <Image
               class="stage-img stage-light"
               src={heroLight}
@@ -145,34 +223,44 @@ const siliconSpecs = zh
               sizes="(max-width: 960px) calc(100vw - 32px), 980px"
               quality={86}
               loading="eager"
+              data-stage-img-light
             />
-            {heroDark && (
-              <Image
-                class="stage-img stage-dark"
-                src={heroDark}
-                alt={zh ? `${featured.app.data.name} 深色界面` : `${featured.app.data.name} dark interface`}
-                widths={[720, 1120, 1600]}
-                sizes="(max-width: 960px) calc(100vw - 32px), 980px"
-                quality={86}
-                loading="eager"
-              />
-            )}
+            <img
+              class="stage-img stage-dark"
+              src={activeStage.darkSrc ?? activeStage.lightSrc}
+              srcset={activeStage.darkSrcset ?? ''}
+              sizes="(max-width: 960px) calc(100vw - 32px), 980px"
+              alt={zh ? `${activeStage.name} 深色界面` : `${activeStage.name} dark interface`}
+              loading="eager"
+              decoding="async"
+              data-stage-img-dark
+            />
+          </div>
+          <div class="studio-foot">
+            <span class="studio-tagline" data-stage-tagline>{activeStage.tagline}</span>
+            <a class="studio-dl" data-stage-dl href={activeStage.downloadUrl} rel="nofollow">
+              {zh ? '立即下载' : 'Download'} ↓
+            </a>
           </div>
         </div>
       )}
 
       {dockApps.length > 0 && (
         <nav class="app-dock" aria-label={zh ? '应用快速导览' : 'Quick app dock'}>
-          {dockApps.map((app) => (
-            <a
-              class:list={['dock-item', { 'is-active': featured?.app.id === app.id }]}
-              href={href(lang, `/apps/${app.id}/`)}
-              aria-label={app.data.name}
-            >
-              <AppIcon app={app} size={44} eager />
-              <span class="dock-tip" aria-hidden="true">{app.data.name}</span>
-            </a>
-          ))}
+          {dockApps.map((app) => {
+            const hasStage = stageIds.has(app.id);
+            return (
+              <a
+                class:list={['dock-item', { 'is-active': activeStage?.id === app.id }]}
+                href={href(lang, `/apps/${app.id}/`)}
+                data-dock-app={hasStage ? app.id : undefined}
+                aria-label={app.data.name}
+              >
+                <AppIcon app={app} size={42} eager />
+                <span class="dock-tip" aria-hidden="true">{app.data.name}</span>
+              </a>
+            );
+          })}
         </nav>
       )}
     </div>
@@ -208,7 +296,8 @@ const siliconSpecs = zh
               data-category-filter={c.id}
               aria-pressed={c.id === 'all' ? 'true' : 'false'}
             >
-              {c.label}
+              <span>{c.label}</span>
+              <span class="cat-count">{c.count}</span>
             </button>
           ))}
         </div>
@@ -222,7 +311,7 @@ const siliconSpecs = zh
 
       <div class="grid-3 apps-grid">
         {cards.map(({ app, releases }) => (
-          <AppCard app={app} releases={releases} lang={lang} category={getCategory(app.id)} />
+          <AppCard app={app} releases={releases} lang={lang} category={app.data.category} />
         ))}
       </div>
 
@@ -264,12 +353,12 @@ const siliconSpecs = zh
 
       <div class="silicon">
         <div class="silicon-copy">
-          <div class="eyebrow silicon-eyebrow">Apple M-Series · macOS 26+</div>
+          <div class="eyebrow silicon-eyebrow">Apple M-Series · arm64 Native</div>
           <h3>{zh ? <>不是“能在 M 芯片上跑”，<br />而是“为 M 芯片而写”。</> : <>Not just “runs on Apple silicon.”<br />Written for it.</>}</h3>
           <p>
             {zh
-              ? '面向 Apple M 系列芯片与 macOS 26 及以上系统深度优化：从统一内存到能效核心调度，每款软件都针对架构特性单独调优，并附上可复现的测试条件。'
-              : 'Deeply optimized for Apple M-series chips and macOS 26 or later: from unified memory to efficiency-core scheduling, every app is tuned for the silicon architecture — with reproducible test conditions published alongside.'}
+              ? '面向 Apple M 系列芯片与现代 macOS 系统深度优化：从统一内存到能效核心调度，每款软件都针对架构特性单独调优，并附上可复现的测试条件。'
+              : 'Deeply optimized for Apple M-series chips and modern macOS: from unified memory to efficiency-core scheduling, every app is tuned for the silicon architecture — with reproducible test conditions published alongside.'}
           </p>
         </div>
 
@@ -321,8 +410,119 @@ const siliconSpecs = zh
 </Base>
 
 <script>
+  // Interactive Hero Studio Stage & Dock switcher
+  interface StageEntry {
+    id: string;
+    name: string;
+    version: string;
+    tagline: string;
+    pageUrl: string;
+    downloadUrl: string;
+    iconSrc: string;
+    tone: 'auto' | 'dark' | 'light';
+    lightSrc: string;
+    lightSrcset: string;
+    lightFull: string;
+    darkSrc?: string;
+    darkSrcset?: string;
+    darkFull?: string;
+  }
+
+  const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  if (heroStage?.dataset.stages) {
+    const stages: StageEntry[] = JSON.parse(heroStage.dataset.stages);
+    const screen = heroStage.querySelector<HTMLElement>('[data-stage-screen]')!;
+    const iconEl = heroStage.querySelector<HTMLImageElement>('[data-stage-icon]')!;
+    const nameEl = heroStage.querySelector<HTMLElement>('[data-stage-name]')!;
+    const verEl = heroStage.querySelector<HTMLElement>('[data-stage-ver]');
+    const linkEl = heroStage.querySelector<HTMLAnchorElement>('[data-stage-link]')!;
+    const taglineEl = heroStage.querySelector<HTMLElement>('[data-stage-tagline]')!;
+    const dlEl = heroStage.querySelector<HTMLAnchorElement>('[data-stage-dl]')!;
+    const lightImg = heroStage.querySelector<HTMLImageElement>('[data-stage-img-light]')!;
+    const darkImg = heroStage.querySelector<HTMLImageElement>('[data-stage-img-dark]')!;
+    const dockLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.app-dock .dock-item'));
+    const prevBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const nextBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const zoomBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-zoom]');
+
+    let activeId = heroStage.dataset.activeId ?? stages[0]?.id ?? '';
+
+    const applyStage = (entry: StageEntry) => {
+      activeId = entry.id;
+      heroStage.dataset.activeId = entry.id;
+      heroStage.dataset.tone = entry.tone;
+      iconEl.src = entry.iconSrc;
+      nameEl.textContent = entry.name;
+      if (verEl) {
+        verEl.textContent = entry.version;
+        verEl.hidden = !entry.version;
+      }
+      linkEl.href = entry.pageUrl;
+      taglineEl.textContent = entry.tagline;
+      dlEl.href = entry.downloadUrl;
+      lightImg.src = entry.lightSrc;
+      lightImg.srcset = entry.lightSrcset;
+      lightImg.alt = entry.name;
+      if (entry.darkSrc && entry.darkSrcset) {
+        screen.classList.add('stage-has-dark');
+        darkImg.src = entry.darkSrc;
+        darkImg.srcset = entry.darkSrcset;
+        darkImg.alt = entry.name;
+      } else {
+        screen.classList.remove('stage-has-dark');
+      }
+      dockLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.dockApp === entry.id));
+    };
+
+    dockLinks.forEach((a) => {
+      const id = a.dataset.dockApp;
+      if (!id) return;
+      a.addEventListener('click', (e) => {
+        if (id === activeId) return; // Second click navigates directly to the app page
+        const found = stages.find((s) => s.id === id);
+        if (!found) return;
+        e.preventDefault();
+        applyStage(found);
+      });
+    });
+
+    const stepStage = (delta: number) => {
+      const idx = stages.findIndex((s) => s.id === activeId);
+      const next = stages[(idx + delta + stages.length) % stages.length];
+      if (next) applyStage(next);
+    };
+    prevBtn?.addEventListener('click', () => stepStage(-1));
+    nextBtn?.addEventListener('click', () => stepStage(1));
+
+    const openHeroLightbox = () => {
+      const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
+      if (!lb) return;
+      const idx = Math.max(0, stages.findIndex((s) => s.id === activeId));
+      const isSiteDark = document.documentElement.dataset.theme === 'dark';
+      lb.open({
+        items: stages.map((s) => ({
+          src: s.lightFull,
+          darkSrc: s.darkFull,
+          full: s.lightFull,
+          darkFull: s.darkFull,
+          title: s.version ? `${s.name} · ${s.version}` : s.name,
+          caption: s.tagline,
+        })),
+        index: idx,
+        hasDark: stages.some((s) => Boolean(s.darkFull)),
+        look: isSiteDark ? 'dark' : 'light',
+        onIndexChange: (nextIdx: number) => {
+          const next = stages[nextIdx];
+          if (next) applyStage(next);
+        },
+      });
+    };
+    zoomBtn?.addEventListener('click', openHeroLightbox);
+    screen.addEventListener('click', openHeroLightbox);
+  }
+
+  // Category & search filtering
   const categoryButtons = document.querySelectorAll<HTMLButtonElement>('[data-category-filter]');
-  const platformTabs = document.querySelectorAll<HTMLButtonElement>('.tab[data-filter]');
   const search = document.querySelector<HTMLInputElement>('[data-app-search]');
   const cards = [...document.querySelectorAll<HTMLElement>('.apps-grid [data-platforms]')];
   const empty = document.querySelector<HTMLElement>('[data-empty-apps]');
@@ -330,16 +530,14 @@ const siliconSpecs = zh
   const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset-filters]');
 
   let activeCategory = 'all';
-  let activePlatform = 'all';
 
   const updateApps = () => {
     const query = search?.value.trim().toLocaleLowerCase(document.documentElement.lang) ?? '';
     let visible = 0;
     for (const card of cards) {
       const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-      const platformMatch = activePlatform === 'all' || card.dataset.platforms?.split(' ').includes(activePlatform);
       const searchMatch = !query || card.dataset.search?.includes(query);
-      card.hidden = !categoryMatch || !platformMatch || !searchMatch;
+      card.hidden = !categoryMatch || !searchMatch;
       if (!card.hidden) visible++;
     }
     if (empty) empty.hidden = visible !== 0;
@@ -358,20 +556,10 @@ const siliconSpecs = zh
     }),
   );
 
-  platformTabs.forEach((tab) =>
-    tab.addEventListener('click', () => {
-      activePlatform = tab.dataset.filter ?? 'all';
-      platformTabs.forEach((x) => x.setAttribute('aria-pressed', String(x === tab)));
-      updateApps();
-    }),
-  );
-
   resetBtn?.addEventListener('click', () => {
     activeCategory = 'all';
-    activePlatform = 'all';
     if (search) search.value = '';
     categoryButtons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.categoryFilter === 'all')));
-    platformTabs.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === 'all')));
     updateApps();
     search?.focus();
   });
@@ -500,8 +688,55 @@ const siliconSpecs = zh
     color: var(--text-2);
     white-space: nowrap;
   }
-  .studio-link {
+  .studio-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: contain;
+    flex: none;
+  }
+  .studio-ver {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 550;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+  }
+  .studio-actions {
     justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .studio-step-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .studio-step,
+  .studio-zoom {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+  }
+  .studio-step:hover,
+  .studio-zoom:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .studio-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -517,12 +752,56 @@ const siliconSpecs = zh
     background: var(--accent-soft);
   }
   .studio-screen {
-    background: var(--bg-alt);
+    background: radial-gradient(120% 100% at 50% 0%, #f1f3f7 0%, #e5e8ef 100%);
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .studio-window[data-tone='dark'] .studio-screen,
+  :global(:root[data-theme='dark']) .studio-screen {
+    background: radial-gradient(120% 100% at 50% 0%, #191b22 0%, #0d0e13 100%);
   }
   .stage-img {
-    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
+    object-fit: contain;
     display: block;
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+  }
+  .studio-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+  .studio-tagline {
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .studio-dl {
+    flex: none;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    white-space: nowrap;
+    transition: background-color 0.15s var(--ease-out);
+  }
+  .studio-dl:hover {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
   }
   .stage-dark {
     display: none;
@@ -659,6 +938,9 @@ const siliconSpecs = zh
     max-width: 100%;
   }
   .cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     border: 0;
     background: transparent;
     color: var(--text-2);
@@ -669,6 +951,19 @@ const siliconSpecs = zh
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .cat-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    color: var(--text-3);
+  }
+  .cat-tab[aria-pressed='true'] .cat-count {
+    background: var(--accent-soft);
+    color: var(--accent);
   }
   .cat-tab:hover {
     color: var(--text);
@@ -1007,6 +1302,16 @@ const siliconSpecs = zh
     }
     .studio-title {
       font-size: 12px;
+    }
+    .studio-ver,
+    .studio-zoom {
+      display: none;
+    }
+    .studio-screen {
+      padding: 8px;
+    }
+    .studio-foot {
+      padding: 8px 12px;
     }
     .studio-link {
       font-size: 12px;

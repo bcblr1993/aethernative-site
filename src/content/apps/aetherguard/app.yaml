@@ -1,6 +1,7 @@
 # AetherGuard 软件介绍（源码：github.com/chenpingan529/NearGuard，项目原名 NearGuard）
 name: AetherGuard
-order: 6
+order: 99
+category: system
 repo: https://github.com/chenpingan529/NearGuard
 minimumSystemVersion: "26.0"
 sparklePublicKey: f13xKch8hRp8l8vOPXlXRLi9XZiwbMDEPzzQyuQUNNA=

@@ -39,7 +39,9 @@ const searchText = `${d.name} ${t(d.tagline, lang)} ${t(d.summary, lang)}`.toLoc
       </a>
       <div class="card-badges">
         {d.featured && <span class="badge feat-tag">{zh ? '精选推荐' : 'Featured'}</span>}
-        <PlatformBadges app={app} lang={lang} maxTech={d.featured ? 2 : 1} />
+        {d.cardBadge && <span class="badge new-tag">{t(d.cardBadge, lang)}</span>}
+        {latest && <span class="badge ver-tag">v{latest.version.replace(/^v/, '')}</span>}
+        <PlatformBadges app={app} lang={lang} maxTech={d.featured ? 2 : 1} compact />
       </div>
     </div>
 
@@ -241,6 +243,19 @@ const searchText = `${d.name} ${t(d.tagline, lang)} ${t(d.summary, lang)}`.toLoc
     background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--line-strong);
+  }
+  .new-tag {
+    background: color-mix(in srgb, var(--ok) 14%, transparent);
+    color: var(--ok);
+    border: 1px solid color-mix(in srgb, var(--ok) 24%, transparent);
+  }
+  .ver-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--line);
   }
 
   .card-copy {

@@ -1,0 +1,43 @@
+title:
+  zh: 隐私政策
+  en: Privacy policy
+heading:
+  zh: AetherMail 隐私政策
+  en: AetherMail privacy policy
+meta:
+  zh: "更新于 2026-12-06 · 适用于 1.4.1"
+  en: "Updated 2026-12-06 · Applies to 1.4.1"
+lead:
+  zh: 邮件、凭据与规则完全留在你自己的 Mac 上。
+  en: "Your emails, credentials, and rules stay strictly on your Mac."
+sections:
+  - heading:
+      zh: 凭据存储与直连邮箱服务
+      en: Credential storage and direct mail connections
+    body:
+      - zh: 你添加的邮箱密码、授权码与 OAuth2 访问/刷新令牌仅加密存储在系统 macOS 钥匙串（Keychain）中，不会写入明文配置文件或上传给任何第三方服务器。
+        en: "Mailbox passwords, app-specific passwords, and OAuth2 access/refresh tokens are encrypted solely inside the local macOS Keychain and are never written in plaintext or sent to third-party servers."
+      - zh: 应用仅在你操作或开启后台同步时，直接连接你配置的邮箱服务商（如 Gmail API、Microsoft Graph 或标准 IMAP/SMTP 服务器），不存在任何云端中转服务器。
+        en: "The app connects directly to the email providers you configure (such as Gmail API, Microsoft Graph, or standard IMAP/SMTP servers) without any intermediary cloud relay."
+  - heading:
+      zh: 本地归档、索引与本机发现边界
+      en: "Local archive, search index, and discovery scope"
+    body:
+      - zh: 邮件正文、Zstd 本地归档库、SQLite 元数据以及 Tantivy + jieba-rs 全文索引均保存于你自己的 Mac 本地存储中；内置智能提取（验证码、账单发票、物流追踪）与自动化规则完全在本地 Rust 引擎内执行。
+        en: "Message bodies, Zstd local archives, SQLite metadata, and Tantivy + jieba-rs full-text indexes remain on your local disk. Smart extraction (OTP codes, invoices, logistics) and automation rules execute 100% locally in the Rust engine."
+      - zh: 在添加邮箱向导中使用「本机发现邮箱地址」时，仅在本地只读扫描 `~/.gitconfig`、邮箱配置和 SSH 公钥注释中的邮箱地址用于一键预填，绝不读取任何其他应用的密码或敏感密钥，也不会上传这些地址。
+        en: "The optional local email discovery helper in the onboarding wizard performs a read-only local scan for email addresses in `~/.gitconfig`, mail settings, and SSH `.pub` comments purely for one-click prefill — it never reads passwords or uploads discovered addresses."
+  - heading:
+      zh: 外图追踪拦截与在线更新
+      en: Remote image tracker blocking and update checks
+    body:
+      - zh: 阅读窗格采用严格的 CSP 策略，默认屏蔽 HTML 邮件中的远程图片与追踪像素，只有你主动点击放行时才会请求对应外图。
+        en: "The reading pane enforces strict CSP rules that block remote images and tracking pixels in HTML emails by default until you explicitly allow them."
+      - zh: 检查更新时，应用仅向 GitHub 请求公开的 `appcast.json` 与签名安装包，并在安装前校验 SHA-256 与 Apple Developer ID 签名，请求不携带任何邮箱账号或邮件内容。
+        en: "Update checks contact GitHub solely for public `appcast.json` metadata and signed packages, verifying SHA-256 and Developer ID signatures before installation without transmitting any mailbox or message data."
+  - heading:
+      zh: 零广告与零行为追踪
+      en: Zero ads and zero telemetry
+    body:
+      - zh: AetherMail 不包含任何广告 SDK、第三方统计埋点或云端账户系统。
+        en: "AetherMail contains no advertising SDKs, third-party analytics, or cloud account tracking."
