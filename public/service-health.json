@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-06T07:46:41.694Z",
+  "checkedAt": "2026-12-06T20:42:06.386Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.5.3",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.3/AetherRoute-3.5.3-build-2026120401-arm64.dmg",
-      "sha256": "bd88c1a5f3ad061f065b6344348358b3783ec63dde354d4df32c63e20d0aa23d",
-      "length": 36780656,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.3/AetherRoute-3.5.3-build-2026120401-arm64.dmg",
-      "updateLength": 36780656,
-      "edSignature": "0kHxSUnuCobs/nlGm9xTh1SWk+nABYfhiuBTnxPW8+OteTiARMNnKiI7IQXHm+WsvU4f9LaVJ0ipxnyNJZiYAg==",
+      "version": "3.6.0",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.6.0/AetherRoute-3.6.0-build-2026120602-arm64.dmg",
+      "sha256": "b973e79888809ff43c31a9bf7be52740892b7ca378aae166b6c6d0962c5205d8",
+      "length": 45070946,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.6.0/AetherRoute-3.6.0-build-2026120602-arm64.dmg",
+      "updateLength": 45070946,
+      "edSignature": "cYYMb3GwYbWFCZq1SwAwMIj4TXitDJXvnhULZvKD7dGT3XCvXDWjib45qE0uRtcKOSosNel2bwm2rsQ5pIEOCg==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 36780656,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/2d8a985c-bc21-49ee-8f37-57ed1ad78b3c",
+          "bytes": 45070946,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/75046ea8-5d6f-4ca5-8ac3-01772df73960",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "bd88c1a5f3ad061f065b6344348358b3783ec63dde354d4df32c63e20d0aa23d",
+          "actual": "b973e79888809ff43c31a9bf7be52740892b7ca378aae166b6c6d0962c5205d8",
           "message": "SHA256 一致"
         },
         {
@@ -43,23 +43,23 @@
     {
       "id": "aethermail",
       "name": "AetherMail",
-      "version": "1.4.1",
-      "download": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.1/AetherMail-1.4.1-arm64.dmg",
-      "sha256": "1df0f871a998af65173405f82e6392684410e09d22304284cc6fa1e3b53a9d58",
-      "updateDownload": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.1/AetherMail-1.4.1-arm64.dmg",
+      "version": "1.4.2",
+      "download": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.2/AetherMail-1.4.2-arm64.dmg",
+      "sha256": "23c739564c26b83f7363c90d8599676592bf40a4e073277326fd37d7bd728bbe",
+      "updateDownload": "https://github.com/bcblr1993/AetherMail/releases/download/v1.4.2/AetherMail-1.4.2-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 18234533,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1484342555/c1392fe7-a2e7-4a74-a70a-6d0fbd0d9bb5",
+          "bytes": 18591643,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1484342555/f9b64efe-45f1-4b15-a898-244dbb463aa8",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "1df0f871a998af65173405f82e6392684410e09d22304284cc6fa1e3b53a9d58",
+          "actual": "23c739564c26b83f7363c90d8599676592bf40a4e073277326fd37d7bd728bbe",
           "message": "SHA256 一致"
         },
         {
