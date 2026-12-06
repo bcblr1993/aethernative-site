@@ -1,6 +1,48 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.5.3"
+    build: "2026120401"
+    date: 2026-12-06
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.5.3/AetherRoute-3.5.3-build-2026120401-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.5.3
+    sha256: bd88c1a5f3ad061f065b6344348358b3783ec63dde354d4df32c63e20d0aa23d
+    sparkle:
+      edSignature: 0kHxSUnuCobs/nlGm9xTh1SWk+nABYfhiuBTnxPW8+OteTiARMNnKiI7IQXHm+WsvU4f9LaVJ0ipxnyNJZiYAg==
+      length: 36780656
+    summary:
+      zh: Phase 1 全栈安全加固、Rust 内核协议修复与跨端 CloudKit 云同步正式版：突破 iCloud KVS 980 KiB 容量限制，打通内核真实 DNS 与 Fake-IP 缓存清空，全面加固局域网代理、CLI 与 External Controller 安全边界，并系统修复内置策略、load-balance、WireGuard、DoH/DoQ/DoH3、MITM 与 Smart 策略组缺陷。
+      en: "Phase 1 full-stack security hardening, Rust core protocol fixes, and cross-platform CloudKit sync: lifts the 980 KiB iCloud KVS limit, wires real kernel DNS and Fake-IP cache flushing, hardens LAN proxy, CLI, and External Controller security, and fixes built-in policies, load-balance, WireGuard, DoH/DoQ/DoH3, MITM, and Smart groups."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 跨端 CloudKit 私有数据库加密云同步：新增与 iOS v3.0.4 对齐的 CloudKitSyncTransport（CKAsset + AES-256-GCM AAD 绑定），突破原 iCloud KVS 980 KiB 限制，支持旧数据自动迁移、冲突合并与无权限自动安全回退 KVS。
+            en: "Encrypted CloudKit Private DB sync: adds CloudKitSyncTransport aligned with iOS v3.0.4 (CKAsset + AES-256-GCM AAD binding) to lift the 980 KiB KVS cap, with automatic KVS migration, conflict merging, and safe fail-closed KVS fallback."
+          - zh: 真实内核 DNS 与 Fake-IP 缓存清空：Rust 内核新增 clash_packet_flush_dns_cache_v1 并接入 Packet Tunnel IPC，一键清空内核 DNS LRU、反向查找缓存、Fake-IP 映射及本地查询记录。
+            en: "Real kernel DNS and Fake-IP cache flush: exposes clash_packet_flush_dns_cache_v1 over Packet Tunnel IPC so Clear DNS Cache flushes the core DNS LRU, reverse-lookup table, Fake-IP mappings, and local query history."
+          - zh: 局域网共享代理认证与访问控制：新增常量时间 HTTP Basic（407）与 SOCKS5 RFC 1929 认证（本地 Keychain 存储）、源 IP/CIDR 白名单、本机全网卡端口拦截与默认跨网段横向 SSRF 防护，并前置拦截 HTTP 请求走私字符。
+            en: "LAN proxy authentication and access control: adds constant-time HTTP Basic (407) and SOCKS5 RFC 1929 auth stored in local Keychain, client IP/CIDR allowlists, host-interface port blocking, default private-target SSRF blocking, and HTTP smuggling guards."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: Rust 内核协议与策略能力完善：注册内置 REJECT-DROP、PASS 与 COMPATIBLE 策略且 REJECT* 严格 fail-closed；支持 WireGuard reserved 别名（数组与 Base64）及纯 IPv6 节点；保留 DoH/DoH3 自定义路径并使 DoQ/DoH3 遵循代理与接口路由；proxy-providers 支持单坏节点容错与可选 health-check；Shadowsocks 补齐 obfs-local/simple-obfs/shadowtls 插件别名。
+            en: "Rust core protocol and policy upgrades: registers built-in REJECT-DROP, PASS, and COMPATIBLE policies with fail-closed REJECT* handling; adds WireGuard reserved alias and IPv6-only support; preserves custom DoH/DoH3 paths and proxy/interface routing for DoQ/DoH3; tolerates individual bad nodes and optional health-check in proxy-providers; adds Shadowsocks plugin aliases."
+          - zh: "CLI 与控制 URL Scheme 鉴权加固：aetherroute CLI（3.5.3）默认经 External Controller Authorization: Bearer 通信并新增 POST /aether/connect 与 /aether/disconnect，controlURLSchemeToken 迁移至本地 Data Protection Keychain。"
+            en: "CLI and Control URL Scheme auth hardening: aetherroute CLI 3.5.3 uses External Controller Bearer auth via new POST /aether/connect and /aether/disconnect endpoints, and migrates controlURLSchemeToken into the local Data Protection Keychain."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复 MITM 引擎与重载持久化缺陷：完整保留多值 Set-Cookie、4 MiB 有界缓冲与超限流式透传、SSE 零缓冲转发、WebSocket 101 升级双向透传及多算法抓包预览解压；双引擎重载/恢复/回滚自动重推 MITM，cURL/HAR 导出默认脱敏敏感头并防命令注入。
+            en: "MITM engine and reload persistence fixes: preserves multi-value Set-Cookie headers, streams bodies above 4 MiB and SSE without buffering, supports WebSocket 101 upgrades, decompresses capture previews, re-pushes MITM across reloads/recoveries/rollbacks, and redacts sensitive headers with safe quoting in cURL/HAR exports."
+          - zh: 修复 load-balance、Smart 策略组与 External Controller 稳定性：load-balance 接入健康过滤、透传 udp 并防空列表除零崩溃；Smart 组异步初始化并确定性回收持久化任务零泄漏；修复 WS /logs 冻结、收紧 CORS 与 Host 防 DNS Rebinding、加入并发与读超时防 Slowloris，修复 PATCH /configs 与 GET /proxies/:name/delay。
+            en: "load-balance, Smart group, and External Controller fixes: adds health filtering, udp forwarding, and empty-list panic guards to load-balance; eliminates Smart group blocking thread/task leaks; fixes frozen WS /logs, tightens CORS and Host DNS-rebinding checks, adds Slowloris connection/timeout limits, and fixes PATCH /configs and delay proxy queries."
+          - zh: "修复 Wi-Fi 自动化授权、卸载器与日志脱敏：补齐 CLLocationManager 定位权限与 NSLocationUsageDescription，AppUninstaller 补齐 5 项本地 Keychain 清理，BypassPolicy 支持流式 fake-ip-filter: [...]，公开诊断日志自动脱敏 URL 与凭据。"
+            en: "Wi-Fi automation, uninstaller, and privacy fixes: adds CLLocationManager authorization and NSLocationUsageDescription, expands AppUninstaller to remove all 5 local Keychain services, supports flow-style fake-ip-filter arrays in BypassPolicy, and redacts URLs and credentials from public diagnostic logs."
   - version: "3.5.2"
     build: "2026120302"
     date: 2026-12-03
