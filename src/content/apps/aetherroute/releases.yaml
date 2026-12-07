@@ -1,6 +1,46 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.7.0"
+    build: "2026120703"
+    date: 2026-12-07
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.7.0/AetherRoute-3.7.0-build-2026120703-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.7.0
+    sha256: 6beb4b400db7ebcc98cb2ff0278832b7594c9efc3678543448b38c0dce7e5462
+    sparkle:
+      edSignature: iC+JuL/RKP7BAwqv3tffXusWfxfCeNfy6r5f5+3d0HqKdu8vOsKXbuojlirs2h0N+u4zHMzMxkmNojnGz5blDA==
+      length: 39221286
+    summary:
+      zh: Phase 3 全栈协议与生态正式版：新增 NaiveProxy / Juicity / MASQUE 出站、VLESS XHTTP 增强、全浏览器 uTLS 与 QUIC 动态 ECH、Full-Cone NAT 与真实内核 DNS 查询流；推出交互式 MITM 调试工作台与完整 QuickJS 脚本 API；支持 Surge .conf/.sgmodule、Stash .stoverride 与 sing-box JSON 导入、LAN SOCKS5 UDP ASSOCIATE、AppleScript 及跨端同步，并移除冗余纯系统代理引擎实现 DMG 瘦身 13% 与内存进一步收紧。
+      en: "Phase 3 full-stack protocol and ecosystem release: adds NaiveProxy, Juicity, and MASQUE outbounds, VLESS XHTTP enhancements, multi-browser uTLS fingerprints, dynamic QUIC ECH, Full-Cone NAT, and live kernel DNS query streaming; introduces an interactive MITM debugging workbench and full QuickJS scripting API; adds Surge .conf/.sgmodule, Stash .stoverride, and sing-box JSON import, LAN SOCKS5 UDP ASSOCIATE, AppleScript automation, and cross-device preference sync while streamlining down to Transparent Proxy + TUN engines (-13% DMG size, tighter memory budget)."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: NaiveProxy / Juicity / MASQUE 与全栈协议扩展：Rust 内核与客户端同步新增 NaiveProxy、Juicity、MASQUE 原生协议支持及导入解析，补齐 VLESS XHTTP download-settings/XMUX/x-padding-obfs-mode、自定义 alpn、XUDP packet-encoding、Shadowsocks udp-over-tcp 与全协议 dialer-proxy 链式代理。
+            en: "NaiveProxy, Juicity & MASQUE plus transport extensions: adds native NaiveProxy, Juicity, and MASQUE outbounds and URI/YAML parsing alongside VLESS XHTTP download-settings/XMUX/x-padding-obfs-mode, custom alpn, XUDP packet-encoding, Shadowsocks udp-over-tcp, and full dialer-proxy chaining."
+          - zh: 多浏览器 uTLS 指纹、QUIC 动态 ECH、Full-Cone NAT 与真实内核 DNS 流：支持 chrome/firefox/safari/ios/edge/random 指纹与 global-client-fingerprint，QUIC ECH 改用用户 DNS 解析器查询，升级 EIM+EIF Full-Cone NAT 与 fake-ip-range6 双栈，新增真实内核 DNS 查询环形事件流替换连接反推历史。
+            en: "Multi-browser uTLS, dynamic QUIC ECH, Full-Cone NAT & live kernel DNS stream: supports chrome/firefox/safari/ios/edge/random fingerprints with global-client-fingerprint, routes QUIC ECH DNS queries through user resolvers, adds EIM+EIF Full-Cone NAT, dual-stack fake-ip-range6, and real kernel DNS query ring-buffer streaming."
+          - zh: 交互式 MITM 调试工作台与完整 QuickJS 脚本 API：MITM 工作台支持 307 重定向、Static Mock、Map Local、断点拦截、JSON 预览与 Root CA 一键信任及局域网 /ca.crt 二维码下载；QuickJS 沙盒新增 $httpClient、$persistentStore、$notification.post、$argument、$environment 与本地 Mock 响应。
+            en: "Interactive MITM workbench & full QuickJS scripting API: adds 307 redirects, Static Mock, Map Local, request/response breakpoints, JSON preview, and guided Root CA trust with LAN /ca.crt QR distribution; extends QuickJS scripts with $httpClient, $persistentStore, $notification.post, $argument, $environment, and local mock responses."
+          - zh: Surge / Stash / sing-box 导入、LAN SOCKS5 UDP ASSOCIATE、AppleScript 与跨端同步：支持 Surge .conf/.sgmodule、Stash .stoverride 与 sing-box JSON 导入并输出结构化迁移报告；Allow LAN 新增 RFC 1928 SOCKS5 UDP ASSOCIATE 中继；新增 .sdef AppleScript 控制字典并与 iOS v3.2.0 对齐偏好同步、.aetherroute v2 归档与冲突副本留存。
+            en: "Cross-client imports, LAN SOCKS5 UDP, AppleScript & Cloud Sync: imports Surge .conf/.sgmodule, Stash .stoverride, and sing-box JSON with structured migration reports; adds RFC 1928 SOCKS5 UDP ASSOCIATE to Allow LAN; adds .sdef AppleScript scripting and locks Cloud Sync preferences, unified .aetherroute v2 archives, and conflict copies with iOS v3.2.0."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 回归双引擎极简架构与显著包体/内存瘦身：彻底移除 Phase 2 独立 System Proxy 引擎并安全回退旧本地偏好（完整保留“设为系统代理”联动开关），主程序剥离冗余桥接后 DMG 由 45.07 MB 降至 39.22 MB（-13%），UI 内存预算收紧至 94/112 MB（large 场景中位数 89 MB / 峰值 98 MB）。
+            en: "Dual-engine architecture streamlining & slimmer footprint: removes the standalone System Proxy engine (safely migrating legacy preferences while keeping the Set as System Proxy toggle), shrinks the notarized DMG from 45.07 MB to 39.22 MB (-13%), and tightens the UI memory gate to 94/112 MB (89 MB median / 98 MB peak on large fixtures)."
+          - zh: 19 协议矩阵、双指纹互通与真实网络对照全绿：默认及 Chrome 指纹双遍 12 套件互通（各 68 用例与 34 证书拒绝）、Chrome 9 站点真实握手与 Crypto Cloudflare ECH 校验、以及 macos27 43 节点真实网络对照（42/43 可用，零缺漏零单独失败）全部通过。
+            en: "Full protocol & real-network verification: passes both default and Chrome-fingerprint 12-suite interop runs (68 cases and 34 cert rejections each), Chrome 9-site handshakes with encrypted SNI ECH, and 43-node vm:macos27 differential probing against Mihomo (42/43 reachable, 0 missing/regression failures)."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 修复 Juicity 多分片 UDP 帧回环测试偶发断流并消除并发隔离与脚本门禁兼容性问题：修复回环测试服务端单次读取截断 PacketAddr 帧导致的 UnexpectedEof 竞态，同时修复 AppleScript 主线程隔离检查及独立脚本协议样本覆盖校验。
+            en: Fixed multi-chunk PacketAddr UDP frame truncation in the Juicity loopback interop server, resolved Swift 6 MainActor isolation diagnostics in the AppleScript bridge, and updated standalone protocol input compatibility scripts for all 19 supported protocols.
   - version: "3.6.0"
     build: "2026120602"
     date: 2026-12-06
