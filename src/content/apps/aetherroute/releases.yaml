@@ -1,6 +1,36 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.7.1"
+    build: "2026120704"
+    date: 2026-12-07
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.7.1/AetherRoute-3.7.1-build-2026120704-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.7.1
+    sha256: fc7e20ab7d3937eb5cf68933a82fda3d37c67d13800babc0695e823d54e4b656
+    sparkle:
+      edSignature: I5AL+fj3vuM/vzTbYQYWHNcuQf2GOXFd/LK8DIr+ESJ553ZhkpMRUAwWkKj3AGLjCxO5/4s97l+wuzg1Y4kXCA==
+      length: 38284801
+    summary:
+      zh: 聚焦连接自愈稳定性、透明代理流生命周期回收与诊断可观测性升级：新增持续路由失效的非断流 resetNetwork 兜底恢复、双向数据交换后服务端半关闭 TCP 流快速回收与良性 Open Reset 指标拆离，并补齐扩展控制消息请求类型与连接失败原因的结构化诊断日志。
+      en: "Improves connection recovery resilience, transparent-proxy TCP stream reclamation, and diagnostic observability: adds a bounded non-disconnecting resetNetwork fallback for persistent route exhaustion, faster reclamation of post-exchange server half-closed TCP flows, separated benign open-reset metrics, and structured providerMessage request and failure-reason logging."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 持续路由失效非断流自动重置恢复：AutomaticRouteHealthRecoveryPolicy 新增 ExhaustionAction.resetNetwork 分支（连续失败阈值 5 次、冷却 300 秒），在非网卡切换或控制面无响应窗口内静默触发 client.resetNetwork() 修复连接状态，避免不必要地断开当前隧道。
+            en: "Non-disconnecting resetNetwork recovery for persistent route exhaustion: Adds ExhaustionAction.resetNetwork (threshold 5 consecutive failures, 300s cooldown) to AutomaticRouteHealthRecoveryPolicy so TunnelManager triggers a bounded client.resetNetwork() fallback without tearing down the active tunnel."
+          - zh: 双向数据交换后的服务端半关闭快速回收：TCPFlowStateMachine 新增 5 秒服务端半关闭回收超时（defaultPostExchangeServerHalfCloseTimeout），当双向已有数据收发且待写缓冲清空后服务端先半关闭时提前回收流句柄并计入 halfCloseReclaimed，降低陈旧流表占用。
+            en: "Faster post-exchange server half-close reclamation: Adds a 5-second postExchangeServerHalfCloseTimeout in TCPFlowStateMachine to reclaim TCP flows promptly once bidirectional exchange has occurred and pending writes are drained, tracking reclaimed streams via halfCloseReclaimed."
+          - zh: 良性 Open Reset 与真实失败计数拆离：将透明代理 NEAppProxyErrorDomain 的 peerReset、aborted 与 notConnected 拆分为 tcpBenignReset / udpBenignReset 独立指标，避免掩盖真实的 tcpOpenFailed / udpOpenFailed 异常。
+            en: "Separated benign open-reset counters: Splits NEAppProxyErrorDomain peerReset, aborted, and notConnected errors into dedicated tcpBenignReset and udpBenignReset diagnostic counters so benign client cancellations no longer inflate tcpOpenFailed or udpOpenFailed."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 扩展控制消息与连接失败结构化原因日志：PacketTunnelProvider 与 TransparentProxyProvider 在 providerMessage 失败及超时日志中补全具体 request 类型并将不支持的 flushDNSCache（rejected）响应降级为 response=unsupported；LocalizedConnectionError 补充语义化 reason 字段并随 recordFailure 落盘，便于快速定位看门狗超时与配置切换失败原因。
+            en: "Structured providerMessage and connection failure reason logging: Logs the exact request kind on providerMessage failures and stalls in PacketTunnelProvider and TransparentProxyProvider, downgrades unsupported flushDNSCache (rejected) replies to verbose response=unsupported logs, and adds semantic reason strings to LocalizedConnectionError recorded by recordFailure."
   - version: "3.7.0"
     build: "2026120703"
     date: 2026-12-07
