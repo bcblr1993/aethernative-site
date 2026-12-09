@@ -4,13 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>1.0.6</title>
-            <pubDate>Fri, 04 Dec 2026 22:21:03 +0800</pubDate>
-            <sparkle:version>106</sparkle:version>
-            <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+            <title>1.0.7</title>
+            <pubDate>Wed, 09 Dec 2026 09:22:23 +0800</pubDate>
+            <sparkle:version>107</sparkle:version>
+            <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v1.0.6 (Build 106) — 2026-12-04
+            <description sparkle:format="markdown"><![CDATA[## v1.0.7 (Build 107) — 2026-12-09
+
+### ✨ 新版本适配：完整支持 Antigravity 2.39.0
+- **官方 Antigravity 2.39.0 兼容指纹与运行时校验**：
+  - 已完成本机官方 Apple Silicon `2.39.0` 签名（`TeamIdentifier=EQHXZ8M8AV`）、`app.asar` 与 `language_server` SHA-256 指纹校验，并更新凭据隔离偏移（`keyring_bypass_offset: 40414064`）。
+  - 完整支持基于官方 `2.39.0` 创建新分身，以及将现有旧版本实例一键无损极速升级至 `2.39.0`（跳过冗余备份直接覆盖）。
+- **Studio Bento 架构与双主题持续打磨**：
+  - 保留 **Dark Obsidian（深邃黑曜石）** / **Light Frost（清透白霜）** 双主题切换、实时账号识别与分身状态监控，以及发布后自动清理构建临时产物机制。
+
+## v1.0.6 (Build 106) — 2026-12-04
 
 ### 🛠 核心稳定性、第二实例唤起与主账号识别重磅修复 (Stability & Compatibility Fix)
 - **修复第二个及后续分身实例点击打不开 / 无窗口的问题**：
@@ -777,10 +786,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.6/Aether-Antigravity-Multiplexer-v1.0.6-macos-arm64.zip" length="3250145" type="application/octet-stream" sparkle:edSignature="29MTk7YSr1FVdd+l1hMPPHHW/9Ec2vdVKFSsWACqpaBkQq9LuGNdon1uJsW7YBZeaZqyI/u3YruZIYXTeRccAg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip" length="3250262" type="application/octet-stream" sparkle:edSignature="0T4OhB5s02dRbEPXzDCtKPaeLl5/rOBEzOQoFxbHx7JOCPEhYN4VK9xIok0swx5dmrrhk2URGpPV62h6euvaDg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: fZfoDl8WOFEc2pTJpoTOtclI0USKWnBvJzlCvafAAcfBkoamee0BNlZeGAoFeoiPuY1NRGn3uCWbhcAO3mEnAQ==
-length: 112130
+edSignature: F4mCXApbDbJkBFOuWngnayI62UbK04B0avaYM88pTVijvrbaHtMJHMwKCcUQHV1WNypRrSWRxCtMPjAziWaOAw==
+length: 112926
 -->
