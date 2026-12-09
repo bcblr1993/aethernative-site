@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T18:44:24.325Z",
+  "checkedAt": "2026-12-09T11:39:57.796Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -113,23 +113,23 @@
     {
       "id": "aetherterm",
       "name": "AetherTerm",
-      "version": "1.32.2",
-      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.32.2/AetherTerm-v1.32.2-macos-arm64.dmg",
-      "sha256": "c66cf7a559812201d13176cf9afaa993bed0624f7cc7aeb96b5fcd2eadbb7c35",
-      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.32.2/AetherTerm-v1.32.2-macos-arm64.dmg",
+      "version": "1.33.0",
+      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.33.0/AetherTerm-v1.33.0-macos-arm64.dmg",
+      "sha256": "a9c9f70ff8ff4cbd0300d31b7591e7450686fb172bd6cdcd3a98668dd0e74e36",
+      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.33.0/AetherTerm-v1.33.0-macos-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 9823745,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/94c5e4fe-ed5d-4d13-bdd9-7d336c4886d3",
+          "bytes": 10875031,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/bbf41e0c-8c55-436e-a5cf-70aa2f0e49b8",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "c66cf7a559812201d13176cf9afaa993bed0624f7cc7aeb96b5fcd2eadbb7c35",
+          "actual": "a9c9f70ff8ff4cbd0300d31b7591e7450686fb172bd6cdcd3a98668dd0e74e36",
           "message": "SHA256 一致"
         },
         {
@@ -222,26 +222,26 @@
     {
       "id": "antigravity-multiplexer",
       "name": "Aether Antigravity Multiplexer",
-      "version": "1.0.6",
-      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.6/Aether-Antigravity-Multiplexer-v1.0.6-macos-arm64.zip",
-      "sha256": "2dd798f8e130131d62e871d02cfd51df117aabd04442ac4706dd6d864e3dca6e",
-      "length": 3250145,
-      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.6/Aether-Antigravity-Multiplexer-v1.0.6-macos-arm64.zip",
-      "updateLength": 3250145,
-      "edSignature": "29MTk7YSr1FVdd+l1hMPPHHW/9Ec2vdVKFSsWACqpaBkQq9LuGNdon1uJsW7YBZeaZqyI/u3YruZIYXTeRccAg==",
+      "version": "1.0.7",
+      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip",
+      "sha256": "96553a257e2c2b01d692184f13e1edbea29ac1eee600d9ae34c00d4551de0510",
+      "length": 3250262,
+      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip",
+      "updateLength": 3250262,
+      "edSignature": "0T4OhB5s02dRbEPXzDCtKPaeLl5/rOBEzOQoFxbHx7JOCPEhYN4VK9xIok0swx5dmrrhk2URGpPV62h6euvaDg==",
       "appcast": "/apps/antigravity-multiplexer/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 3250145,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/dbcce97e-008d-44c0-b271-12b248964dda",
+          "bytes": 3250262,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/f39112b7-399c-417b-8b81-4ec9a8046f54",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "2dd798f8e130131d62e871d02cfd51df117aabd04442ac4706dd6d864e3dca6e",
+          "actual": "96553a257e2c2b01d692184f13e1edbea29ac1eee600d9ae34c00d4551de0510",
           "message": "SHA256 一致"
         },
         {
