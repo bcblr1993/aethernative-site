@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-10T03:17:46.835Z",
+  "checkedAt": "2026-12-10T23:03:01.728Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.7.1",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.7.1/AetherRoute-3.7.1-build-2026120704-arm64.dmg",
-      "sha256": "fc7e20ab7d3937eb5cf68933a82fda3d37c67d13800babc0695e823d54e4b656",
-      "length": 38284801,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.7.1/AetherRoute-3.7.1-build-2026120704-arm64.dmg",
-      "updateLength": 38284801,
-      "edSignature": "I5AL+fj3vuM/vzTbYQYWHNcuQf2GOXFd/LK8DIr+ESJ553ZhkpMRUAwWkKj3AGLjCxO5/4s97l+wuzg1Y4kXCA==",
+      "version": "3.8.0",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.0/AetherRoute-3.8.0-build-2026121001-arm64.dmg",
+      "sha256": "f2485f72eae750e00b4a5ee35b0cad78e0d295e0e975ad914c4bb72fd3ddbd02",
+      "length": 38580150,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.0/AetherRoute-3.8.0-build-2026121001-arm64.dmg",
+      "updateLength": 38580150,
+      "edSignature": "peFTf7zSUsEjt1oJn92neV5wQPk3azDuNJycs/UW59f7xK5pFdxZsr+OYHdrcVxibap+Ojwtm5aMTU0p7L3ABQ==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 38284801,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/ceb3c33f-ddaf-455c-9373-6e1d04fd1688",
+          "bytes": 38580150,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/ee432bd3-1f52-4796-b7e0-e5b9866d88be",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "fc7e20ab7d3937eb5cf68933a82fda3d37c67d13800babc0695e823d54e4b656",
+          "actual": "f2485f72eae750e00b4a5ee35b0cad78e0d295e0e975ad914c4bb72fd3ddbd02",
           "message": "SHA256 一致"
         },
         {
@@ -144,26 +144,26 @@
     {
       "id": "aetherswitch",
       "name": "AetherSwitch",
-      "version": "2.0.0",
-      "download": "https://github.com/bcblr1993/AetherSwitch/releases/download/v2.0.0/AetherSwitch-2.0.0-arm64.dmg",
-      "sha256": "65b268950357d85029bbfcb1a7e76a02fc531a558a2598adcbe282d7ff3b8b26",
-      "length": 3626133,
-      "updateDownload": "https://github.com/bcblr1993/AetherSwitch/releases/download/v2.0.0/AetherSwitch-2.0.0-arm64.dmg",
-      "updateLength": 3626133,
-      "edSignature": "/NjrpP0EAJYq59OGtG/I/i7pVniJT2RLkl6HM4rkqX1FtCHMQHt4fzMKwTAEmkmUQE+6lj9/6aeW+j6j6bxgAQ==",
+      "version": "2.1.0",
+      "download": "https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.0/AetherSwitch-2.1.0-arm64.dmg",
+      "sha256": "348c19ddc9be205e12d845621b6d102b3f622daca08197241af554e40bb4a5f5",
+      "length": 3663508,
+      "updateDownload": "https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.0/AetherSwitch-2.1.0-arm64.dmg",
+      "updateLength": 3663508,
+      "edSignature": "4xpNT1LNPGyzYWPY7w0pviljOkGi4EcjI3ja0EPZf424szeXtAZBPLRNhMWhMLLGGRVzyS0LRhxDTGVC75ReBg==",
       "appcast": "/apps/aetherswitch/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 3626133,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391502964/f61c424c-6a02-41ee-9f13-030f1dde2c7c",
+          "bytes": 3663508,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391502964/b6e98076-e837-4771-88c1-12359153951d",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "65b268950357d85029bbfcb1a7e76a02fc531a558a2598adcbe282d7ff3b8b26",
+          "actual": "348c19ddc9be205e12d845621b6d102b3f622daca08197241af554e40bb4a5f5",
           "message": "SHA256 一致"
         },
         {
