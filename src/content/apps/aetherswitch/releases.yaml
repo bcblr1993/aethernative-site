@@ -1,5 +1,35 @@
 # AetherSwitch 版本记录
 releases:
+  - version: "2.1.0"
+    build: "2026121001"
+    date: 2026-12-10
+    channel: stable
+    download: https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.0/AetherSwitch-2.1.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherSwitch/releases/tag/v2.1.0
+    sha256: 348c19ddc9be205e12d845621b6d102b3f622daca08197241af554e40bb4a5f5
+    sparkle:
+      edSignature: 4xpNT1LNPGyzYWPY7w0pviljOkGi4EcjI3ja0EPZf424szeXtAZBPLRNhMWhMLLGGRVzyS0LRhxDTGVC75ReBg==
+      length: 3663508
+    summary:
+      zh: 全量原生液态玻璃 UI 重构：320pt 弹窗、胶囊标签栏、重设计关于页与菜单栏外观设置窗口
+      en: "Full native Liquid Glass UI overhaul: 320pt popover, capsule tab bar, redesigned About view, and grouped Menu Bar Settings window"
+    notes:
+      - title:
+          zh: 界面与视觉重构
+          en: UI & Visual Overhaul
+        items:
+          - zh: 主面板扩展至 320pt，引入连续圆角令牌、深浅双色语义色板与无障碍（降低透明度/增强对比度）自适应回退，升级自定义胶囊分段标签栏与统一单层玻璃卡片
+            en: Expanded popover to 320pt with continuous corner tokens, adaptive light/dark semantic palette with Reduce Transparency & Increase Contrast fallbacks, custom capsule tab bar, and unified single-layer glass cards
+          - zh: 重设计「关于」页与顶栏操作区：采用自绘矢量液态开关品牌图标、简洁版本头、单层分组链接列表与全宽柔和返回按钮，顶栏图标按钮对齐为 22×22pt
+            en: Redesigned About view and header controls with vector liquid-switch brand icon, clean hero header, single-layer link list, full-width back button, and compact 22×22pt header icon buttons
+          - zh: 重构菜单栏外观设置窗口为 604pt 三段式分组卡片布局（实时胶囊预览舞台、常规与刷新设置、带语义色点的指标配置卡），保持轻量显式帧布局与关闭即释机制
+            en: Refactored Menu Bar Appearance Settings into a 604pt three-section grouped card layout (live capsule preview stage, general settings, and color-coded metric controls) with instant close-time cleanup
+      - title:
+          zh: 性能与质量验收
+          en: Performance & Verification
+        items:
+          - zh: 移除非必要图层子树合成开销与图表渐变缓冲，切页同步释放离屏位图；全量 276 项测试 Swift 6 零警告通过，中英双语弹窗物理内存峰值通过 ≤ 60 MB 验收门禁
+            en: Removed unnecessary subtree layer promotion and gradient buffers with immediate backing-image release on tab switch; all 276 tests pass with zero Swift 6 warnings and bilingual popover memory passes the ≤ 60 MB peak gate
   - version: "2.0.0"
     build: "2026120201"
     date: 2026-12-02
