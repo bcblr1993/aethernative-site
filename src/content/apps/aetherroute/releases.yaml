@@ -1,6 +1,44 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.8.0"
+    build: "2026121001"
+    date: 2026-12-10
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.0/AetherRoute-3.8.0-build-2026121001-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.8.0
+    sha256: f2485f72eae750e00b4a5ee35b0cad78e0d295e0e975ad914c4bb72fd3ddbd02
+    sparkle:
+      edSignature: peFTf7zSUsEjt1oJn92neV5wQPk3azDuNJycs/UW59f7xK5pFdxZsr+OYHdrcVxibap+Ojwtm5aMTU0p7L3ABQ==
+      length: 38580150
+    summary:
+      zh: 全面对齐 Apple macOS Liquid Glass 视觉质感与交互物理，重构 7 款纯 GPU CoreAnimation 窗口氛围系统并专调浅色/白色与深色模式光学效果，升级概览与菜单栏实时流量发光曲线，并彻底清理系统代理残留项与首页切换闪烁。
+      en: Brings full Apple macOS Liquid Glass visual fidelity and physics, rebuilds 7 pure-GPU CoreAnimation window atmosphere themes tuned for both Light and Dark appearances, upgrades Overview and Menu Bar live traffic curves with luminous glow strokes, and removes residual System Proxy UI and Overview transition flicker.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 7 款纯 GPU CoreAnimation 窗口氛围系统（浅色/深色模式专调）：1:1 完整保留默认冬日静雪（三层细雪缓落、顶部有机雪坡棱线与双角冰晶），全新重构棱镜流光、液态水光、丝绒极光、玻璃细雨、星轨光脉、琥珀微光与关闭共 8 档 4×2 预览网格，搭配 Hero 顶部动态光棱、双角矢量细丝、氛围浓度滑块以及浅色/白色模式高精度宝石光学着色。
+            en: "7 pure-GPU CoreAnimation window atmosphere themes tuned for Light and Dark modes: Preserves the default Winter Snow theme 1:1 and introduces redesigned Prism Glass, Liquid Ripple, Silk Aurora, Glass Rain, Orbital Pulse, Warm Amber, and Off across a symmetrical 4×2 Settings grid, complete with animated Hero top-edge optical accents, dual-corner @2x filigree, intensity slider, and crisp jewel-toned Light Mode contrast."
+          - zh: Apple Liquid Glass 全界面视觉与交互物理对齐：新增原生后景毛玻璃、顶部高光半透明玻璃面板、解析弹簧滑动分段器（ω=15, ζ=0.72）、X/Y 解耦悬停微晃按钮、左向捏出搜索框、带竖线指示符的透光透镜开关与回弹确认动效，并完整支持减弱动态效果与降低透明度。
+            en: "Full Apple Liquid Glass UI & interaction physics alignment: Adds native behind-window frosted glass, specular-edged translucent panels, spring-damped segmented pills, X/Y hover-wobble buttons, directional pinch-out search fields, optical lens toggle switches with active bars and confirmation spring pulses, respecting Reduce Motion and Reduce Transparency."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 实时流量发光曲线与悬浮读数重构：概览实时流量图与菜单栏微图升级双色渐变发光描边、衬底柔光晕染、平滑渐隐遮罩、脉冲实时光点及 Liquid Glass 悬浮读数胶囊，数据可读性与视觉层次显著提升。
+            en: "Luminous live traffic curves: Upgrades Overview and Menu Bar traffic charts with gradient luminous strokes, soft ambient glow underlays, edge fade masks, pulsing live-tip beacons, and a Liquid Glass hover readout pill."
+          - zh: 全仓控件统一与切页响应提速：统一所有页面按钮、芯片、折叠卡片与隐藏滚动条样式并精简代理页降噪；300 秒隔离 UI 性能门禁实测两档夹具切页 p95 均降至 144.3 ms / 141.2 ms（较 v3.7.1 提速近 20%）。
+            en: "Unified cross-app controls and faster page switching: Standardizes buttons, filter chips, accordion cards, and hidden scrollbars across every page while decluttering Proxies; achieves 144.3 ms / 141.2 ms p95 switch latency (~20% faster than v3.7.1) under the 300s UI performance gate."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 首页连接状态切换闪烁、更新横幅截断与设置标题栏错位修复：固定核心徽章与未连接流量卡片高度并对齐等高 Bento 双栏，消除连接与断开切换时的宽度与高度跳动；修复更新提示横幅文字截断及设置窗口标题栏多余工具栏行。
+            en: "Overview switch flicker, update banner, and Settings chrome fixes: Locks ConnectionMedallion bounds, disconnected TrafficCard height, and equal-height Bento columns to eliminate layout jumps on connect/disconnect, fixes update banner text clipping, and removes the stray Settings window toolbar row."
+          - zh: 彻底清除残留系统代理开关与独立测试垫片补齐：从菜单栏、本地代理页及命令面板移除历史系统代理开关项，并补齐独立测试垫片与网页/Homebrew Cask 一致性校验。
+            en: "Residual System Proxy UI removal & test alignment: Removes leftover System Proxy controls from Menu Bar, Overview, Settings, and Command Palette while aligning standalone test harnesses and web/Cask distribution checks."
   - version: "3.7.1"
     build: "2026120704"
     date: 2026-12-07
