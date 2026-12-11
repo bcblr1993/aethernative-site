@@ -4,13 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>1.0.7</title>
-            <pubDate>Wed, 09 Dec 2026 09:22:23 +0800</pubDate>
-            <sparkle:version>107</sparkle:version>
-            <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
+            <title>1.0.8</title>
+            <pubDate>Fri, 11 Dec 2026 10:29:56 +0800</pubDate>
+            <sparkle:version>108</sparkle:version>
+            <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v1.0.7 (Build 107) — 2026-12-09
+            <description sparkle:format="markdown"><![CDATA[## v1.0.8 (Build 108) — 2026-12-11
+
+### 🐛 修复新建多开实例直接从第 8 个开始的问题
+- **从 `#02`（`Antigravity Second`）顺次创建多开实例**：
+  - 修复 `InstanceStore.nextAvailableIndex` 与 `create_instance.py` 原本硬编码从第 8 个实例起始的问题；新用户首次创建多开实例现在会从 `#02`（`Antigravity Second` / `~/.gemini-1` / `antigravity-2://`）顺次分配，并自动跳过已占用编号或已存在的数据目录/应用路径。
+  - 优先按 `local.antigravity.instance<N>` 解析实例编号，避免 `Twenty Second` 等高编号名称被误匹配。
+- **完整兼容新创建与历史遗留的 `#02`–`#07` 实例**：
+  - `upgrade_all.py`、`destroy_instance.py`、`clear_workspace.py`、`InstanceModels.swift` 与 `AccountDetector.swift` 同步区分新建的 `local.antigravity.instance2`–`instance7`（`antigravity-2`–`7` / `ag0002`–`ag0007` 凭据）与历史遗留的 `local.antigravity.second`–`seventh`（`antigravity-second`–`seventh`），确保创建、升级、清空工作空间、账号识别与销毁全链路兼容。
+- **持续支持官方 Antigravity `2.39.0` 与 Studio Bento 双主题**：
+  - 完整保留 `2.39.0`（`keyring_bypass_offset: 40414064`）、**Dark Obsidian** / **Light Frost** 双主题与发布后自动磁盘清理。
+
+## v1.0.7 (Build 107) — 2026-12-09
 
 ### ✨ 新版本适配：完整支持 Antigravity 2.39.0
 - **官方 Antigravity 2.39.0 兼容指纹与运行时校验**：
@@ -786,10 +797,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip" length="3250262" type="application/octet-stream" sparkle:edSignature="0T4OhB5s02dRbEPXzDCtKPaeLl5/rOBEzOQoFxbHx7JOCPEhYN4VK9xIok0swx5dmrrhk2URGpPV62h6euvaDg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.8/Aether-Antigravity-Multiplexer-v1.0.8-macos-arm64.zip" length="3252447" type="application/octet-stream" sparkle:edSignature="0/gZe0jsyDpaxO1ljAXjFyO/1sgrxRDALhYfaPtBnBuZUnkVfg02QUKd9yRN6ahJYxz9DlhJuAUNsDypl+F7Cg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: F4mCXApbDbJkBFOuWngnayI62UbK04B0avaYM88pTVijvrbaHtMJHMwKCcUQHV1WNypRrSWRxCtMPjAziWaOAw==
-length: 112926
+edSignature: fl4YT2AMYFMUYSNsxnM3CvkQVS6rGTB1GKQHJrxa3TDleLi5OziPJGzLSF3g59lh+h8HG6vnAAQCljUOkQfSAQ==
+length: 114267
 -->
