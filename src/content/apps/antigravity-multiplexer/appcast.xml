@@ -4,13 +4,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>1.0.8</title>
-            <pubDate>Fri, 11 Dec 2026 10:29:56 +0800</pubDate>
-            <sparkle:version>108</sparkle:version>
-            <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
+            <title>2.0.0</title>
+            <pubDate>Fri, 11 Dec 2026 11:04:12 +0800</pubDate>
+            <sparkle:version>200</sparkle:version>
+            <sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v1.0.8 (Build 108) — 2026-12-11
+            <description sparkle:format="markdown"><![CDATA[## v2.0.0 (Build 200) — 2026-12-11
+
+### ✨ 全新 Apple macOS 26 Tahoe 原生 Liquid Glass 架构重构
+- **全面对齐苹果第一方应用设计体系**：
+  - 全窗口升级为三栏 `NavigationSplitView` 悬浮边栏 + 分栏详情架构：左侧**悬浮半透明边栏**集成系统窗口控制钮、智能视图筛选（全部 / 运行中 / 执行任务 / 未登录 / 可升级）以及全新的 **Google 账号自动分组**（一眼定位同号复用实例并点击筛选）。
+  - 中栏提供 `36×36` Apple Squircle 编号列表，并支持顶部工具栏一键切换为 **网格总览视图**（选择持久化记忆）。
+  - 右侧采用苹果系统设置风格的 **`Form(.grouped)` 详情检查器**：展示等宽数字（`.monospacedDigit()`）CPU / 内存 / 磁盘指标、工作区与任务摘要、一键复制邮箱与目录快捷入口、原生绿色 `Toggle` Dock 开关及安全的清空/销毁入口。
+- **macOS 26+ 原生 `.glassEffect` 与四态兼容降级**：
+  - 在 macOS 26+ 上通过 `GlassEffectContainer` 与原生 `.glassEffect(.regular/.clear)` 实现通透折射编组；彻底移除旧版蓝紫霓虹渐变、发光边框、卡片内假终端套盒与界面 Emoji。
+  - 同时提供 **浅色（Apple Gallery Light） / 深色玻璃（Tahoe Dark） / 跟随系统** 三联外观切换器，并完整保留 macOS 13–15 材质降级、`降低透明度`实心填充与`减弱动态效果`无障碍支持。
+- **完整保留所有核心多开能力与稳定性修复**：
+  - 完整继承顺次从 `#02`（`Antigravity Second`）创建实例、官方 `Antigravity 2.39.0` 签名指纹适配（`keyring_bypass_offset: 40414064`）、无弹窗 Keychain 主账号检测及发布后自动磁盘清理。
+
+## v1.0.8 (Build 108) — 2026-12-11
 
 ### 🐛 修复新建多开实例直接从第 8 个开始的问题
 - **从 `#02`（`Antigravity Second`）顺次创建多开实例**：
@@ -797,10 +810,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.8/Aether-Antigravity-Multiplexer-v1.0.8-macos-arm64.zip" length="3252447" type="application/octet-stream" sparkle:edSignature="0/gZe0jsyDpaxO1ljAXjFyO/1sgrxRDALhYfaPtBnBuZUnkVfg02QUKd9yRN6ahJYxz9DlhJuAUNsDypl+F7Cg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v2.0.0/Aether-Antigravity-Multiplexer-v2.0.0-macos-arm64.zip" length="3292609" type="application/octet-stream" sparkle:edSignature="qKMyXXI3zN+mDvcvxBH2MZq5uykM3K9mWudRDiauWhaNO+eN+jY3JQCyE4AACaw7ukCQjy7wY1BrXf5MYqcoAA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: fl4YT2AMYFMUYSNsxnM3CvkQVS6rGTB1GKQHJrxa3TDleLi5OziPJGzLSF3g59lh+h8HG6vnAAQCljUOkQfSAQ==
-length: 114267
+edSignature: kxUdkQH25ctTKlhIQLtD271xGMcyukdQH9pRiCNGwfH4dQXmYShCayJ/doot+6ksay9IV09ZwboaT2KF/nVgBw==
+length: 116013
 -->
