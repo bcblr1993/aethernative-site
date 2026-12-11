@@ -1,6 +1,40 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.0"
+    build: "2026121103"
+    date: 2026-12-11
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.0/AetherRoute-3.9.0-build-2026121103-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.0
+    sha256: 631ca8d1da2e521c688869fa5ea6bfa03306f237e13d2eb9271a0af2fcba0ea2
+    sparkle:
+      edSignature: Tzjx9Z0DvG8KNav5FKIkrnDOH9ffbws8O+r0rogsvFq5iWIKFOCE74EAzZ94nsXYMvwhNJxH4D98QOto13FKCA==
+      length: 38670529
+    summary:
+      zh: 全面修复 TUN 模式下国内流量漏进代理的问题：新增引擎级真实 IP 反向 DNS 恢复、裸公网 IP 80 端口 HTTP/MMTLS Host 与 UDP 443 QUIC SNI 智能识别，补齐 geosite:cn / geosite:apple 国内 DNS 策略与公共 DNS IP 直连保护，并修复连接页策略组直连统计偏差。
+      en: "Eliminates systemic domestic traffic leaks to proxies in TUN mode: adds engine-wide real-IP reverse DNS recovery for fake-ip-filter domains, Host sniffing on bare public IP port-80 HTTP/MMTLS and SNI recovery on UDP 443 QUIC/HTTP3 with 4-tuple flow continuity, pins geosite:cn and geosite:apple DNS with domestic resolver IP bypasses, and fixes leaf-outlet direct counting in Connections."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 引擎级全协议/全端口真实 IP 反向 DNS 恢复（TUN & 透明代理）：将 EnhancedResolver reverse_lookup_cache 有效期提升至 300 秒，并在 Fake-IP 模式下对 fake-ip-filter 放行及 hosts 映射的真实 IP 查询保存 IP 到域名的映射；TUN 与透明代理在连接非 80/443 端口或实时 UDP 业务时先匹配域名直连规则，再按原解析 IP 直连，防止域名规则失效与 CDN 节点漂移。
+            en: "Engine-wide real-IP reverse DNS recovery for TUN & Transparent Proxy: Extends reverse_lookup_cache TTL to 300s and records real-IP-to-hostname mappings when fake-ip-filter or hosts bypasses Fake-IP; allows TUN and Transparent Proxy TCP/UDP flows on any port to match domain rules cleanly while still dialing the original resolved IP."
+          - zh: 裸公网 IP HTTP/MMTLS（80 端口）与 UDP 443 QUIC/HTTP3 SNI 识别：为系统级接管流量的公网 80 端口恢复 HTTP Host（解决微信 MMTLS 等裸 IP 直连问题），并为公网 UDP 443 QUIC 流量提取 ClientHello SNI 与有界四元组会话缓存，确保首包和后续短包稳定复用同一 DIRECT 出站（自动排除私网、回环与 CGNAT/Tailscale 网段）。
+            en: "Bare public IP HTTP/MMTLS Host and UDP 443 QUIC SNI recovery: Recovers Host headers on port-80 HTTP/MMTLS and QUIC Initial ClientHello SNI on UDP 443 for system-wide TUN/Transparent Proxy traffic with a bounded 4-tuple flow cache, keeping multi-packet QUIC flows pinned to DIRECT while excluding private, loopback, and CGNAT/Tailscale ranges."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 全面补齐国内 geosite:cn / geosite:apple DNS 策略与国内公共 DNS IP 直连保护：DomesticRoutingOptimizer 默认固定 geosite:apple 与 geosite:cn 使用国内 DNS（保留用户已配置加密国内 DNS），同时将 223.5.5.5、223.6.6.6、119.29.29.29、114.114.114.114 高优纳入直连 IP-CIDR，防止 GeoIP 误标导致国内解析或域名分流异常。
+            en: "Pinned geosite:cn & geosite:apple DNS policies and domestic DNS IP bypass: Defaults geosite:apple and geosite:cn in nameserver-policy to domestic resolvers (preserving user encrypted domestic DoH/DoT) and adds 223.5.5.5/32, 223.6.6.6/32, 119.29.29.29/32, and 114.114.114.114/32 to high-priority DIRECT rules to prevent GeoIP misclassification loops."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 连接列表策略组末端出口分类修复：ConnectionOutletClassifier 改为按路由链末端实际出口（如 全球直连 → DIRECT、全球拦截 → REJECT）判断代理/直连/拒绝分类，修正连接页筛选计数与状态图标显示。
+            en: "Leaf-outlet classification fix in Connections: Updates ConnectionOutletClassifier to classify proxyChain values by their terminal hop (for example 全球直连 → DIRECT and 全球拦截 → REJECT) so direct and rejected filter counts and icons stay accurate."
   - version: "3.8.1"
     build: "2026121102"
     date: 2026-12-11
