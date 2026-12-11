@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-10T23:03:01.728Z",
+  "checkedAt": "2026-12-11T15:21:38.364Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.8.0",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.0/AetherRoute-3.8.0-build-2026121001-arm64.dmg",
-      "sha256": "f2485f72eae750e00b4a5ee35b0cad78e0d295e0e975ad914c4bb72fd3ddbd02",
-      "length": 38580150,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.0/AetherRoute-3.8.0-build-2026121001-arm64.dmg",
-      "updateLength": 38580150,
-      "edSignature": "peFTf7zSUsEjt1oJn92neV5wQPk3azDuNJycs/UW59f7xK5pFdxZsr+OYHdrcVxibap+Ojwtm5aMTU0p7L3ABQ==",
+      "version": "3.9.0",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.0/AetherRoute-3.9.0-build-2026121103-arm64.dmg",
+      "sha256": "631ca8d1da2e521c688869fa5ea6bfa03306f237e13d2eb9271a0af2fcba0ea2",
+      "length": 38670529,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.0/AetherRoute-3.9.0-build-2026121103-arm64.dmg",
+      "updateLength": 38670529,
+      "edSignature": "Tzjx9Z0DvG8KNav5FKIkrnDOH9ffbws8O+r0rogsvFq5iWIKFOCE74EAzZ94nsXYMvwhNJxH4D98QOto13FKCA==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 38580150,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/ee432bd3-1f52-4796-b7e0-e5b9866d88be",
+          "bytes": 38670529,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/6ee48508-9035-4307-a531-e018b9a06172",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "f2485f72eae750e00b4a5ee35b0cad78e0d295e0e975ad914c4bb72fd3ddbd02",
+          "actual": "631ca8d1da2e521c688869fa5ea6bfa03306f237e13d2eb9271a0af2fcba0ea2",
           "message": "SHA256 一致"
         },
         {
@@ -222,26 +222,26 @@
     {
       "id": "antigravity-multiplexer",
       "name": "Aether Antigravity Multiplexer",
-      "version": "1.0.7",
-      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip",
-      "sha256": "96553a257e2c2b01d692184f13e1edbea29ac1eee600d9ae34c00d4551de0510",
-      "length": 3250262,
-      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v1.0.7/Aether-Antigravity-Multiplexer-v1.0.7-macos-arm64.zip",
-      "updateLength": 3250262,
-      "edSignature": "0T4OhB5s02dRbEPXzDCtKPaeLl5/rOBEzOQoFxbHx7JOCPEhYN4VK9xIok0swx5dmrrhk2URGpPV62h6euvaDg==",
+      "version": "2.0.0",
+      "download": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v2.0.0/Aether-Antigravity-Multiplexer-v2.0.0-macos-arm64.zip",
+      "sha256": "cae95843eedb57c6c1342ffec21aa1068690b232aa993634a9f32f08c2737f0b",
+      "length": 3292609,
+      "updateDownload": "https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v2.0.0/Aether-Antigravity-Multiplexer-v2.0.0-macos-arm64.zip",
+      "updateLength": 3292609,
+      "edSignature": "qKMyXXI3zN+mDvcvxBH2MZq5uykM3K9mWudRDiauWhaNO+eN+jY3JQCyE4AACaw7ukCQjy7wY1BrXf5MYqcoAA==",
       "appcast": "/apps/antigravity-multiplexer/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 3250262,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/f39112b7-399c-417b-8b81-4ec9a8046f54",
+          "bytes": 3292609,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1382571776/ac3b475a-4a07-4c3b-8a05-63aa0ce4fd68",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "96553a257e2c2b01d692184f13e1edbea29ac1eee600d9ae34c00d4551de0510",
+          "actual": "cae95843eedb57c6c1342ffec21aa1068690b232aa993634a9f32f08c2737f0b",
           "message": "SHA256 一致"
         },
         {
