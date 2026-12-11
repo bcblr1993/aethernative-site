@@ -1,6 +1,44 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.8.1"
+    build: "2026121102"
+    date: 2026-12-11
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.8.1/AetherRoute-3.8.1-build-2026121102-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.8.1
+    sha256: e5159b73f0495d2d6b86d5eabb1de66c5b780975852b4befa9c102b09676a661
+    sparkle:
+      edSignature: pMdjShivkq5EMggDEag7jUkBaGnBwajH+JAr0LNMCL3CMoP+RI+cfBkzRJ3cQPAHF6JhB0P4EHThPl4FOeb4Cg==
+      length: 38659671
+    summary:
+      zh: 新增独立「全局窗口透明度」四档预设与滑块调节，将窗口氛围默认设为「关闭」并支持自主开启；升级全站 43 地区原生国旗徽章与豆腐块防护，打磨 Liquid Glass 开关比例、透明层次与跨窗口主题同步，并修复概览页切换跳动、空状态布局与磨砂内存缓涨问题。
+      en: Introduces independent Global Window Transparency controls with four presets, defaults Window Atmosphere to Off with opt-in GPU styles, expands native country flag badges to 43 regions with CoreText tofu protection, refines Liquid Glass switch sizing, layering, and cross-window theme sync, and fixes hero transition jumps, empty-state alignment, and frosted backdrop memory growth.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 全局窗口透明度独立控制（实色 / 磨砂 / 清透玻璃 / 晶透）：在「通用 › 外观」新增 0%–100% 透明度滑块与 4 档快速预设，动态调节窗口后景毛玻璃、面板、悬停高亮与菜单栏弹窗通透层次；默认 35% 磨砂档位保持不透明硬件模糊穿透与零 IOSurface 色罩，兼顾清晰质感与轻盈内存占用。
+            en: "Independent Global Window Transparency controls (Solid, Frosted, Clear glass, Crystal): Adds a 0%–100% slider and four presets in General > Appearance driving behind-window blur, panel surfaces, hover highlights, and menu bar popover translucency while keeping the default 35% Frosted tier on an opaque hardware-blurred window with a zero-IOSurface tint layer."
+          - zh: 全站 43 地区原生国旗徽章与豆腐块防护：NodeRegion 地区目录扩展至 43 个国家/地区并消除 2 字母代码歧义，引入 CoreText 单字形与彩色像素渲染校验，在代理节点、概览出口、连接列表与策略详情中展示原生彩色国旗或安全回退为圆角 ISO 徽章。
+            en: "Expanded 43-region native country flag badges with tofu protection: Expands NodeRegion from 11 to 43 regions with unambiguous ISO matching and CoreText single-glyph color verification, displaying crisp native flags across Proxies, Overview egress, Connections, and Override sheets with clean ISO pill fallbacks."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 窗口氛围默认关闭，按需自主开启：新安装或未配置偏好下默认保持纯净无氛围背景（关闭），用户可随时在「通用 › 外观」选择冬日静雪或其余 6 款纯 GPU 光影氛围。
+            en: "Window atmosphere defaults to Off: Clean launches default to the pure unornamented canvas (Off), while keeping Winter Snow and all 6 other pure-GPU atmosphere styles one click away in General > Appearance."
+          - zh: Liquid Glass 开关比例、透明层次与跨窗口主题联动：主开关与菜单栏开关收紧至 54×32 与 46×28 比例，概览 Hero 角隅微光下沉至控件底层并移除冗余遮罩；主窗口、设置页、菜单栏弹窗与独立浮动面板实时同步浅色/深色/跟随系统切换。
+            en: "Refined Liquid Glass switch proportions, layering & cross-window theme sync: Slims hero and popover switches to 54×32 and 46×28, places Hero corner rays beneath interactive controls without offscreen clip masks, polishes hover/popover/modal surfaces, and synchronizes Light/Dark/System themes live across Main, Settings, Menu Bar Popover, and detached panel windows."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 概览页过渡提示跳动与空状态布局对齐修复：将连接过渡提示单行并入 Hero 状态副标题以消除高度跳动；修复配置页空状态三列等宽铺满与概览页三个引导按钮 32 pt 等高统一。
+            en: "Overview transition jump & empty-state layout fixes: Folds transitional connecting guidance inline into the hero subtitle for zero height jump, expands empty Profiles onboarding cards to a full-width 3-column grid, and aligns all three Overview onboarding buttons to 32 pt."
+          - zh: 默认磨砂窗口内存缓涨修复：消除默认磨砂档位非不透明背面引发的 Q2→Q4 内存缓涨，300 秒隔离 UI 性能门禁下 showcase 峰值降至 101 MB（增长 +3 MB）、large 增长 +5 MB、切页 p95 160.8 ms / 143.0 ms。
+            en: "Frosted-mode memory growth fix: Eliminates unnecessary non-opaque window backing at the default 35% Frosted tier, lowering showcase peak memory to 101 MB (+3 MB growth) and passing the 300s UI performance & memory gate across showcase and large fixtures."
   - version: "3.8.0"
     build: "2026121001"
     date: 2026-12-10
