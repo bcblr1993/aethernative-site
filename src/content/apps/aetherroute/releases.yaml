@@ -1,6 +1,42 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.1"
+    build: "2026121301"
+    date: 2026-12-13
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.1/AetherRoute-3.9.1-build-2026121301-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.1
+    sha256: a453d14772883a60ff286628c5f583e67679597b5b464ae740635a266022d334
+    sparkle:
+      edSignature: OoLRmIuI7ltmP+f7ldMu8N+cVT2cQoOlKusKGN8E0y56ReLB/OuBg6/x9ECfG7SBkfly+HhzZL+O9trrbX1IBA==
+      length: 39323022
+    summary:
+      zh: 深度稳定性、并发安全与能效专项修复版本：覆盖 Rust 核心引擎、TUN 与透明代理系统扩展及 macOS 客户端全链路，消除诊断日志写放大与 UDP 文件描述符泄漏，加固热重载原子性、DNS 与多协议互通鲁棒性，并进一步优化界面流畅度与内存占用。
+      en: "Comprehensive stability, concurrency, and efficiency release across the Rust engine, TUN and Transparent Proxy system extensions, and macOS app: eliminates diagnostic log write amplification and SOCKS5 UDP file descriptor leaks, hardens atomic hot reload, DNS, and protocol interop, and lowers idle CPU and peak UI memory."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 诊断日志去重节流与实时日志窗口休眠：缓存 App Group 诊断日志路径并引入 30 秒写盘节流与内容去重（断开连接和退出应用时强制落盘），消除高频 ContainerManager XPC 查询与磁盘写放大；主窗口隐藏、最小化或遮挡时自动暂停实时日志轮询，去重队列升级为 O(1) 环形缓冲区。
+            en: "Diagnostic log write throttling and window-aware live log pause: Caches the App Group diagnostic log URL once with content deduplication and 30s disk throttling (force-flushing on disconnect and termination) to stop write amplification and ContainerManager XPC churn, pauses LiveLogStore polling when the main window is hidden or occluded, and switches deduplication to an O(1) ring buffer."
+          - zh: 节点页按需分享解析与原生微加载指示器：移除切换至节点页时的全量 YAML 分享载荷预解析，改为点击分享时流式按需查找；以纯 SwiftUI 整数尺寸 AetherMiniSpinner 替换全部 11 处 .mini ProgressView，消除 macOS 27 布局告警与空闲 CPU 抖动，并支持减弱动态效果与非活动窗口暂停。
+            en: "On-demand proxy share parsing and native mini spinner: Removes eager full-YAML share payload parsing on Proxies tab switches in favor of streaming on-click lookup, and replaces all 11 mini ProgressView instances with an integer-sized SwiftUI AetherMiniSpinner that avoids macOS 27 layout faults and pauses when inactive or with Reduce Motion."
+          - zh: 核心引擎并发分布、路由查询与物理上行优化：FlowCoreEngine 句柄哈希右移 4 位使 16 字节对齐句柄均匀分布到全部 32 条队列；FlowRegistry 改用读写锁支持多流并发关闭；单 IP GeoIP 查询每条流最多执行一次；UDP 源应用查询增加 512 项缓存与 50ms 未命中退避；物理上行优先选择具备有效默认网关的活跃网卡。
+            en: "Engine hot-path concurrency, routing, and uplink selection: Shifts FlowCoreEngine handle hashing by 4 bits to distribute 16-byte-aligned handles across all 32 queues, uses an RwLock in FlowRegistry for concurrent flow closes, deduplicates per-IP GeoIP lookups, caches UDP source-app lookups with 50ms miss backoff, and prefers active physical uplinks with a configured default gateway."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: Rust 核心引擎与多协议互通加固：始终注册内置 DIRECT/REJECT 并消除空出站回退崩溃；修复 DNS resolve_v4/resolve_v6 异族记录崩溃并从 TUN 配置剥离递归系统 DNS；hot_reload_core_components 改为暂存后原子提交，防止重载失败污染在线组件；修复 FlowCoreABIBackend 动态派发、QuicFlowSniCache 120 秒滑动 TTL 与纯 IP 嗅探复用、AnyTLS 半关闭截断、NaiveProxy 关流冲刷/8 帧后原生透传/CRLF 注入防护、MASQUE IPv6 百分号编码与多目标 UDP 隧道、ShadowQUIC server_name 去端口、DHCP 容错及 netstack 无连接 ICMP/RST 轮询。
+            en: "Rust core engine and protocol interop hardening: Always registers built-in DIRECT/REJECT with infallible fallback, fixes DNS record-family mismatch panics and strips recursive system DNS from TUN configs, stages hot_reload_core_components before atomic swap so failed reloads never taint live state, and fixes FlowCoreABIBackend dynamic dispatch, QuicFlowSniCache 120s sliding TTL and pure-IP reuse, AnyTLS half-close truncation, NaiveProxy shutdown flush/8-frame raw transition/CRLF header rejection, MASQUE IPv6 percent-encoding and multi-destination UDP tunnels, ShadowQUIC server_name port stripping, DHCP error handling, and netstack idle device polling."
+          - zh: TUN 与透明代理系统扩展并发安全修复：NetworkExtensionTCPFlowAccess 将所有关闭状态标志收敛至串行执行器并拦截终端错误后的重复写入（严格保留 TCP 半关闭）；修复输出环形缓冲区溢出淘汰误丢新包、规则重载未同步 IPv6 开关、耗尽恢复后未记录重置账本、双锁顺序与并发恢复门控、透明代理异步启动竞态及热重载出站后策略选择恢复。
+            en: "TUN and Transparent Proxy extension concurrency fixes: Confines all NetworkExtensionTCPFlowAccess close state to its serial executor and short-circuits writes after terminal errors while preserving valid TCP half-close; fixes PacketTunnelOutputRingBuffer overflow eviction, reloadRules IPv6 state sync, exhausted-recovery uplink ledger recording, lock ordering and reloadGate serialization, async start/stop race gating, and proxy selection restoration after outbound hot reloads."
+          - zh: 配置预处理与证书安全边界修复：补齐 dns.nameserver-policy 与 fallback-filter 的 GeoSite/GeoIP 依赖识别；修复 BypassPolicy 与 DomesticRoutingOptimizer 对 YAML 行内注释、单引号转义、流式 dns 块与嵌套缩进的处理；限制相对 CA 文件路径不得目录逃逸并拒绝包含 PRIVATE KEY 的 PEM。
+            en: "Profile preprocessing and CA inlining security boundaries: Detects GeoSite/GeoIP requirements in dns.nameserver-policy and fallback-filter, handles YAML inline comments, single-quote escaping, flow dns blocks, and nested indentation in BypassPolicy and DomesticRoutingOptimizer, and confines relative CA paths to the profile directory while rejecting PRIVATE KEY PEM payloads."
+          - zh: 局域网代理、连接筛选、外部控制器与 CLI 修复：修复 SOCKS5UDPAssociationRelay 取消时的 UDP 文件描述符泄漏；局域网认证缺少凭据时强制 Fail-Closed 停止监听，修复启动密码透传、端口安全转换与 /ca.crt 公钥 DER 缓存；修复连接页协议/规则筛选刷新、TUN 重连端口竞态、外部配置文件监视器重绑丢失、静默系统扩展升级抢占、取消退出恢复外部控制器、阻塞 DNS 卸载超时及 CLI IPv6 与超时兼容。
+            en: "LAN proxy, Connections filters, External Controller, and CLI fixes: Fixes SOCKS5UDPAssociationRelay UDP file descriptor leaks on cancel, enforces fail-closed LAN auth with startup password wiring, safe port validation, and public-DER /ca.crt caching, fixes transport/rule filter refreshes in Connections and TUN reconnect port races, and resolves ExternalProfileFileWatcher reattach latching, silent extension upgrade preemption, termination-cancel recovery, non-blocking controller DNS lookup, and CLI IPv6/timeout handling."
   - version: "3.9.0"
     build: "2026121103"
     date: 2026-12-11
