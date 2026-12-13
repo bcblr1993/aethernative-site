@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-13T04:39:01.630Z",
+  "checkedAt": "2026-12-13T21:53:57.102Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.9.0",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.0/AetherRoute-3.9.0-build-2026121103-arm64.dmg",
-      "sha256": "631ca8d1da2e521c688869fa5ea6bfa03306f237e13d2eb9271a0af2fcba0ea2",
-      "length": 38670529,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.0/AetherRoute-3.9.0-build-2026121103-arm64.dmg",
-      "updateLength": 38670529,
-      "edSignature": "Tzjx9Z0DvG8KNav5FKIkrnDOH9ffbws8O+r0rogsvFq5iWIKFOCE74EAzZ94nsXYMvwhNJxH4D98QOto13FKCA==",
+      "version": "3.9.1",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.1/AetherRoute-3.9.1-build-2026121301-arm64.dmg",
+      "sha256": "a453d14772883a60ff286628c5f583e67679597b5b464ae740635a266022d334",
+      "length": 39323022,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.1/AetherRoute-3.9.1-build-2026121301-arm64.dmg",
+      "updateLength": 39323022,
+      "edSignature": "OoLRmIuI7ltmP+f7ldMu8N+cVT2cQoOlKusKGN8E0y56ReLB/OuBg6/x9ECfG7SBkfly+HhzZL+O9trrbX1IBA==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 38670529,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/6ee48508-9035-4307-a531-e018b9a06172",
+          "bytes": 39323022,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/494f5a67-9705-4d74-851d-3e8f2ba78a04",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "631ca8d1da2e521c688869fa5ea6bfa03306f237e13d2eb9271a0af2fcba0ea2",
+          "actual": "a453d14772883a60ff286628c5f583e67679597b5b464ae740635a266022d334",
           "message": "SHA256 一致"
         },
         {
