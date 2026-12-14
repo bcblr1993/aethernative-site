@@ -1,6 +1,40 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.2"
+    build: "2026121401"
+    date: 2026-12-14
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.2/AetherRoute-3.9.2-build-2026121401-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.2
+    sha256: 6f4ef51ee85eff410ac65bd7c3b4f2c777ed643d932209c7d8505a63b5347a77
+    sparkle:
+      edSignature: sBYrw1bJjEi7Khw1rWAnWmabsXQI10ebmEnfP9wSgNlpsB6ILJnFd7FXRrVoMRbk+8n4uG4I8mCay0ZXWwt1DA==
+      length: 38791536
+    summary:
+      zh: 能效、视觉质感与安全工程全面打磨版本：消除非前台窗口主线程 52% CPU 动画空转，打通 MITM 静态 Mock 与本地映射端到端接线并加固脚本 SSRF/Fake-IP 隔离，重构 MITM 工作台与局域网代理并发路径，全面提升 Liquid Glass 可读性、深浅外观与辅助功能体验。
+      en: "Efficiency, visual craft, and security hardening release: eliminates the 52% non-frontmost main-thread CPU animation spin, wires MITM Static Mock and Map Local end-to-end with QuickJS SSRF/Fake-IP isolation, refactors MITM Workbench and LAN Proxy concurrency, and polishes Liquid Glass legibility, appearance, and accessibility."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: Liquid Glass 可读性、深浅外观与辅助功能精修：提升「晶透」透明度档位的可读性下限并同步浅/深色与独立更新窗口外观；移除菜单栏弹窗内层玻璃叠加，为 aetherGlass 与 AetherLensSlider 补齐减弱透明度与实色回退；重新平衡「连接」表格列宽、为全部 19 处纯图标按钮补齐辅助功能标签与提示、实时数值全面启用等宽数字，并精简 MITM 与诊断日志弹出页布局。
+            en: "Liquid Glass legibility, appearance, and accessibility polish: Raises the Crystal transparency readability floor and syncs appearance across the update window, replaces nested menu-bar glass with control glass while adding Reduce Transparency and Solid fallbacks to aetherGlass and AetherLensSlider, rebalances Connections table column widths, adds bilingual accessibility labels/tooltips to all 19 icon-only buttons, enforces monospaced digits on live values, and streamlines MITM and Diagnostic Log sheets."
+          - zh: MITM 工作台真实交互与缓存性能升级：重构为抓包观察点与事后审查器并补齐 24 条双语词条；1.5 秒轮询期间通过 localEditOverlays 保留本地编辑、自动清理过期观察点集合、按指纹缓存预编译正则与 JSON 美化树，并用共享 CIContext 异步缓存证书引导二维码。
+            en: "MITM Workbench truthful UX and caching: Reframes capture watchpoints and post-capture inspection with 24 localized strings, preserves local edits across 1.5s polling via localEditOverlays, prunes seen watchpoint IDs, caches compiled regex rules and JSON formatting/trees, and asynchronously caches onboarding QR images using a shared CIContext."
+          - zh: 局域网代理并发隔离与核心 QUIC 非阻塞重连：LANProxyServer 将连接接入、CIDR 校验与会话表迁移至独立 serverQueue 并缓存本地网卡地址；RuleHitCountStore 采用顺序无关连接指纹与身份去重集合；AppAutomationController 按需延迟初始化 CLLocationManager；Juicity、MASQUE 与 TUIC 网络切换时立即关闭陈旧连接并在后台释放，不再阻塞重连。
+            en: "LAN Proxy concurrency isolation and non-blocking QUIC reconnect: Moves LANProxyServer connection acceptance, CIDR checks, and session tracking onto a dedicated serverQueue with cached interface addresses, switches RuleHitCountStore to order-independent hashing and identity deduplication, lazily initializes CLLocationManager in AppAutomationController, and closes stale Juicity/MASQUE/TUIC bundles immediately with background drain on network switches."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 消除非前台主线程 52% CPU 空转与微加载器回归：为 OverviewTrafficAreaChart、ConnectionMedallion、AetherStatusBeacon、ConnectionLuminousBar、MenuUpdateStatus 与 MenuLiveTrafficGraph 补齐活跃/可见暂停守卫，并将光晕脉冲限定在内层 Circle；修复非激活菜单栏面板中 AetherMiniSpinner 静止与描边裁切并将帧率节流至 30 FPS。
+            en: "Eliminates 52% non-frontmost CPU spin and AetherMiniSpinner regression: Gates animations on window activity, visibility, and Reduce Motion across OverviewTrafficAreaChart, ConnectionMedallion, AetherStatusBeacon, ConnectionLuminousBar, MenuUpdateStatus, and MenuLiveTrafficGraph while scoping tipPulse to the inner halo circle; restores spinning in non-activating menu-bar panels, insets strokes cleanly, and throttles TimelineView to 30 FPS."
+          - zh: MITM 静态 Mock/本地映射端到端接线与脚本安全加固：补齐 Swift 到 Rust 的 staticMocks（含 HTTP Method 过滤）与 mapLocalRules（宿主机安全边界读取并拒绝 .. 路径穿越）下发；修复 HttpRequest 脚本改写大体积流式请求体不生效问题；QuickJS 沙盒 $httpClient 拦截 RFC 2544 Fake-IP（198.18.0.0/15）与 IPv6 NAT64（64:ff9b::/96）并绑定物理出站接口；统一客户端与引擎配置上限为 10 MiB。
+            en: "End-to-end MITM Static Mock/Map Local wiring and script SSRF hardening: Translates enabled staticMocks (with HTTP method filtering) and host-bounded mapLocalRules (rejecting .. traversal) into Rust UrlRewriteRule payloads, clears streamed request bodies when HttpRequest scripts replace modif.body, blocks RFC 2544 Fake-IP (198.18.0.0/15) and IPv6 NAT64 (64:ff9b::/96) in QuickJS $httpClient while binding outbound sockets to the physical interface, and aligns Rust and Swift profile size limits to 10 MiB."
+          - zh: 唤醒去重、外部控制器路由、JSC 超时与安全边界修复：TUN 与透明代理引入 5 秒唤醒去重冷却与 DarkWake 健康探测；修复外部控制器 %2F 百分号编码斜杠与字面 % 的 404 及双重解码；以 JavaScriptCore 原生执行超时 API 替换正则循环注入；透明代理 stopProxy 等待所有前序运行时排空；局域网代理拒绝 UDP ASSOCIATE 并校验域名解析 IP；修复中文日志多字节截断、CLI 通过 NSWorkspace 启动防 Token 泄漏及测试偏好文件残留。
+            en: "Wake deduplication, External Controller routing, JSC time limits, and safety boundary fixes: Adds 5s wake deduplication cooldown and DarkWake health probing in TUN and Transparent Proxy, preserves percent-encoded %2F and literal % segments in ExternalControllerServer routes, replaces regex loop injection with JavaScriptCore's native execution time limit API, awaits draining predecessor runtimes on TransparentProxy stop, rejects LAN SOCKS5 UDP ASSOCIATE and validates resolved domain IPs, fixes UTF-8 Chinese log truncation, opens CLI dashboard URLs in-process via NSWorkspace to prevent argv token leaks, and eliminates persistent test plist buildup."
   - version: "3.9.1"
     build: "2026121301"
     date: 2026-12-13
