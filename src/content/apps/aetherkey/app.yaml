@@ -74,8 +74,8 @@
     }
   },
   "notice": {
-    "zh": "3.0.1 紧急修复更新：彻底修复 3.0.0 冷启动首次失焦调用 SmartPunctuation.resetState() 持锁访问惰性单例导致的主线程自死锁与桌面卡死问题；优化候选框与工具箱按需懒创建守卫，并补全冷启动独立子进程与并发压测回归（全量 137 项测试通过），完整保留 3.0.0 全场景兼容能力。",
-    "en": "AetherKey 3.0.1 hotfix resolves a cold-start main-thread deadlock in SmartPunctuation.resetState() during initial focus deactivation, adds lazy zero-overhead panel dismissal guards, and adds cold-start subprocess + multi-threaded stress regression tests (137/137 tests passing) while preserving all 3.0.0 Universal Host Compatibility features."
+    "zh": "3.1.0 全离线内置四大领域词库大版本：基于系统只读 SQLite + mmap 内置 25 万+ 离线词条与 14.3 万对续写，完整覆盖中国省市县乡全地区地名（含多音字校准）、3.1 万成语大全、文言文词句与 12 万古诗词名句，支持四字成语/长诗句简拼、上下句续写、文言优先排序与全拼/双拼统一继承（全量 146 项测试通过）。",
+    "en": "AetherKey 3.1.0 adds built-in offline read-only SQLite + mmap domain lexicons (251,060 entries and 143,024 verse continuations) covering China places down to townships/subdistricts with polyphone calibration, 31,150 idioms, classical Chinese vocabulary & canons, and 120,496 classic poetry lines with dual readings, initial abbreviations, next-line continuations, and Literary Priority mode (146/146 tests passing)."
   },
   "gallery": [
     {

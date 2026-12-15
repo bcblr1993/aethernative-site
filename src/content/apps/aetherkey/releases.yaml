@@ -1,6 +1,67 @@
 {
   "releases": [
     {
+      "version": "3.1.0",
+      "build": "2026121501",
+      "date": "2026-12-15",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.0/AetherKey-3.1.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.1.0",
+      "sha256": "e07be8c0287dcd11e8206b3bcf287f3ca8718895279f44991b4ef1a11cecf567",
+      "badge": {
+        "zh": "全离线四大领域词库 · 25 万+ 词条 · 146 项验证",
+        "en": "Offline Domain Lexicons · 251K+ Entries · 146 Tests"
+      },
+      "summary": {
+        "zh": "3.1.0 新增全离线内置四大领域扩展词库：基于系统 libsqlite3 只读内存映射架构内置 251,060 条去重词条与 143,024 对上下句续写，完整覆盖中国省/市/县区/乡镇街道/港澳台与景区地名（含多音字校准）、3.1 万成语大全、文言文词句与 12 万古诗词名句，支持简拼、上下句续写与文言优先排序，且保持日常高频词首选排序与极速冷启动。",
+        "en": "AetherKey 3.1.0 introduces built-in offline read-only SQLite + mmap domain lexicons (251,060 entries and 143,024 continuations) covering China places down to townships/subdistricts with polyphone calibration, 31,150 idioms, classical Chinese vocabulary and canons, and 120,496 classic poetry lines with dual readings, initial abbreviations, next-line continuations, and Literary Priority mode."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "只读 SQLite + mmap 离线词库架构与四大领域全覆盖",
+            "en": "Read-Only SQLite + mmap Engine & Four Built-in Offline Domains"
+          },
+          "items": [
+            {
+              "zh": "中国全地区地名（64,822 条）：覆盖全国 31 省/直辖市/自治区、342 地级市、2,978 县/区/旗、4.1 万+ 乡镇/街道、港澳台区划与知名 5A 景区/商圈/交通枢纽；内置中国地名多音字校准表（番禺、六安、亳州、洪洞、蔚县、乐清、康定、安吉、西塘、芒市、景洪等）及容错异读。",
+              "en": "China all-region places (64,822 entries): covers all 31 mainland provinces, 342 prefecture cities, 2,978 counties/districts, 41k+ townships/subdistricts, HK/MO/TW divisions, and major landmarks with polyphone calibration."
+            },
+            {
+              "zh": "成语大全（31,150 条）：完整覆盖常用与传统成语，内置锲而不舍、虚与委蛇、大腹便便、一暴十寒等特殊读音校准与容错键，并支持高频四字成语声母简拼（如 yffs → 一帆风顺、hstz → 画蛇添足）。",
+              "en": "Chinese idioms (31,150 entries): comprehensive idiom coverage with polyphone/variant calibration and 4-letter initial abbreviations (e.g. yffs, hstz)."
+            },
+            {
+              "zh": "文言文（34,579 条）与古诗词名句（120,496 句 + 143,024 对续写）：涵盖高频文言虚实词搭配及《论语》《古文观止》等经典名篇，以及唐诗宋词元曲诗经楚辞名句；支持古今异读双键、长句简拼（如 cqmyg → 床前明月光）、上屏后下句自动续写与「文言 / 古风优先排序」开关。",
+              "en": "Classical Chinese (34,579 entries) and classic poetry (120,496 lines + 143,024 next-line continuations): supports dual ancient/modern readings, initial abbreviations (e.g. cqmyg), automatic next-line continuation, and a Literary Priority toggle."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "日常词防污染排序、双拼继承与防卡死验证",
+            "en": "Ranking Isolation, Double Pinyin Support & Anti-Hang Verification"
+          },
+          "items": [
+            {
+              "zh": "1~3 音节坚持日常高频词首选不退化，4 字成语与 5~7 字诗句全拼直出；全拼与小鹤/微软/自然码/搜狗双拼统一继承，设置页「词库与短语」新增四领域独立开关与词条统计。",
+              "en": "Preserves everyday top-1 rankings for 1-3 syllable inputs while surfacing 4-char idioms and 5-7 char poetry directly; inherited across Full Pinyin and all Double Pinyin layouts, with per-domain toggles in Preferences."
+            },
+            {
+              "zh": "只读数据库采用锁外打开句柄与锁内零跨单例访问设计，热查询延迟稳定在 0.02 ms 级别；全量 146 项测试及独立冷启动并发压测全部通过。",
+              "en": "Lock-safe read-only mmap lookup (~0.02 ms warm P50) with zero cross-singleton lock re-entrancy; all 146 automated tests and independent cold-start concurrency stress probes pass."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "LiDhAxOz7uLF6v5yFwlEiZq9hxej9MHXlOvuWFILxPwO7iqiLpVRu2flD3Pt9sCVIFktBvewClJJdSHhJ1JMCA==",
+        "length": 28339341,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.0/AetherKey-3.1.0-update.zip"
+      }
+    },
+    {
       "version": "3.0.1",
       "build": "2026120203",
       "date": "2026-12-02",
