@@ -1,5 +1,15 @@
 # ApexTerm 版本记录
 releases:
+  - version: "1.34.0"
+    build: "2026121501"
+    date: 2026-12-15
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v1.34.0/AetherTerm-v1.34.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v1.34.0
+    sha256: b29b61b2fd47abba11c36acb5c606b382a5ca41211fc2392d5718e46cbf1abef
+    summary:
+      zh: AetherTerm v1.34.0
+      en: AetherTerm v1.34.0
   - version: "1.33.0"
     date: 2026-12-09
     channel: stable
