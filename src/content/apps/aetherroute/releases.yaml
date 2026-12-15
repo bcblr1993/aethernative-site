@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.3"
+    build: "2026121501"
+    date: 2026-12-15
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.3/AetherRoute-3.9.3-build-2026121501-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.3
+    sha256: 453d7b18e1d9d4e1a909c83eb02eabc6e72595eb0017da8bb5607f235d44167b
+    sparkle:
+      edSignature: UezRNlR9ANIlUHeTxFmm79waXNUS9Mk25oJvH0+POj4Bu4od6rl6oMRDvzfRKvAAaq0PWyZnapfrMzcq0DaUBw==
+      length: 38984971
+    summary:
+      zh: 稳定性、安全性与 macOS 原生流畅度全面加固版本：彻底消除 481 条 SwiftUI 状态发布告警并修复聚焦窗口动效冻结，实现纯系统代理局域网转发零 DNS 泄漏与回环隔离，补齐 MITM 二进制本地映射、引擎 DNS 解析与 XPC 预算保护，移除 Apple 私有 JSC SPI 并收紧 1.5 秒无直连误判唤醒预探测。
+      en: "Stability, security, and macOS polish hardening release: eliminates 481 SwiftUI view-update publishing faults and restores focused-window animations, removes host DNS leaks with strict RFC 6761 localhost SSRF isolation in LAN proxy, adds binary Map Local (mockBodyBase64), engine DNS resolution, and XPC payload budgets for MITM, replaces private Apple JSC SPI with a pure-Swift lexer-aware watchdog, and tightens wake pre-reset probing to 1.5s without DIRECT fallback."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 消除 481 条 SwiftUI 状态告警并修复聚焦窗口动效：将 WindowChromeView 主窗口注册延迟至 DispatchQueue.main.async，并由 ContentView 根节点单一观察 AppWindowManager.shared 通过 @Environment(\.aetherMainWindowVisible) 广播，切页延迟较 v3.9.2 再降 6%–9%；修正 controlActiveState != .inactive 恢复聚焦窗口（.key）下的实时流量脉冲与连接光条动画。
+            en: "Eliminates 481 SwiftUI publishing faults and restores focused-window animations: Defers WindowChromeView main-window registration to DispatchQueue.main.async and propagates window visibility from a single ContentView root observer via @Environment(\\.aetherMainWindowVisible), reducing page-switch latency by 6%–9% vs v3.9.2; fixes controlActiveState != .inactive so live traffic pulse and luminous bars animate on focused .key windows."
+          - zh: CLI 零抢焦点与 MITM 后台载荷/双语提示优化：AetherRouteCLI 移除 AppKit 依赖改用 CoreServices LSOpenFromURLSpec（.dontSwitch）静默唤起面板不再抢夺终端焦点；TunnelManager+MITM 将载荷构建迁出 @MainActor 至后台任务并补齐本地映射与 XPC 载荷超限的双语错误提示；修复抓包观察点重命名未刷新预编译正则缓存的问题。
+            en: "Non-stealing CLI launch and off-MainActor MITM payload UX: Replaces AppKit NSWorkspace in AetherRouteCLI with CoreServices LSOpenFromURLSpec (.dontSwitch) so opening the dashboard never steals terminal focus; moves MITM corePayloadData off @MainActor with localized bilingual validation errors and includes rule names in RuleFingerprint so watchpoint renames invalidate compiled regex caches."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 纯系统代理局域网转发零 DNS 泄漏与回环 SSRF 隔离：移除 LANProxyServer 经出站传输通道转发前的宿主机 getaddrinfo 预解析，彻底消除本地 DNS 泄漏与仅远端可达域名失败；对非回环局域网客户端无条件拒绝 RFC 6761 localhost / *.localhost / localhost.localdomain 并完整透传局域网 SSRF 上下文。
+            en: "Zero host DNS leak and strict localhost SSRF isolation in LAN proxy: Removes host getaddrinfo preflight when forwarding via outboundTransport to eliminate local DNS leaks and remote-only domain failures; unconditionally rejects RFC 6761 localhost domains for non-loopback LAN clients and threads LAN SSRF context through openTCPFlow."
+          - zh: MITM 引擎 DNS 解析、二进制本地映射与 XPC 预算保护：QuickJS 沙盒 $httpClient 复用引擎 ClashResolver（enhanced = false 绕过 Fake-IP）并改用异步物理出站接口绑定；移除冗余载荷字段并新增 mockBodyBase64 完整支持二进制本地映射，强制执行单文件 256 KiB、总载荷 900 KiB 与合计 256 条规则上限；修复 HttpRequest 脚本改写请求体未剥离 content-encoding 及大于 4 MiB 流式请求误对 4 KiB 预览执行正文重写的问题。
+            en: "MITM engine DNS resolution, binary Map Local, and XPC budgets: Wires QuickJS $httpClient to the engine ClashResolver (bypassing Fake-IP) with async physical outbound interface binding; drops redundant CorePayload arrays and adds mockBodyBase64 for binary Map Local files with enforced 256 KiB file, 900 KiB payload, and 256 combined rule limits; strips content-encoding on script body replacement and skips RequestBody rewrites on >4 MiB streamed previews."
+          - zh: 1.5 秒无直连回退唤醒预探测与移除 Apple 私有 JSC SPI：TUN 与透明代理唤醒预探测（.probeFirst）收紧至 1.5 秒单主探测地址，规则/全局模式不再回退 DIRECT 避免误判代理健康；彻底删除私有符号 JSContextGroupSetExecutionTimeLimit / ClearExecutionTimeLimit，以纯 Swift 词法级 JSLexerWatchdogInstrumenter 保护字符串、模板字面量、注释与正则字面量并安全终止死循环与递归。
+            en: "1.5s non-fallback wake probing and pure-Swift JS watchdog: Tightens TUN and Transparent Proxy wake pre-reset probes to 1.5s against the primary URL with no DIRECT fallback in rule/global mode; removes private Apple JSC SPI symbols completely in favor of a pure-Swift lexer-aware JSLexerWatchdogInstrumenter that preserves strings, template literals, comments, and regexes while terminating infinite loops and recursion."
   - version: "3.9.2"
     build: "2026121401"
     date: 2026-12-14
