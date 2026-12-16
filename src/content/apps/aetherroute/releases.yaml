@@ -1,6 +1,42 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.4"
+    build: "2026121601"
+    date: 2026-12-16
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.4/AetherRoute-3.9.4-build-2026121601-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.4
+    sha256: 879ca8d5db00f37e3e902a18fa0d832c0240dfbc984bb8d7a198adfd3d4b6f1a
+    sparkle:
+      edSignature: Mb8AmY+pXFnk+D6rZ6kHSQ2eqUeNO+N2QYXosc2NgJ+1TK1O2cUgPg4dViLyoz0OdEZmaM0MXCnaDQ8iItYDAg==
+      length: 39467649
+    summary:
+      zh: 七款窗口氛围新增专属风景，概览直接显示当前出口。订阅刷新和休眠恢复也有改进。
+      en: Seven atmosphere scenes bring a new look to Overview, with the active exit front and center. This update also improves subscription retries and sleep recovery.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 主题风景：冬日静雪、棱镜流光、液态水光、丝绒极光、玻璃细雨、星轨光脉和琥珀微光各有独立画面。在外观设置中调节浓度即可预览，原有偏好保持不变。
+            en: "Theme scenery: Preview seven distinct landscapes in Appearance and adjust their intensity. Your current theme and icon preferences are preserved."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 概览更易读：连接后直接显示出口名称，状态、引擎和时长仍在同一区域。长名称可悬停查看全文。
+            en: "Clearer Overview: See the active exit alongside connection status, engine and duration. Hover over a shortened name to read it in full."
+          - zh: 减少后台工作：主窗口不可见时暂停氛围动效，自动刷新订阅连续失败后延长重试间隔，手动刷新仍然可用。
+            en: "Less background work: Atmosphere effects pause when the main window is hidden. Failed subscription updates back off automatically without blocking manual refreshes."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 网络恢复：休眠时取消待处理的网络切换任务，等待物理网络的时间不再消耗有效的重试次数。
+            en: "Network recovery: Cancel pending path changes during sleep and count recovery attempts only when an uplink is available."
+          - zh: 透明代理：更快释放服务端未返回数据就半关闭的空闲连接。
+            en: "Transparent proxy: Release idle connections sooner when the server closes its sending side without returning data."
   - version: "3.9.3"
     build: "2026121501"
     date: 2026-12-15
