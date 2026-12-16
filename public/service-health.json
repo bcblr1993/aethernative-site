@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-16T08:41:27.572Z",
+  "checkedAt": "2026-12-16T21:13:11.781Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "3.9.3",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.3/AetherRoute-3.9.3-build-2026121501-arm64.dmg",
-      "sha256": "453d7b18e1d9d4e1a909c83eb02eabc6e72595eb0017da8bb5607f235d44167b",
-      "length": 38984971,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.3/AetherRoute-3.9.3-build-2026121501-arm64.dmg",
-      "updateLength": 38984971,
-      "edSignature": "UezRNlR9ANIlUHeTxFmm79waXNUS9Mk25oJvH0+POj4Bu4od6rl6oMRDvzfRKvAAaq0PWyZnapfrMzcq0DaUBw==",
+      "version": "3.9.4",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.4/AetherRoute-3.9.4-build-2026121601-arm64.dmg",
+      "sha256": "879ca8d5db00f37e3e902a18fa0d832c0240dfbc984bb8d7a198adfd3d4b6f1a",
+      "length": 39467649,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.4/AetherRoute-3.9.4-build-2026121601-arm64.dmg",
+      "updateLength": 39467649,
+      "edSignature": "Mb8AmY+pXFnk+D6rZ6kHSQ2eqUeNO+N2QYXosc2NgJ+1TK1O2cUgPg4dViLyoz0OdEZmaM0MXCnaDQ8iItYDAg==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 38984971,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/053ef32e-0a26-4cd9-a625-c197d7ef41ee",
+          "bytes": 39467649,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/6a8b2683-9919-4bfb-b19d-8e2d70d619c0",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "453d7b18e1d9d4e1a909c83eb02eabc6e72595eb0017da8bb5607f235d44167b",
+          "actual": "879ca8d5db00f37e3e902a18fa0d832c0240dfbc984bb8d7a198adfd3d4b6f1a",
           "message": "SHA256 一致"
         },
         {
@@ -370,25 +370,25 @@
     {
       "id": "aetherkey",
       "name": "AetherKey",
-      "version": "3.1.0",
-      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.0/AetherKey-3.1.0-arm64.dmg",
-      "sha256": "e07be8c0287dcd11e8206b3bcf287f3ca8718895279f44991b4ef1a11cecf567",
-      "updateDownload": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.0/AetherKey-3.1.0-update.zip",
-      "updateLength": 28339341,
-      "edSignature": "LiDhAxOz7uLF6v5yFwlEiZq9hxej9MHXlOvuWFILxPwO7iqiLpVRu2flD3Pt9sCVIFktBvewClJJdSHhJ1JMCA==",
+      "version": "3.1.1",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.1/AetherKey-3.1.1-arm64.dmg",
+      "sha256": "58373d8bd2e7456fca4c067d4ce54ccde726ad3ca06dc41ff447d46ae130f620",
+      "updateDownload": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.1/AetherKey-3.1.1-update.zip",
+      "updateLength": 28347085,
+      "edSignature": "7D10L7jiiuC19qLnm3IgEr+793mnZigfnf/0h0EOz8PFviG6zs9UFhsOWzNkF1cs6egu0JgLXOdClmNxFeSwAg==",
       "appcast": "/apps/aetherkey/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 33725245,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1431113436/9cd526e1-fa70-475a-8814-b46e9b94df80",
+          "bytes": 33738630,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1431113436/8d564140-a07d-40bd-896a-a00c6268449b",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "e07be8c0287dcd11e8206b3bcf287f3ca8718895279f44991b4ef1a11cecf567",
+          "actual": "58373d8bd2e7456fca4c067d4ce54ccde726ad3ca06dc41ff447d46ae130f620",
           "message": "SHA256 一致"
         },
         {
