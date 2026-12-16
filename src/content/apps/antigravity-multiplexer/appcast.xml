@@ -4,13 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>2.0.1</title>
-            <pubDate>Sun, 13 Dec 2026 12:13:18 +0800</pubDate>
-            <sparkle:version>201</sparkle:version>
-            <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
+            <title>2.0.2</title>
+            <pubDate>Wed, 16 Dec 2026 10:31:42 +0800</pubDate>
+            <sparkle:version>202</sparkle:version>
+            <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v2.0.1 (Build 201) — 2026-12-13
+            <description sparkle:format="markdown"><![CDATA[## v2.0.2 (Build 202) — 2026-12-16
+
+### ✨ 新版本适配：完整支持 Antigravity 2.41.1
+- **官方 Antigravity 2.41.1 兼容指纹与运行时校验**：
+  - 已完成官方 Apple Silicon `2.41.1`（移除 `certTrust.js`，共 `93` 个内置 `dist/` 模块）签名（`TeamIdentifier=EQHXZ8M8AV`）、`app.asar` 与 `language_server` SHA-256 指纹校验，并更新凭据隔离偏移（`keyring_bypass_offset: 31175664`）。
+  - 完整支持基于官方 `2.41.1` 创建新分身（从 `#02` 顺次分配），以及将现有分身实例一键无损极速升级至 `2.41.1`。
+- **macOS 26 Tahoe 原生 Liquid Glass 体验延续**：
+  - 保留三栏悬浮玻璃架构、**Google 账号** 自动分组与 **浅色 / 深色玻璃 / 跟随系统** 外观切换，以及发布后自动清理构建临时产物机制。
+
+## v2.0.1 (Build 201) — 2026-12-13
 
 ### ✨ 新版本适配：完整支持 Antigravity 2.40.0
 - **官方 Antigravity 2.40.0 兼容指纹与运行时校验**：
@@ -819,10 +828,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v2.0.1/Aether-Antigravity-Multiplexer-v2.0.1-macos-arm64.zip" length="3292805" type="application/octet-stream" sparkle:edSignature="SUUdsreLqobei+zGIjr0vHah5iSAnuZP2KVxP/GYX08kO/MLoyWQpD7s8TxZ/1K+A36BZVkwu33j2etCZ+rnCw=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v2.0.2/Aether-Antigravity-Multiplexer-v2.0.2-macos-arm64.zip" length="3294116" type="application/octet-stream" sparkle:edSignature="Ln0AyHUztcVOf/UIVtnxGLU9YigCalH5FquF89rn9/g+8vDbcwTn6c3mttToEuf9q2iruX0f1iJrjIffK7yHAA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: FW6SWYnUnIG5HWkZI03qLfhPO8MVyLTlN4zp9v6/O9rB/N/heD+9PlTJElLqneMLKFPJD3kZE4XLfPDRg4EqDw==
-length: 116849
+edSignature: 4B2TYx7NsoxPnLxruo/UZ8/gxKkWUGGnawhuc9RNsZFdT4b1eP0vbpah41ZPZRcn7a4CWe4d9E6r4jImZ0X/Bg==
+length: 117675
 -->
