@@ -1,6 +1,51 @@
 {
   "releases": [
     {
+      "version": "3.1.1",
+      "build": "2026121601",
+      "date": "2026-12-16",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.1/AetherKey-3.1.1-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.1.1",
+      "sha256": "58373d8bd2e7456fca4c067d4ce54ccde726ad3ca06dc41ff447d46ae130f620",
+      "badge": {
+        "zh": "输入稳定性与更新提醒",
+        "en": "Input stability and update reminders"
+      },
+      "summary": {
+        "zh": "优化冷启动和跨应用输入，减少按键处理时的阻塞，新增菜单栏更新提醒。",
+        "en": "Improved startup and cross-app input, reduced blocking during key handling, and added menu bar update reminders."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "输入与更新",
+            "en": "Typing and updates"
+          },
+          "items": [
+            {
+              "zh": "减少跨应用切换和工具箱按键处理时的卡顿风险。输入回调不再同步等待主线程，查询宿主信息与读取剪贴板时不再占用内部锁。",
+              "en": "Toolbox key handling no longer waits synchronously for the main thread. Host queries and clipboard reads run outside internal locks."
+            },
+            {
+              "zh": "启动时在后台预加载词库并处理注册。加载期间先显示输入的拼音，词库就绪后刷新仍在编辑的候选。此时若提前提交，将保留原文。",
+              "en": "Dictionaries and registration load in the background. While loading, the editor echoes raw input. Candidates refresh only for active compositions. Committing early keeps the raw text."
+            },
+            {
+              "zh": "自动检查发现新版时，在菜单栏显示临时更新提醒。查看更新后图标消失。",
+              "en": "A temporary menu bar icon appears when a scheduled check finds an update and disappears after you review it."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "7D10L7jiiuC19qLnm3IgEr+793mnZigfnf/0h0EOz8PFviG6zs9UFhsOWzNkF1cs6egu0JgLXOdClmNxFeSwAg==",
+        "length": 28347085,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.1.1/AetherKey-3.1.1-update.zip"
+      }
+    },
+    {
       "version": "3.1.0",
       "build": "2026121501",
       "date": "2026-12-15",
