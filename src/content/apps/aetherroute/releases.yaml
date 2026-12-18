@@ -1,6 +1,34 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "3.9.5"
+    build: "2026121901"
+    date: 2026-12-18
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v3.9.5/AetherRoute-3.9.5-build-2026121901-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v3.9.5
+    sha256: cb3d7698df7630164d229c4e7ea41f65e7aa0b497d2bfd532ddb152de82158c5
+    sparkle:
+      edSignature: wgZM+VnA+Xdf+cl0hVf8gU+GyZH/DxQ/84L4/D/7QOyS34cCNDaCcrFBFOtNpidhq0Pk7d65/syQa3WFzUOxDA==
+      length: 38897822
+    summary:
+      zh: 修复配置“运行时 YAML 与覆写差异”弹窗左右边缘被裁切的问题，并全面修复多处弹窗在中英文及窄窗口下的横向溢出与高度塌缩。
+      en: Fixes horizontal clipping in the Runtime YAML & Override Diff sheet and resolves layout overflow and scroll-height collapse across detail and configuration sheets.
+    notes:
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 配置 YAML 与覆写弹窗裁切修复：修复“运行时 YAML 与覆写差异”6 标签栏与搜索框挤占单行导致弹窗左右内容被裁切、左侧标题与脱敏开关缺失的问题，扩展弹窗工作区并改为按标签字宽比例自适应排布。
+            en: "Runtime YAML & Override Diff sheet: Fixed horizontal clipping that cut off leading titles, tabs, the redaction toggle, and the search field by sizing segments proportionally and separating the tab bar from the filter row in a wider sheet."
+          - zh: 多处弹窗横向溢出与高度塌缩修复：修复连接详情底部操作栏、HTTP 抓包工作台窄栏标签与筛选条、MITM 规则标签栏在英文及最小窗口宽度下的横向溢出；补齐设置页打开网络引导弹窗的尺寸约束及多个滚动弹窗的高度下限。
+            en: "Sheet overflow & scroll sizing: Prevented horizontal clipping in Connection Inspector, HTTP Capture Workbench, and MITM Rules sheets at narrow widths, and added explicit sheet frames so Network Setup and scrollable sheets never collapse vertically."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 节点详情与延迟浮窗排版优化：节点详情弹窗固定左侧字段名宽度并支持超长域名、SNI 与证书指纹靠右自动折行，避免长文本挤压字段标题；延迟历史浮窗固定标准宽度以保持超长节点名居中截断。
+            en: "Node details & latency popover: Kept field labels fixed while wrapping long hostnames, SNI values, and fingerprints cleanly on the right, and clamped the latency history popover width so long node names truncate cleanly."
   - version: "3.9.4"
     build: "2026121601"
     date: 2026-12-16
