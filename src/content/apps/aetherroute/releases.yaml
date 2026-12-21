@@ -1,6 +1,46 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.0.0"
+    build: "2026122101"
+    date: 2026-12-21
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.0.0/AetherRoute-4.0.0-build-2026122101-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.0.0
+    sha256: ea9aff263fafce2b2db7ae960ef53926692f12d08d3c8b25cc61456131ccbe6a
+    sparkle:
+      edSignature: jd/X1rzP+mpiWH5Hfn/dw7JXo62WYmcS+mAHmozsteWwc+PFSmZdN6mPYPO7ORN0IxOymtkN5+E/HDkXmcWEAg==
+      length: 39022598
+    summary:
+      zh: 全新 4.0 视觉与主题体系正式发布：保留经典纯净默认黑白主题，新增 10 款可连续拖动变色的静奢光谱主题与 GPU 流光动效，统一全窗口与 34+ 弹窗，强化状态高亮并修复分段选择器裁切。
+      en: AetherRoute 4.0 introduces 10 continuous-spectrum Color Study themes with GPU-composited living light motion alongside the classic Pure Default monochrome look, unifies all windows and 34+ sheets, sharpens active-state highlights, and fixes segmented picker clipping.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: 10 款四阶静奢光谱主题与实时连续变色：保留出厂默认「00 纯净默认」画廊白与曜石黑零偏染外观，新增羊绒暖沙、丝绒波尔多、北欧峡湾、烟熏鸢尾、琥珀暮光、香槟岩灰、威尼斯陶土、曜黑银雾、黑曜松针与京都抹茶主题，支持直接在预览卡上左右拖动（0%–100%）实时连续调色。
+            en: "Ten continuous-spectrum Color Study themes: Preserves the classic Pure Default gallery-white and obsidian-black theme while adding Cashmere Sand, Velvet Bordeaux, Nordic Fjord, Smoked Iris, Amber Dusk, Champagne Slate, Venetian Clay, Silver Noir, Obsidian Pine, and Kyoto Matcha—scrubbable continuously from 0% to 100% directly on the preview card."
+          - zh: GPU 硬件合成「流光呼吸动效」：基于 CoreAnimation 零位图开销的斜向光束呼吸、丝雾漫射与 7 道竖纹玻璃视差微漂移，空闲主线程 CPU 占用为 0%；窗口隐藏、失焦、切回纯净默认或系统开启「减弱动态效果 / 减少透明度」时自动停止。
+            en: "GPU-composited living spectrum motion: Zero-bitmap CoreAnimation caustic beams, silk mist, and seven fluted-glass parallax ribs run with 0% idle main-thread CPU and pause automatically when hidden, inactive, in Pure Default, or when Reduce Motion / Reduce Transparency is enabled."
+          - zh: 全新单轴精密微仪表体系：概览页集成节点光谱柱、AI 与流媒体可用矩阵、分流脉冲点阵、光学出口透镜与内存水位刻度尺，并随当前光谱主题实时协同着色。
+            en: "Precision overview micro-instruments: Adds node latency spectrum pillars, an AI & streaming availability matrix, traffic split dot matrix, optical egress lens, and memory tick ruler that harmonize with the active Color Study spectrum."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 主界面状态高亮与对比度升级：总连接开关开启态改为语义翡翠绿并配合白色内指示线；「线路已校验」胶囊补齐翡翠绿图标、淡绿毛玻璃底与细描边；分段选择器提升当前选中滑块与未选中文字的辨识层次。
+            en: "Clearer active-state highlights: The master connection switch now lights up emerald green when connected, the verified route pill adopts subtle emerald tinting and border cues, and active segmented thumbs stand out distinctly against softer high-contrast inactive labels."
+          - zh: 全窗口实时响应与性能内存优化：引入快照键控动态色彩缓存与事件驱动无障碍显示缓存，切换主题或拖动滑杆即时刷新主窗口、设置、侧边栏、菜单栏弹窗、悬浮面板、升级窗口及全部 34+ 模态弹窗与 9 个浮层；大数据档峰值内存降至 107 MB。
+            en: "Live cross-window theming & performance: Snapshot-keyed color caching and event-driven accessibility caching propagate theme changes instantaneously across every window, sidebar, popover, floating panel, update dialog, and 34+ sheets while keeping large-profile peak memory down to 107 MB."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 分段选择器压缩与右侧留白修复：修复设置页「应用主题」首项「跟随系统」在窄布局探测阶段被压成“跟...”且轨道右侧大面积留白的问题，并补齐满宽绘制兜底。
+            en: "Segmented picker truncation fix: Made AetherSegmentedPicker.sizeThatFits strictly read-only so narrow layout probes never crush the Follow System segment or leave empty trailing track space."
+          - zh: 全页面排版、无障碍与状态同步修复：统一收敛 macOS 27 自定义胶囊菜单标签并补齐无障碍描述，重平衡连接表列宽以适配 780pt 窄窗，升级直连图标至 WCAG AA 祖母绿；同时修复离线/审查模式代理组编辑后的选择状态同步与 TUN 本地代理瞬态拷贝提示被常驻文案遮蔽的问题。
+            en: "Layout, accessibility & state fixes: Standardized custom capsule Menu labels for macOS 27 AX accessibility, rebalanced Connections table columns for 780pt minimum windows with WCAG AA direct-outlet tinting, synced offline proxy group selections, and restored transient local-proxy copy feedback precedence."
   - version: "3.9.5"
     build: "2026121901"
     date: 2026-12-18
