@@ -4,13 +4,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.1.0</title>
-            <pubDate>Mon, 21 Dec 2026 14:18:20 +0800</pubDate>
-            <sparkle:version>310</sparkle:version>
-            <sparkle:shortVersionString>3.1.0</sparkle:shortVersionString>
+            <title>3.2.0</title>
+            <pubDate>Mon, 21 Dec 2026 17:05:24 +0800</pubDate>
+            <sparkle:version>320</sparkle:version>
+            <sparkle:shortVersionString>3.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.1.0 (Build 310) — 2026-12-21
+            <description sparkle:format="markdown"><![CDATA[## v3.2.0 (Build 320) — 2026-12-21
+
+### ✨ 扇形光盘悬浮迷你模式（Radial Dial）与列表双击直达
+- **扇形光盘悬浮迷你模式（Radial Dial Mini Mode）**：
+  - 采用无边框全透明非激活悬浮 `NSPanel`（`.borderless` + `.nonactivatingPanel` + `.canJoinAllSpaces`），悬停与拖拽绝不抢占当前 Antigravity 窗口焦点。
+  - 通过 `NSTrackingArea(.activeAlways)` 实现跨应用全局悬停感知，重写极坐标 `hitTest(_:)` 确保圆环与扇形外点击完全穿透到底层应用；结合 `FirstMouseHostingView` 实现首次点击直达切换，无需先激活管理器。
+  - 静止态为 `56pt` 光学状态分段环（显示当前活跃实例编号与最多 6 枚状态点）；悬停 `50ms` 防抖后逐片错峰弹簧旋开（`scale 0.32, -14° → 1.0, 0°`）并呈现玻璃高光扇叶；悬停单片扇叶径向弹出并实时更新中心 HUD（快捷键、CPU、名称、状态，内置「收起」与「主窗」快捷按钮）。
+  - 点击扇叶释放有限扩散脉冲波、立即调用 `store.open()` 置顶/恢复/启动目标实例并自动收环；移开鼠标 `220ms` 缓冲后平滑收回。
+  - 支持拖放中心圆环自由定位并持久化坐标（`aetherMiniDialCenter`），靠近屏幕边缘或角落自动折叠为 `180°` 半环或 `110°` 扇角；提供 `⌘⇧M` 全局快捷键、工具栏「迷你」按钮、菜单栏切换入口与右键菜单（展开主窗 / 收起全部 / 置顶开关 / 重置圆环位置）。
+  - 修复迷你模式偏好下启动时因隐藏主窗导致 AppKit 自动退出的问题（补充 `applicationShouldTerminateAfterLastWindowClosed -> false`，并改为先置前 `MiniDialPanel` 再隐藏主窗）。
+- **实例列表双击直达窗口**：
+  - 分栏模式 `InstanceListRow` 优化手势层级：单击瞬时选中实例（无双击延迟），双击直接调出 / 恢复 / 启动对应实例窗口，并补充无障碍「调出窗口」辅助操作。
+
+## v3.1.0 (Build 310) — 2026-12-21
 
 ### 🛠 架构解耦、核心稳定性修复与第一阶段体验打磨
 - **拆分 `AppearanceStore` 与防抖持久化**：
@@ -877,10 +890,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 此管理器更新不会自动升级副本或修改实例数据。
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.1.0/Aether-Antigravity-Multiplexer-v3.1.0-macos-arm64.zip" length="3654087" type="application/octet-stream" sparkle:edSignature="yRRFbipkUHKMJVPotlnj5FyvtmX8+TRMkpxYTfHfVb4Ri9Cy+zKih56p+JPHQe5HfXTJIlAXNdw8f2IfUFZGDQ=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.2.0/Aether-Antigravity-Multiplexer-v3.2.0-macos-arm64.zip" length="3729386" type="application/octet-stream" sparkle:edSignature="1ZJoTfgywhVxr8d103ILQAwvyENsM/kV/qGpY5LAIkLYHQ81tHDNnX6B3kKB6b16Dz7cPYuJ2L5lQaYr7AxqBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: LyHCETbxr8MQ1eP5JYcVp6OEzxyQX+a3gBCEZPgA56JifBD3YIHMNDaMk4D2iYIqQteZ0E00beUMRL0GxmyMDQ==
-length: 124088
+edSignature: 4l+omngqSTmrEIaxwNfOHfkRfL5mnv8fh99oDQpwqZhXi1+XOsFI5qzTCXN/WDa6H/bYJ4xiI9H42u4P7HkJBA==
+length: 126066
 -->
