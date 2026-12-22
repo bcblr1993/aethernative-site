@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T14:19:02.040Z",
+  "checkedAt": "2026-12-22T23:16:59.070Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -113,23 +113,23 @@
     {
       "id": "aetherterm",
       "name": "AetherTerm",
-      "version": "1.34.0",
-      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.34.0/AetherTerm-v1.34.0-macos-arm64.dmg",
-      "sha256": "b29b61b2fd47abba11c36acb5c606b382a5ca41211fc2392d5718e46cbf1abef",
-      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.34.0/AetherTerm-v1.34.0-macos-arm64.dmg",
+      "version": "1.35.0",
+      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.35.0/AetherTerm-v1.35.0-macos-arm64.dmg",
+      "sha256": "1f43fd116f1ff134ae75dc62f711b44a71944f9fc7e2b5f7ac330f22bf7d8174",
+      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v1.35.0/AetherTerm-v1.35.0-macos-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 10731473,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/debf7693-9ff1-49ed-8e43-3e98c4e9af26",
+          "bytes": 10772287,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/77d3adf5-fcfd-4073-9bd4-5af4242bc7ff",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "b29b61b2fd47abba11c36acb5c606b382a5ca41211fc2392d5718e46cbf1abef",
+          "actual": "1f43fd116f1ff134ae75dc62f711b44a71944f9fc7e2b5f7ac330f22bf7d8174",
           "message": "SHA256 一致"
         },
         {
