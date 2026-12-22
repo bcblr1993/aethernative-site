@@ -1,6 +1,36 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.0.1"
+    build: "2026122201"
+    date: 2026-12-22
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.0.1/AetherRoute-4.0.1-build-2026122201-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.0.1
+    sha256: 00e97593970effa765c75a64a42af2d0db886c608e5bebbc022f53c02f012d0a
+    sparkle:
+      edSignature: 9DuWvjdwvWo9Va9axaPdq53lWd+uxwcHzM78MgYe79Q/fpprjPv99qfLfIYpJyIhM4ZS+H5S7pD5aVmE8taKCA==
+      length: 39044914
+    summary:
+      zh: 双色上传/下载曲线与 1 秒刷新文案对齐、全应用微仪表主题自适应撞色升级、适配 14/16 寸的紧凑全展菜单栏浮窗，以及窗口透明度滑块流畅度修复。
+      en: Adds distinct dual-hue download/upload curves with 1-second refresh copy, theme-adaptive contrasting palettes across all micro-instruments, a compact sticky header/footer menu bar popover tuned for 14-inch and 16-inch displays, and silky lag-free window transparency slider dragging.
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 上传与下载双色实时曲线与 1 秒刷新对齐：概览页与菜单栏曲线在纯净默认及全部 10 款色彩研究主题统一采用海蓝（下载）与暖琥珀（上传）高对比双色并新增图例圆点，刷新间隔与统计采样文案对齐底层每秒刷新周期。
+            en: "Dual-hue traffic curves & 1-second refresh copy: Distinguishes Download (sapphire blue) and Upload (warm amber) across Pure Default and all 10 Color Study themes with matching legend dots, and aligns UI captions and statistics notes to the 1-second active polling interval."
+          - zh: 全应用微仪表主题自适应撞色色板：新增 AetherInstrumentPalette 动态色度提纯算法，为转子环、速度槽、节点光谱、AI 与流媒体矩阵、分流脉冲、出口透镜、分流规则、内存刻度尺、内存比例条及活跃应用三段条注入随主题家族与浅深色动态切换的高对比配色。
+            en: "Theme-adaptive micro-instrument palettes: Adds AetherInstrumentPalette with hue-faithful chroma boosting so rotors, throughput gauges, node spectrum pillars, AI/media matrices, split pulses, egress lenses, rule gauges, memory rulers/bars, and active app strips render distinct contrasting hues per theme family."
+          - zh: 菜单栏浮窗紧凑全展布局（适配 14 寸与 16 寸）：固定顶栏与底栏并支持小屏中间滚动，「允许局域网」与「MITM 流量检测」合并为并排双列玻璃磁贴，收紧行高与微仪表间距，14 寸屏幕留白充裕无需折叠。
+            en: "Compact menu bar popover layout (Plan B): Pins header and footer around a scrollable middle region, pairs Allow LAN and MITM Inspection into side-by-side glass toggle tiles, and tightens row and micro-instrument spacing so 14-inch and 16-inch screens display everything comfortably without folding."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 窗口透明度滑块拖动卡顿掉帧修复：缓存辅助功能「降低透明度」状态消除逐帧同步 IPC，新增防抖落盘与合并窗口同步，复用已追踪视图并去重外观边界回调，结合本地拖拽状态与 30ms 节流实现 0%–100% 丝滑拖拽。
+            en: "Smooth window transparency dragging: Caches Reduce Transparency state to eliminate per-tick IPC, debounces UserDefaults persistence, coalesces window syncs, reuses tracked backdrop views, deduplicates opaque-boundary chrome refreshes, and adds local draft drag state with 30 ms throttling."
   - version: "4.0.0"
     build: "2026122101"
     date: 2026-12-21
