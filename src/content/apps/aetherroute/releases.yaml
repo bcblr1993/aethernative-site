@@ -1,6 +1,30 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.0.2"
+    build: "2026122401"
+    date: 2026-12-24
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.0.2/AetherRoute-4.0.2-build-2026122401-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.0.2
+    sha256: 7c420fb5f049d9d3675a6316dd54cde16c843baf187637521ef56721fc38e4c5
+    sparkle:
+      edSignature: ONGYgfxjPm9TsrK+NNWg0DkouyUPoV37faKRfj1sXQHKP4CZczZTrXO7yGQ1Ozuh5vJP4q4iyQpAcjCq8BHCAw==
+      length: 39047569
+    summary:
+      zh: "修复透明代理与 TUN 模式下节点域名 DNS 被境外明文 fallback 劫持导致的 HTTPS 握手失败（Issue #7）及连接后测速超时/高抖动问题，并防止透明代理本地监听端口误串联宿主机系统代理。"
+      en: "Fixes proxy server DNS hijacking to unreachable plaintext fallback resolvers (Issue #7) that caused HTTPS handshake failures and post-connect latency timeouts/jitter in Transparent Proxy and TUN modes, and prevents the local 7890/7891 listener from chaining through existing host system proxies."
+    notes:
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: "透明代理 / TUN 节点域名 DNS 劫持与握手失败修复（Issue #7）：核心不再将明文境外 fallback 提升为 proxy-server-nameserver；当 proxy-server-nameserver 或 fallback 失败或返回空记录时自动回退并保留有效的 main 响应，修复国内网络下 Gemini / GitHub 等站点 HTTPS 握手失败与 0 字节 EOF。"
+            en: "Proxy server DNS hijacking & handshake failures (Issue #7): Stops promoting plaintext overseas fallback resolvers to proxy-server-nameserver, and falls back to or preserves non-empty main DNS answers when proxy-server-nameserver or fallback fails or returns empty records."
+          - zh: 开启代理后测速超时与高抖动修复：国内分流优化在未显式指定时自动补充国内 proxy-server-nameserver（223.5.5.5 / 119.29.29.29）并完整保留用户自定义配置，解决未连接 TCP 测速正常、连接后测速高抖动或超时的问题。
+            en: "Post-connect latency timeouts and jitter: Automatically injects domestic proxy-server-nameserver entries (223.5.5.5, 119.29.29.29) in DomesticRoutingOptimizer when absent while preserving explicit user values."
+          - zh: 透明代理本地代理端口防串连修复：LANProxySession 出站 TCP 连接显式启用 preferNoProxies = true，避免透明代理模式下 7890/7891 误串联宿主机已有的其他系统代理。
+            en: "Local proxy port loop prevention: Sets preferNoProxies = true on LANProxySession outbound TCP connections so 7890/7891 in Transparent Proxy mode never chains through an active host system proxy."
   - version: "4.0.1"
     build: "2026122201"
     date: 2026-12-22
