@@ -1,4 +1,38 @@
 releases:
+  - version: "0.4.0"
+    build: "2026122502"
+    date: 2026-12-25
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherNote/releases/download/v0.4.0/AetherNote-0.4.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherNote/releases/tag/v0.4.0
+    sha256: f9ab78e4d77daac0d7135c08342d4ab0fce1332e6563f47880124b9a14cd125e
+    sparkle:
+      edSignature: gV51I/WcLpP6DVfK66Ecsh+9PtN7NWOdAl8FGjd6ZFEsi8rpG6S2q2cJf1IcTnJUkaWscSqR9KGbAm3Mveh8Cg==
+      length: 3294011
+    badge:
+      zh: 已签名 · Apple 公证
+      en: Signed · Apple notarized
+    summary:
+      zh: 极简单页笔记本、7 点彩色周轨、无边框行内直接书写、菜单栏原生速记浮窗与模块化工程重构。
+      en: Minimal single-sheet notebook with a 7-dot weekly rail, borderless inline writing, native menu bar popover and modular architecture refactor.
+    notes:
+      - title:
+          zh: 极简笔记本与菜单栏速记
+          en: Editorial notebook & menu bar popover
+        items:
+          - zh: 全新极简「单页笔记本」（⌃⌥J）取消厚重侧栏与底部聊天框，顶部以标志性 7 点彩色周轨呈现一周节奏，打开当天即可在页面上无边框直接书写。
+            en: Redesigned single-sheet Notebook (⌃⌥J) replaces the heavy sidebar and chat-box input with a Tot-inspired 7-dot weekly rail and borderless inline writing right on the page.
+          - zh: 左键点击菜单栏图标或按 ⌃⌥N 立即展开原生菜单栏速记浮窗（NSPopover），内置 7 点周轨与直接输入，点击外部自动收起，⌘O 一键展开完整窗口。
+            en: Clicking the menu bar icon or pressing ⌃⌥N opens a native NSPopover quick notebook right beneath the menu bar with 7-dot week switching and instant inline capture.
+      - title:
+          zh: 命令面板搜索、直觉编辑与工程重构
+          en: Command search, direct editing & clean architecture
+        items:
+          - zh: ⌘F 唤起命令面板式全文/日期搜索，⌘E 同窗一键切换本周汇总与 Markdown 导出；双击任意记录原位编辑，删除后支持 ⌘Z 无感撤销。
+            en: Press ⌘F for command-palette search across all history, ⌘E to toggle Week Digest & Markdown export, double-click any line to edit inline, and press ⌘Z to undo deletes.
+          - zh: 全面重构为 App / State / Services / DesignSystem / Features / Support 模块化工程，支持浅色纸张、极简白纸与深浅双态原生 Liquid Glass，完全兼容历史数据。
+            en: Modularized codebase into App, State, Services, DesignSystem, Features and Support layers with Warm Paper, Clean Paper and adaptive Light/Dark Liquid Glass while keeping full data compatibility.
   - version: "0.3.0"
     build: "2026122501"
     date: 2026-12-25
