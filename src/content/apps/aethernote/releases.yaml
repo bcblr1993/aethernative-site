@@ -1,4 +1,38 @@
 releases:
+  - version: "0.3.0"
+    build: "2026122501"
+    date: 2026-12-25
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherNote/releases/download/v0.3.0/AetherNote-0.3.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherNote/releases/tag/v0.3.0
+    sha256: a9d1a7e53638a3d0b79f874a9d6771a6a28e46bfd8bda9f2d0e1f5b08ef5c526
+    sparkle:
+      edSignature: L6FFO1MZ5EYWgShwFMrSIHswifO5Sk91VZ+v5vd5oF2pJ8oj0fDlmUUYnTV0A/soUK6CIpec7ihn84UUAF19Dw==
+      length: 3357891
+    badge:
+      zh: 已签名 · Apple 公证
+      en: Signed · Apple notarized
+    summary:
+      zh: 全面重构为一体式日记工作台与 ⌃⌥N 秒开随手记，支持双击编辑、无感撤销删除与原生侧边栏设置。
+      en: Redesigned unified journal workspace and instant ⌃⌥N quick capture, with double-click inline editing, instant undo delete and native sidebar Settings.
+    notes:
+      - title:
+          zh: 统一工作台与秒开随手记
+          en: Unified workspace & instant quick capture
+        items:
+          - zh: 全新一体式原生分栏工作台（⌃⌥J）整合一周 7 天预览、⌘F 全局搜索、日历跳转与单日/本周汇总一键切换（⌘1 / ⌘2），告别多窗口来回切换。
+            en: A unified split-pane Journal workspace (⌃⌥J) combines the 7-day sidebar, ⌘F global search, calendar jump and one-click Day / Week switching (⌘1 / ⌘2).
+          - zh: 新增 Spotlight 式紧凑随手记浮窗（⌃⌥N），秒开聚焦、回车即记、下方直览今日最近记录，Esc 即刻退回手头工作。
+            en: New compact Spotlight-style Quick Capture panel (⌃⌥N) focuses immediately, saves on Return, previews today's latest entries and dismisses with Esc.
+      - title:
+          zh: 直觉编辑、撤销删除与视觉升级
+          en: Direct inline editing, undo delete & visual refresh
+        items:
+          - zh: 双击任意记录即可行内编辑，悬停直显编辑/复制/删除快捷图标；删除后提供底部无感撤销条（⌘Z），原位保留原 ID 与时间戳。
+            en: Double-click any entry to edit inline, hover for direct edit/copy/delete actions, and restore accidental deletes with an instant ⌘Z undo banner.
+          - zh: 收敛原生 Liquid Glass 层次与同心圆角，升级五分栏侧边栏设置与高对比度精简晾衣绳卡片，完全兼容 v0.1.0/v0.2.0 本地数据。
+            en: Refined native Liquid Glass hierarchy with concentric corners, native sidebar Settings and cleaner clothesline cards while preserving full v0.1.0/v0.2.0 compatibility.
   - version: "0.2.0"
     build: "2026112401"
     date: 2026-11-24
