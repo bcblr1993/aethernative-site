@@ -1,6 +1,59 @@
 {
   "releases": [
     {
+      "version": "3.3.0",
+      "build": "2026122502",
+      "date": "2026-12-25",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.3.0/AetherKey-3.3.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.3.0",
+      "sha256": "5fe784d8af9db6f9324837e609a943974b560e3a72e4e41a1020febdb6412b64",
+      "badge": {
+        "zh": "远控加固、零竞态与个人语境学习",
+        "en": "Remote desktop hardening, thread safety, and offline bigram learning"
+      },
+      "summary": {
+        "zh": "深度加固跨机远控可用性（唤醒/虚拟屏自愈与 Shift 容差），修复全仓并发与热路径性能隐患，新增纯离线个人 Bigram 语境自学习。",
+        "en": "Hardened remote desktop reliability across wake and display changes, fixed all P1 concurrency and hot-path performance issues, and added 100% offline personal bigram learning."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "跨机远控与并发稳定性",
+            "en": "Remote desktop and concurrency stability"
+          },
+          "items": [
+            {
+              "zh": "新增系统休眠唤醒、锁屏切回与显示器参数变更监听，自动重置候选框锚点、修饰键状态机与客户端缓存；放宽远控 Shift 切换容差并补齐企业微信 / ToDesk / Jump Desktop 兼容画像。",
+              "en": "Added wake, session-active, and screen-parameter observers to reset stale panel anchors, modifier state, and cached client metadata; relaxed remote Shift tap tolerance and added WeCom, ToDesk, and Jump Desktop profiles."
+            },
+            {
+              "zh": "彻底修复剪贴板/常用语/同步管理器后台改 @Published 与设置字典并发读写隐患；EmojiLexicon 预计算拼音索引并缓存 VModeCalculator 格式化器。",
+              "en": "Fixed background @Published mutations across clipboard, snippet, and sync stores, added lock-protected reads for per-app settings, precomputed emoji pinyin keys, and cached date/time formatters."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "纯离线个人语境自学习",
+            "en": "Offline personal bigram learning"
+          },
+          "items": [
+            {
+              "zh": "新增本机有界个人 Bigram 自学习（支持退格即时回滚与同步备份），同步赋能整句 Lattice 解码与前文续写排序。",
+              "en": "Added bounded on-device personal bigram learning with instant Backspace rollback and sync support, boosting both lattice sentence decoding and contextual next-word ranking."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "BCgQ2zPivBMPpM0XU4WfuI5SlMWjucqEBxcdU/IEcdSGWavKQw9mC0TVSTDN394p46bNbA0dP5gleMktq8mcBQ==",
+        "length": 28396253,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.3.0/AetherKey-3.3.0-update.zip"
+      }
+    },
+    {
       "version": "3.2.0",
       "build": "2026122501",
       "date": "2026-12-25",
