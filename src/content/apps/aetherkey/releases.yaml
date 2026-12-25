@@ -1,6 +1,67 @@
 {
   "releases": [
     {
+      "version": "3.2.0",
+      "build": "2026122501",
+      "date": "2026-12-25",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.2.0/AetherKey-3.2.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.2.0",
+      "sha256": "5625dac91394e9617e6efe35dec2a98af1f457435fcab228a50d15b8214ba1f7",
+      "badge": {
+        "zh": "性能瘦身与微信输入法级体验",
+        "en": "Runtime efficiency and WeChat-IME-grade typing"
+      },
+      "summary": {
+        "zh": "基于本机运行日志深度瘦身 IMK 跨进程通信、内存与写盘开销；对标微信输入法升级高频口语首选、智能拼写纠错、实时日期时间直出、英文前缀补全与成对符号右括跳过。",
+        "en": "Cut redundant IMK XPC calls, memory usage, and disk writes based on live runtime logs; upgraded modern colloquial top-1 ranking, typo correction, inline date/time, English prefix completion, and closing bracket overtype."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "运行性能与功耗优化",
+            "en": "Runtime performance and efficiency"
+          },
+          "items": [
+            {
+              "zh": "按客户端实例缓存 bundleIdentifier 与会话级 windowLevel，选词与翻页复用锁定光标锚点，大幅削减同步 IMK XPC 往返。",
+              "en": "Cached per-client bundleIdentifier and per-composition windowLevel, and reused the locked caret anchor during candidate navigation and paging to cut synchronous IMK XPC overhead."
+            },
+            {
+              "zh": "UserLexicon 维护 O(1) 已习得词数计数并改为异步防抖合并写盘，剪贴板历史改为后台异步写盘，非五笔模式按需懒加载五笔词表，降低常驻内存与后台唤醒。",
+              "en": "Added O(1) learned entry counting and debounced async persistence for UserLexicon, moved clipboard writes off the lock, and skipped Wubi preloading in Pinyin modes."
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "输入效率与智能纠错升级",
+            "en": "Typing accuracy and smart features"
+          },
+          "items": [
+            {
+              "zh": "校准现代高频口语与研发词汇首选（都是、微信、游戏、是的、是吧、干嘛、没事、试试、还行、收到、上午、退出、上线、异常、本机、运维、前端、告警、机器等）并补强口语 Bigram。",
+              "en": "Calibrated top-1 rankings and conversational bigrams for everyday colloquial and software engineering vocabulary."
+            },
+            {
+              "zh": "增强声母倒置（hz/hs/hc）、韵母倒置（wnag/ain/agn/egn/ign/ogn）与常见漏键自动纠错；纠错候选按规范拼音归因学习，启动自动净化历史误拼脏词。",
+              "en": "Expanded digraph, nasal, and dropped-letter typo correction with canonical-pinyin learning attribution and automatic cleanup of polluted legacy entries."
+            },
+            {
+              "zh": "新增 riqi/rq、shijian/sj、xingqi/xq、jintian 实时日期/时间/星期候选直出，英文前缀自动补全（如 GitHub、Docker、Swift、TypeScript）与成对中文符号右括智能跳过。",
+              "en": "Added inline live date/time/weekday candidates, English prefix smart completion, and automatic closing bracket/quote overtype."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "2eaa0gaS+72jMlnk3d7RPfER550HfjteDA1v9KHaJqdYpTj4Mbmp4eXHfAOIToQ6sFr69EsFVjM2XB6JfkWkDg==",
+        "length": 28368879,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.2.0/AetherKey-3.2.0-update.zip"
+      }
+    },
+    {
       "version": "3.1.1",
       "build": "2026121601",
       "date": "2026-12-16",
