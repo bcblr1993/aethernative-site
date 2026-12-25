@@ -4,24 +4,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.3.0</title>
-            <pubDate>Fri, 25 Dec 2026 20:30:19 +0800</pubDate>
-            <sparkle:version>330</sparkle:version>
-            <sparkle:shortVersionString>3.3.0</sparkle:shortVersionString>
+            <title>3.4.0</title>
+            <pubDate>Fri, 25 Dec 2026 20:49:22 +0800</pubDate>
+            <sparkle:version>340</sparkle:version>
+            <sparkle:shortVersionString>3.4.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.3.0 (Build 330) — 2026-12-25
+            <description sparkle:format="markdown"><![CDATA[## v3.4.0 (Build 340) — 2026-12-25
 
-### 实例详情与资源趋势
-- CPU 和内存显示最近 24 次采样的趋势，保留当前读数、进程数和常驻内存说明。趋势仅在内存中保存，沿用现有采样频率。
-- 数据占用条按资料和缓存的实际比例分段，悬停可查看两项大小。
-- 实例名称与窗口操作分行排列，窄窗口下也能完整显示操作。列表把状态和工作区分开，长路径优先保留首尾。
-- 运行动态、账号配置和维护区域增加分区图标，配色跟随当前主题。
+### 软件更新
+- 更新窗口跟随主界面的主题和深浅色，清楚显示当前版本、新版本和下载大小。
+- 更新说明只展示当前版本，按小标题和要点排版。长内容可滚动，操作按钮始终可见。
+- 检查、下载、安装和错误提示使用同一套布局，下载和解压时可查看进度。
+
+### 界面细节
+- 关于、设置、创建实例和维护弹窗统一标题、图标与按钮样式。
+- 诊断与配色浮窗沿用主题色，菜单栏和程序坞使用系统状态图标。
+
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.3.0/Aether-Antigravity-Multiplexer-v3.3.0-macos-arm64.zip" length="3751411" type="application/octet-stream" sparkle:edSignature="mhZT22FFDdSYPUB+sjNDsSNqucaQkqPQLgD99TTRj8N8zd4hR+GbtMAgRpLJF4NJ8DIzq1I3EH7M/NgJLlQUDA=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.4.0/Aether-Antigravity-Multiplexer-v3.4.0-macos-arm64.zip" length="3815202" type="application/octet-stream" sparkle:edSignature="46caQ771wqZHP/Ys60rwgsDhhD7xazST9x9j5hYOlnXt8aMvefbw7sJXMR/eFDgEgjKDr6wrfheTWLAvDz+wCw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: bc4YO1TjuSs7lEZTJaI7z6ukae1rnL+xnSqzhO14jSi67J7vFCSKrsJzq49VMzo/J2Kd3cpEW8GHP5ldSlq/DQ==
-length: 1847
+edSignature: onhypvpHsxi4Rk3+glhB3tAvgORs08u2s51inscPQ0C16hEk0inmIXfT0eQCscA5wZRz7uwmGbgHeGlALdQnCA==
+length: 1858
 -->
