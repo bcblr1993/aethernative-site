@@ -1,4 +1,82 @@
 releases:
+  - version: "1.2.0"
+    build: "2026122603"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherNote/releases/download/v1.2.0/AetherNote-1.2.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherNote/releases/tag/v1.2.0
+    sha256: 2b4b5e78a3132266d01d04472f4cded2a3caf3e5edfa7a68ed501b7b79f32465
+    sparkle:
+      edSignature: 5CUtDvJnVFcIvvJdDj81J7iABTWm5XPPlhwdNn2FFdH+PhE6LyKEsR7vbEedVX0SVh1xWKytthuAVoS3n5zrAg==
+      length: 3032046
+    badge:
+      zh: 已签名 · Apple 公证
+      en: Signed · Apple notarized
+    summary:
+      zh: 支持 ⌘V 剪贴板截图粘贴、拖放本地图片、全屏高清灯箱与离线照片墙。
+      en: Offline local photo and screenshot attachments with ⌘V paste, drag & drop, fullscreen lightbox and Photos gallery.
+    notes:
+      - title:
+          zh: 离线图片与截图粘贴
+          en: Offline photos & screenshot paste
+        items:
+          - zh: 在任意日期页按 ⌘V 直接粘贴剪贴板截图，或拖入/选择 PNG、JPEG、HEIC、WebP 图片，自动压缩并离线保存在本地 media/ 目录（零云端上传）。
+            en: Paste clipboard screenshots directly with ⌘V, drag & drop image files, or use the photo button to store compressed local attachments in media/ with zero cloud uploads.
+          - zh: 单条记录内嵌圆角缩略图，点击弹出全屏高清灯箱（支持复制图片与在访达中显示）；侧栏新增「照片墙（⌘6）」浏览全部视觉回忆。
+            en: Entries display crisp inline thumbnails opening in a fullscreen lightbox with copy and Reveal in Finder actions, plus a new Photos gallery (⌘6) in the sidebar.
+  - version: "1.1.0"
+    build: "2026122602"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherNote/releases/download/v1.1.0/AetherNote-1.1.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherNote/releases/tag/v1.1.0
+    sha256: 02408fcf7af1351231e82c78903a7e245274143d0bffbcdab119ff9155e016e2
+    sparkle:
+      edSignature: QAzy9peG+LtKryMMySoc7P1C7A+f1yUS51pXRrMjTmNn0GOpycP7lmWgkMnjwRQnfkblmw6apQaIItqik6NLDg==
+      length: 2916566
+    badge:
+      zh: 已签名 · Apple 公证
+      en: Signed · Apple notarized
+    summary:
+      zh: 新增完整月历视图、GitHub 风格 52 周年度热力图、连续记录统计、心情分布与「历史上的今天」回忆。
+      en: Full monthly calendar explorer, GitHub-style 52-week activity heatmap, writing streaks, mood breakdown and On This Day memories.
+    notes:
+      - title:
+          zh: 日历全景与年度热力图
+          en: Monthly calendar & yearly heatmap
+        items:
+          - zh: 全新「日历与回顾（⌘3）」视图整合完整月历网格、每日心情色点、星标提示、首条摘要与一键「导出本月」Markdown。
+            en: The new Calendar & Insights view (⌘3) brings a full monthly grid with mood dots, star indicators, entry snippets and one-click monthly Markdown export.
+          - zh: 内置 52 周年度记录热力图、当前/最长连续记录统计、心情占比条以及自动呈现去年今日与上周/上月回顾的回忆卡片。
+            en: Includes a 52-week yearly heatmap, current and best writing streaks, mood distribution bar and On This Day memory cards.
+  - version: "1.0.0"
+    build: "2026122601"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherNote/releases/download/v1.0.0/AetherNote-1.0.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/AetherNote/releases/tag/v1.0.0
+    sha256: 4bd78b74f6502fee71da7bd1d2d2298839f02c6faf824a9641aedb5314f92ce3
+    sparkle:
+      edSignature: 4qC95XiW51eyWUo/kY4SXNnhF7aYf0x9un3mXRaGZq6us4F8g/70N6kp1tGVo++LV5Ksow4aNYFZMW1hwlhtCg==
+      length: 2843624
+    badge:
+      zh: 已签名 · Apple 公证
+      en: Signed · Apple notarized
+    summary:
+      zh: 彻底重构为标准 Dock 原生 Mac 极简日记本：支持 #标签、交互式待办清单、每日心情、星标精选、Markdown 排版与 ⌃⌥N 菜单栏速记。
+      en: Reborn as a full native Dock macOS daily journal with #tags, interactive checklists, daily moods, starred highlights, inline Markdown and ⌃⌥N menu bar quick capture.
+    notes:
+      - title:
+          zh: 全新原生 Mac 日记工作台
+          en: Native Mac daily journal studio
+        items:
+          - zh: 退出旧版悬浮晾衣绳路线，重构为苹果原生极简双栏主窗口 + 顶部菜单栏 ⌃⌥N 极速记一行浮窗，内置侧栏迷你月历、时间流、待办清单与星标精选。
+            en: Replaces the old clothesline paradigm with an Apple-native two-column studio, sidebar mini-calendar, Timeline, Tasks, Starred views and a ⌃⌥N menu bar quick capture popover.
+          - zh: 支持自动提取 #标签 聚合筛选、- [ ] 交互式待办勾选、五档每日心情、Markdown 行内排版、双击原位编辑与 ⌘Z 撤销删除，100% 兼容历史日记数据。
+            en: Adds automatic #tag extraction, interactive - [ ] checklists, five daily moods, inline Markdown, double-click inline editing and ⌘Z undo delete while preserving full v0.1–v0.4 journal compatibility.
   - version: "0.4.0"
     build: "2026122502"
     date: 2026-12-25
