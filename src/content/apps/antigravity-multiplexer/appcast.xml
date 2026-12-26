@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.7.0</title>
-            <pubDate>Sat, 26 Dec 2026 11:52:48 +0800</pubDate>
-            <sparkle:version>370</sparkle:version>
-            <sparkle:shortVersionString>3.7.0</sparkle:shortVersionString>
+            <title>3.8.0</title>
+            <pubDate>Sat, 26 Dec 2026 11:56:50 +0800</pubDate>
+            <sparkle:version>380</sparkle:version>
+            <sparkle:shortVersionString>3.8.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.7.0 (Build 370) — 2026-12-26
+            <description sparkle:format="markdown"><![CDATA[## v3.8.0 (Build 380) — 2026-12-26
 
-### 性能优化、主线程异步卸载与低唤醒轮询
-- **账号与磁盘占用 `mtime` / TTL 缓存**：`AccountDetector` 新增 `app_storage.json` / `google_accounts.json` 修改时间指纹缓存（`jsonEmailCache`）与 `30s` 钥匙串属性 TTL 缓存（`keychainCache`），避免高频 `JSONSerialization` 与 `securityd` IPC；`TelemetryScanner.scanDiskUsage` 引入顶层目录 `mtime` + TTL 缓存（`diskUsageCache`），消除短时间连续刷新时的万级文件重复遍历。
-- **O(1) 活跃会话定位与分级 CDP 轮询**：`findTranscript` 在已知 `knownConvID` 时优先对 `lastKnownTranscripts` 执行单次 `stat()` 命中，无需每轮枚举工作区目录；对已收起后台实例将本地 CDP `/json/list` 轮询频率降至 `30s` 一轮，减少 `75%` 后台 Electron 套接字唤醒。
-- **主线程零阻塞刷新与定时器合并**：将 `AccountDetector.detectAll` 与分身本地网络描述校验移出 `@MainActor` 动画事务至后台队列，并为周期采样定时器配置 `tolerance: 0.6` 以启用 macOS XNU Timer Coalescing 节能合并。
+### 窗口响应优化、乐观状态投射与全键盘效率导航
+- **瞬时窗口激活与乐观状态投射（`< 16ms` 反馈）**：`open` / `hideInstance` / `collapseAllToMonitorWall` 新增 `projectHiddenState` 乐观 UI 投射，点击瞬间刷新按钮与状态胶囊；对已在前台可见的运行中实例直接激活并跳过冗余 `NSWorkspace.openApplication` 调用，同时将无障碍反最小化与 `kAXRaiseAction` 置顶提升至 `.userInteractive` 优先级。
+- **操作日志流 `40ms` 帧合并节流**：`runScript` 在保持 `[PROGRESS:...]` 实时刷新的前提下，将高频标准输出块按 `40ms` 窗口合并投递主线程，消除克隆与批量升级日志刷屏时的 `ScrollViewReader` 布局排队抖动。
+- **全键盘快捷键菜单体系**：新增「实例」菜单与全套快捷键——`⌘N` 新建分身实例、`⌘F` 聚焦搜索框（`Esc` 一键清空退出）、`⌘R` 强制刷新状态、`⌘↑` / `⌘↓` 上下切换选中实例、`⌘↩` 立即调出选中实例、`⌘⇧K` 收起全部窗口。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.7.0/Aether-Antigravity-Multiplexer-v3.7.0-macos-arm64.zip" length="3902870" type="application/octet-stream" sparkle:edSignature="ESmmlCd2HNKRkrlw+aQ7i8+oKoarMmb2Ic8ybEaZM+EuRSHcM1JIqbWfZ7U3pmZHdDS0TLmhRHz64a4BSz0bAg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.8.0/Aether-Antigravity-Multiplexer-v3.8.0-macos-arm64.zip" length="3921170" type="application/octet-stream" sparkle:edSignature="kfyOEs+Pi4uRz2E8cgRWfo++/uNQm4tnIaM2klvxT6jok6WBLU3dtXtiQAw8eWTeaC/ycXpWHWJzi+q8rXVjDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: yzzQSp+Ts8ZLSzVkvE999zaMh0QE+zGcqDwApSP5urhSiIcvGeqJO4Ec7I0S+XahRk6nhOxmB4cHFWFb4YKmBA==
-length: 2416
+edSignature: wjirKyGvpCYeYi4vbulEfiwmZ3+f0tjhTWNh0BheszTR0yY8/YBkD292UFTCrr72dcbaAE6kxHocf5Zu8XFmDw==
+length: 2381
 -->
