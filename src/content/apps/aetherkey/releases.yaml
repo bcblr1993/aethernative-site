@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.7.0",
+      "build": "2026122604",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.7.0/AetherKey-3.7.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.7.0",
+      "sha256": "b61f38c20471111211c6ee2b14ec1248358a69718ffabc0df127ae5cc259109d",
+      "badge": {
+        "zh": "实时效率直出、个人语境管理与 100 组基准全过",
+        "en": "Inline date/timestamp productivity, bigram UI & 100-case benchmark"
+      },
+      "summary": {
+        "zh": "新增明天/昨天/今年/Unix 时间戳免前缀直出与设置开关，提供个人离线 Bigram 语境搭配可视化管理，离线首选准确率基准扩充至 100 组并全部通过。",
+        "en": "Added inline tomorrow/yesterday/year/Unix timestamp suggestions with a settings toggle, visual management for offline personal bigrams, and a 100/100 Top-1 offline accuracy benchmark."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "实时效率直出与个人语境词库透明管控",
+            "en": "Inline productivity and transparent personal bigram controls"
+          },
+          "items": [
+            {
+              "zh": "新增 mingtian（明天日期）、zuotian（昨天日期）、jinnian（今年）及 shijianchuo/sjc（秒/毫秒时间戳）直出候选，并在设置页提供「实时日期/时间/时间戳直出」开关。",
+              "en": "Added inline suggestions for tomorrow, yesterday, current year, and Unix timestamps (seconds & milliseconds) with an independent Preferences toggle."
+            },
+            {
+              "zh": "偏好设置「词库与短语」新增个人语境搭配（离线 Bigram）计数、高频搭配列表、单条移除与一键清空；100 组离线首选准确率回归基准与全量 167 项测试全通过。",
+              "en": "Added personal bigram statistics, inspection list, per-entry deletion, and clear controls in Lexicon Preferences; all 100 Top-1 benchmark cases and 167 unit tests pass."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "l/FaTx6jMCwUZwURvzCPt2NnbQWY8A8jBb4IQCnUVJw3YA768yXTcz1LKYb1w8bby1dVaCpsLjs3eGupZ8JqAQ==",
+        "length": 30516169,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.7.0/AetherKey-3.7.0-update.zip"
+      }
+    },
+    {
       "version": "3.6.0",
       "build": "2026122603",
       "date": "2026-12-26",
