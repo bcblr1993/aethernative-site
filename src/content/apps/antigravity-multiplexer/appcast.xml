@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.9.0</title>
-            <pubDate>Sat, 26 Dec 2026 12:00:30 +0800</pubDate>
-            <sparkle:version>390</sparkle:version>
-            <sparkle:shortVersionString>3.9.0</sparkle:shortVersionString>
+            <title>4.0.0</title>
+            <pubDate>Sat, 26 Dec 2026 12:05:35 +0800</pubDate>
+            <sparkle:version>400</sparkle:version>
+            <sparkle:shortVersionString>4.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.9.0 (Build 390) — 2026-12-26
+            <description sparkle:format="markdown"><![CDATA[## v4.0.0 (Build 400) — 2026-12-26
 
-### UI 审查修复、原生快捷上下文菜单与视觉体验打磨
-- **工具栏排版与三列遥测条基线对齐**：修复 `unifiedToolbar` 在选中超长 Google Workspace 邮箱分组时的 `fixedSize` 水平挤压缺陷，确保 `1040pt` 窄窗口下搜索框与操作按钮稳定对齐；统一详情页三列遥测条（「CPU / 内存 / 数据占用」）在运行与待机双态下的视觉高度与等宽数字（`monospacedDigit`）基线，运行态直显「资料 / 缓存」实时字节拆分。
-- **分栏与网格全功能原生右键菜单**：为 `InstanceListRow` 与 `InstanceGalleryCard` 统一新增 `InstanceQuickContextMenu`（调出/恢复/启动、收起窗口、版本升级、运行日志分析、复制账号邮箱、切换 Dock 驻留、访达定位应用/数据/日志目录、安全退出）；网格卡片补齐「已收起」状态胶囊与双击直达窗口手势，并修复列表选中态下 `SquircleInstanceIcon` 状态点切口底色融合。
-- **迷你圆盘无障碍动效与更新面板复用**：`MiniSwitcherView` 完整接入 `accessibilityReduceMotion` 无障碍减动效与连续曲率圆角（`style: .continuous`），待机实例中心 HUD 改为显示版本号而非 `0.0%`；`UpdateDriver` 同步 `resolvedNSAppearance` 并复用 `NSHostingView` 实例以消除更新阶段切换闪烁。
+### 全舰队资源汇总仪表、存储残留巡检与架构里程碑
+- **全实例常驻内存与数据占用实时汇总**：`InstanceStore` 与侧边栏品牌仪表新增运行实例总常驻内存（`totalRunningRssBytes`）与全实例独立数据总占用（`totalFleetDataBytes`）等宽数字（`monospacedDigit`）实时读数，悬停即可查看分项汇总。
+- **存储巡检与孤儿残留安全清理（`StorageHygieneScanner`）**：设置页新增「存储巡检与残留清理」卡片，后台只读扫描历史升级备份（`Backups/*`）、旧版废弃状态文件及已卸载分身遗留的孤儿日志目录（严格交叉核验 `/Applications`、`~/Applications` 与 `Application Support`，绝不触碰主实例或任何已安装分身），支持访达逐项定位与二次弹窗确认清理。
+- **4.0 架构里程碑与文档全量同步**：全面整合 `v3.5`–`v4.0` 六连发演进成果（官方 `Antigravity 2.43.1` 指纹与免更新动态适配、尾部 `64 KB` 运行日志分析器、有界缓存与 `mmap` 零堆拷贝探测、`mtime`/TTL 缓存与分级 CDP 轮询、乐观窗口聚焦与全键盘导航、分栏/网格原生右键菜单），并将 `README.md` 同步更新至 `4.0.0`。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.9.0/Aether-Antigravity-Multiplexer-v3.9.0-macos-arm64.zip" length="3928198" type="application/octet-stream" sparkle:edSignature="jj0sL05IyBTkdpHl5PI1ECOy/mC6k7Gg9ZEsOxNr7nPoEw1VGeo46FLU/+HDLH4VR9Uj1aluNUh42XbDqE4hCQ=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.0.0/Aether-Antigravity-Multiplexer-v4.0.0-macos-arm64.zip" length="3957141" type="application/octet-stream" sparkle:edSignature="E7DNSDgAPL8uqvEgRZi8l+DDQaGbhPbk1LlV36TcZ5xiK7CMI07E1A044zu+sv/P8fV9d43tI1GIFWmywzETDg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: C58Cqyb4QKJcSs0J4j13qjT1pKrGo4Tdj1BsBbuOzG2BgnJpLRYRrzNwbjBqa9LJUyZCbrCaSeTYloaF7xgqAg==
-length: 2668
+edSignature: vZpIZ2B83K7uONLgtEGdg94QcHgJA7JuotweR8V0rIOJbYUrdom8Xn4vDILTPZzyrseOZCQToVULSEVKDbVlAg==
+length: 2551
 -->
