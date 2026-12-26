@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.6.0</title>
-            <pubDate>Sat, 26 Dec 2026 11:40:25 +0800</pubDate>
-            <sparkle:version>360</sparkle:version>
-            <sparkle:shortVersionString>3.6.0</sparkle:shortVersionString>
+            <title>3.7.0</title>
+            <pubDate>Sat, 26 Dec 2026 11:52:48 +0800</pubDate>
+            <sparkle:version>370</sparkle:version>
+            <sparkle:shortVersionString>3.7.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.6.0 (Build 360) — 2026-12-26
+            <description sparkle:format="markdown"><![CDATA[## v3.7.0 (Build 370) — 2026-12-26
 
-### 内存深度优化与有界缓存治理
-- **有界缓存与过期字典回收**：为 `TelemetryScanner.parsedTailCache` 引入 `64` 条容量上限与 TTL 淘汰，并在实例刷新与销毁时同步修剪 `metricHistory`、`appBundleSizeCache`、`lastNotifiedStates` 等全部字典，消除多日长驻时的内存缓慢增长。
-- **零重分配进程树采样与静态预编译**：`NativeProcessMonitor.getProcessTreePids` 改为单缓冲区游标广度遍历，减少每轮采样约 `95%` 的短生命周期堆数组分配；静态预编译 `NSRegularExpression` 与 `ISO8601DateFormatter`。
-- **零堆拷贝主实例探测**：`create_instance.py` 的 `inspect_source()` 在已验证通道改用流式 SHA-256 + `16` 字节偏移定点读取，动态通道改用只读 `mmap`，探测峰值内存从约 `460 MB` 降至 `< 8 MB`。
+### 性能优化、主线程异步卸载与低唤醒轮询
+- **账号与磁盘占用 `mtime` / TTL 缓存**：`AccountDetector` 新增 `app_storage.json` / `google_accounts.json` 修改时间指纹缓存（`jsonEmailCache`）与 `30s` 钥匙串属性 TTL 缓存（`keychainCache`），避免高频 `JSONSerialization` 与 `securityd` IPC；`TelemetryScanner.scanDiskUsage` 引入顶层目录 `mtime` + TTL 缓存（`diskUsageCache`），消除短时间连续刷新时的万级文件重复遍历。
+- **O(1) 活跃会话定位与分级 CDP 轮询**：`findTranscript` 在已知 `knownConvID` 时优先对 `lastKnownTranscripts` 执行单次 `stat()` 命中，无需每轮枚举工作区目录；对已收起后台实例将本地 CDP `/json/list` 轮询频率降至 `30s` 一轮，减少 `75%` 后台 Electron 套接字唤醒。
+- **主线程零阻塞刷新与定时器合并**：将 `AccountDetector.detectAll` 与分身本地网络描述校验移出 `@MainActor` 动画事务至后台队列，并为周期采样定时器配置 `tolerance: 0.6` 以启用 macOS XNU Timer Coalescing 节能合并。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.6.0/Aether-Antigravity-Multiplexer-v3.6.0-macos-arm64.zip" length="3896192" type="application/octet-stream" sparkle:edSignature="zwhj7Z/jsbzY9XNYn5A+OQ2kHwaqR1EHnWnwpiJQjX/itpbf1FQgKgeyJ+0FPdGAXOWbAWqztIaGYA+++HYfAg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.7.0/Aether-Antigravity-Multiplexer-v3.7.0-macos-arm64.zip" length="3902870" type="application/octet-stream" sparkle:edSignature="ESmmlCd2HNKRkrlw+aQ7i8+oKoarMmb2Ic8ybEaZM+EuRSHcM1JIqbWfZ7U3pmZHdDS0TLmhRHz64a4BSz0bAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: qpvEe4EGWHWxvYPfP/MLR2Vg/gqxcQfn0rTUavDTjbMqSUCVZyqTu7FpHMtQpZmMXPaS0P1BUEwzR9+UToPqBA==
-length: 2164
+edSignature: yzzQSp+Ts8ZLSzVkvE999zaMh0QE+zGcqDwApSP5urhSiIcvGeqJO4Ec7I0S+XahRk6nhOxmB4cHFWFb4YKmBA==
+length: 2416
 -->
