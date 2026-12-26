@@ -1,6 +1,40 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.1.0"
+    build: "2026122601"
+    date: 2026-12-26
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.1.0/AetherRoute-4.1.0-build-2026122601-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.1.0
+    sha256: 6de160c14ac38e9eb331ea01f8e330e569d7f3395ce031c34e0aeda5393de058
+    sparkle:
+      edSignature: 3XjVL9emSbJJPvMkQEe0sr5DlJCexOkqxX9NvbMozNF0kk8/uqVS+WSsFDLVwY1UPTVZnYN6IrlfPsktbC/EBg==
+      length: 39768191
+    summary:
+      zh: 全面优化全页面切页流畅度与长时内存占用（消除 5 分钟周期内存峰值，大数据档切页 P95 降至 115.1 ms、内存中位数降至 89 MB），根治 Mac 休眠唤醒后 TUN 与透明代理偶发失联问题，并强化加密 DNS 安全与连接表交互稳定性。
+      en: "Major performance, memory, and sleep/wake stability release: cuts large-profile page-switch P95 to 115.1 ms and median memory to 89 MB while eliminating 5-minute window snapshot spikes, fixes TUN and Transparent Proxy disconnects after macOS sleep/wake, and strengthens encrypted DNS security and Connections table stability."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 全页面切页延迟与长时内存重构：复用页面容器并禁用窗口状态快照与自动标签页索引，彻底消除 5 分钟周期 NSPersistentUIManager 内存尖峰与 CoreSpotlight 索引风暴；通过 SectionTransitionCoalescer 合并切页更新并将 2,000 并发连接遥测处理移出主线程，大数据档（500 节点 / 1 万规则 / 2,000 连接）切页 P95 降至 115.1 ms、内存峰值降至 97 MB 且零持续增长。
+            en: "Page-switch latency and steady-state memory overhaul: Retains page shells while unmounting hidden glass panels and disabling window restoration snapshots and automatic tabbing, eliminating 5-minute NSPersistentUIManager memory spikes and CoreSpotlight churn; coalesces switch-time telemetry via SectionTransitionCoalescer and offloads 2,000-flow processing off the main actor, bringing large-fixture switch P95 down to 115.1 ms and peak memory to 97 MB with +0 MB growth."
+          - zh: 规则、DNS、连接与日志页面深度提速：规则命中计数改用 O(1) epoch 活跃流映射并门控隐藏页广播，消除级联淘汰与重复计数；规则页延后屏外列表挂载与连接扫描；DNS 页懒加载屏下卡片并预筛 Fake-IP 连接；实时日志页采用底部默认锚点与预格式化时间戳/摘要；配置页复用活动配置摘要避免重复解析万条规则 YAML。
+            en: "Rules, DNS, Connections, and Live Logs speedups: Replaces FIFO rule hit eviction with O(1) epoch-tracked active flows and visibility-gated publishing; defers off-screen Rules sections and connected-app scans; lazily mounts below-the-fold DNS cards with strict 198.18./198.19. pre-filtering; uses bottom scroll anchoring and preformatted log lines; and reuses parsed active profile summaries on Profiles."
+          - zh: 概览页与菜单栏信息层次优化：精简概览与菜单栏展示密度，修正英文菜单连接时长与出口空状态文案。
+            en: "Overview and menu bar polish: Streamlines Overview and menu bar hierarchy and refines English elapsed duration and empty-exit copy."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: Mac 休眠唤醒后断网失联根因修复（TUN & 透明代理）：新增线程安全的 ProviderSleepState 并在 handleResetNetwork()、startTunnel() 与 startProxy() 中原子清除休眠抑制标志，彻底解决 macOS 丢弃或延迟 NEProvider.wake() 时网络恢复被永久屏蔽的问题；300 秒深度冻结唤醒后实测 TUN 1 秒、透明代理 3 秒自动恢复且不掉隧道。
+            en: "Sleep/wake network recovery fix (TUN & Transparent Proxy): Extracts thread-safe ProviderSleepState so handleResetNetwork(), startTunnel(), and startProxy() atomically clear sleep suppression even when macOS drops or delays NEProvider.wake(); recovers in 1s (TUN) and 3s (Transparent Proxy) after a 300s freeze without dropping the tunnel."
+          - zh: 连接表格委托重入与分栏工具栏内存累积修复：将连接表刷新、选区同步与几何测量状态更新移出同步布局与 AppKit 委托回调，并修复分栏工具栏观察对象累积与连接关闭竞态。
+            en: "Connections table delegate reentrancy & toolbar observer fixes: Defers table row refreshes, selection bindings, and geometry-measured chrome updates off synchronous layout and NSTableView delegate passes, and prevents split-view toolbar observer accumulation and connection-close races."
+          - zh: 安全加固与核心协议维护：加密 DNS 监听器强制显式配置证书与私钥，新增签名打包阶段内嵌私钥扫描门禁；修复 DNS 监听器关闭等待底层 UDP 套接字释放，并升级核心 SSH 与 ZIP 依赖。
+            en: "Security hardening & core maintenance: Requires explicit TLS certificates/keys for encrypted DNS listeners, adds an embedded private-key scanner to release packaging, waits for UDP socket teardown on DNS listener shutdown, and updates SSH and ZIP core dependencies."
   - version: "4.0.2"
     build: "2026122401"
     date: 2026-12-24
