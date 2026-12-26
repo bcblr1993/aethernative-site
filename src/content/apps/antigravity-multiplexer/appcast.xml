@@ -4,28 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.4.0</title>
-            <pubDate>Fri, 25 Dec 2026 20:49:22 +0800</pubDate>
-            <sparkle:version>340</sparkle:version>
-            <sparkle:shortVersionString>3.4.0</sparkle:shortVersionString>
+            <title>3.5.0</title>
+            <pubDate>Sat, 26 Dec 2026 11:35:13 +0800</pubDate>
+            <sparkle:version>350</sparkle:version>
+            <sparkle:shortVersionString>3.5.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.4.0 (Build 340) — 2026-12-25
+            <description sparkle:format="markdown"><![CDATA[## v3.5.0 (Build 350) — 2026-12-26
 
-### 软件更新
-- 更新窗口跟随主界面的主题和深浅色，清楚显示当前版本、新版本和下载大小。
-- 更新说明只展示当前版本，按小标题和要点排版。长内容可滚动，操作按钮始终可见。
-- 检查、下载、安装和错误提示使用同一套布局，下载和解压时可查看进度。
-
-### 界面细节
-- 关于、设置、创建实例和维护弹窗统一标题、图标与按钮样式。
-- 诊断与配色浮窗沿用主题色，菜单栏和程序坞使用系统状态图标。
+### 官方 Antigravity 2.43.1 验证适配与运行日志智能分析
+- 内置官方 Apple Silicon `Antigravity 2.43.1`（`93` 个 `dist/` 模块、`keyring_bypass_offset: 32121472`）签名与哈希验证指纹，命中零延迟快速校验通道。
+- 新增实例**运行日志智能分析器**（`InstanceLogAnalyzer` + `LogInspectorSheet`）：按尾部 `64 KB` 零阻塞读取 `main.log` 与 `language_server.log`，自动剥离 Go `logging before google.Init:` 前缀噪音，精准分级汇总登录凭据、网络/Mesh 通道及内置浏览器视图异常，并支持按级别/来源/关键字过滤与一键复制诊断摘要。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.4.0/Aether-Antigravity-Multiplexer-v3.4.0-macos-arm64.zip" length="3815202" type="application/octet-stream" sparkle:edSignature="46caQ771wqZHP/Ys60rwgsDhhD7xazST9x9j5hYOlnXt8aMvefbw7sJXMR/eFDgEgjKDr6wrfheTWLAvDz+wCw=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.5.0/Aether-Antigravity-Multiplexer-v3.5.0-macos-arm64.zip" length="3873118" type="application/octet-stream" sparkle:edSignature="BXWOpngxIi6D1Fi2bhyMPaQUS8rZQLSEPFlTeMIhtZy351Wa7le6FCocsZ+Fd3FwrzfcUizD/Ust+0uJlYShAQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: onhypvpHsxi4Rk3+glhB3tAvgORs08u2s51inscPQ0C16hEk0inmIXfT0eQCscA5wZRz7uwmGbgHeGlALdQnCA==
-length: 1858
+edSignature: aINh1o30LgGhZ9Tp+wS5Hyq0nK+0A15u52KU4I1PaxFaBheMNaEWh1FtJfDjek3mcwmu1fcdsd7aBUJ8ujw3BQ==
+length: 1957
 -->
