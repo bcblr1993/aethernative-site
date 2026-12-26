@@ -17,8 +17,12 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     WHERE day >= ? AND day <= ? ${app ? 'AND app_id = ?' : ''}
     GROUP BY app_id, version ORDER BY requests DESC, app_id, version`);
   const versions = await (app ? versionsQuery.bind(from, to, app) : versionsQuery.bind(from, to)).all();
+  const sourcesQuery = env.DB.prepare(`SELECT source, app_id, SUM(requests) AS requests FROM download_source_daily
+    WHERE day >= ? AND day <= ? ${app ? 'AND app_id = ?' : ''}
+    GROUP BY source, app_id ORDER BY requests DESC, source, app_id`);
+  const sources = await (app ? sourcesQuery.bind(from, to, app) : sourcesQuery.bind(from, to)).all();
   const meta = await env.DB.prepare('SELECT started_at FROM download_stats_meta WHERE id = 1')
     .first<{ started_at: number }>();
   return json({ timezone: 'Asia/Shanghai', metric: 'download_initiations', startedAt: meta?.started_at ?? null,
-    ...range, rows: rows.results, versions: versions.results });
+    ...range, rows: rows.results, versions: versions.results, sources: sources.results });
 };

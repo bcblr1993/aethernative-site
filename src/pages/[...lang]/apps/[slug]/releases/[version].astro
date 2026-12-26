@@ -36,7 +36,14 @@ const kind = r.channel === 'preview' ? u.preview : r.channel === 'beta' ? u.beta
 const kindClass = r.channel === 'beta' ? 'soon' : r.channel === 'preview' ? 'gray' : isLatest ? 'ok' : 'gray';
 const verifyCmd = fileName ? `shasum -a 256 ~/Downloads/${fileName}` : undefined;
 ---
-<Base lang={lang} title={`${app.data.name} ${r.version}`} description={t(r.summary, lang)} current="apps">
+<Base
+  lang={lang}
+  title={`${app.data.name} ${r.version}`}
+  description={t(r.summary, lang)}
+  current="apps"
+  noindex
+  canonicalPath={`${base}releases/`}
+>
   <div class="wrap version-page">
     <header class="page-hero">
       <nav class="crumb-nav" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>

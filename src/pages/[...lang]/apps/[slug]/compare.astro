@@ -1,0 +1,226 @@
+---
+import { downloadURL } from '../../../../lib/download-url';
+import Base from '../../../../layouts/Base.astro';
+import AppIcon from '../../../../components/AppIcon.astro';
+import { getApps, getReleases, latestAppDownload, type App, type Release } from '../../../../lib/apps';
+import { COMPARISONS, type ComparisonSpec } from '../../../../lib/comparisons';
+import { href, langs, t, type Lang } from '../../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const apps = await getApps();
+  const out = [];
+  for (const app of apps) {
+    const spec = COMPARISONS[app.id];
+    if (!spec) continue;
+    const releases = await getReleases(app.id);
+    for (const lang of langs) {
+      out.push({
+        params: { lang: lang === 'zh' ? undefined : lang, slug: app.id },
+        props: { lang, app, releases, spec },
+      });
+    }
+  }
+  return out;
+}
+
+interface Props {
+  lang: Lang;
+  app: App;
+  releases: Release[];
+  spec: ComparisonSpec;
+}
+
+const { lang, app, releases, spec } = Astro.props;
+const zh = lang === 'zh';
+const d = app.data;
+const latest = latestAppDownload(app, releases);
+const appHref = href(lang, `/apps/${app.id}/`);
+const minSysLabel = d.minimumSystemVersion ? `macOS ${d.minimumSystemVersion.replace(/\.0$/, '')}+` : 'macOS';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: spec.migrationSteps.map((step) => ({
+    '@type': 'Question',
+    name: step.title[lang],
+    acceptedAnswer: { '@type': 'Answer', text: step.body[lang] },
+  })),
+};
+---
+<Base
+  lang={lang}
+  rawTitle={spec.seoTitle[lang]}
+  description={spec.seoDesc[lang]}
+  current="apps"
+  jsonLd={faqJsonLd}
+>
+  <header class="band-dark cmp-hero">
+    <div class="wrap">
+      <a class="back" href={appHref}>← {zh ? `返回 ${d.name}` : `Back to ${d.name}`}</a>
+      <div class="cmp-title-row">
+        <AppIcon app={app} size={64} eager />
+        <span class="kicker">{spec.eyebrow[lang]}</span>
+      </div>
+      <h1>{spec.headline[lang]}</h1>
+      <p class="lede cmp-lead">{spec.lead[lang]}</p>
+      <div class="cmp-cta">
+        {latest?.download && (
+          <a class="btn btn-acc" href={downloadURL(app.id, latest.version)} rel="nofollow">
+            {zh ? '免费下载 Mac 版' : 'Download for Mac — Free'}
+          </a>
+        )}
+        <a class="btn btn-ghost-dk" href={appHref}>
+          {zh ? `查看 ${d.name} 完整介绍 →` : `Explore ${d.name} →`}
+        </a>
+      </div>
+      <p class="mono cmp-meta">
+        {zh
+          ? `免费 · 无需注册账号 · ${latest ? `v${latest.version} · ` : ''}${minSysLabel} · Apple 芯片 · Apple 公证`
+          : `Free · No account needed · ${latest ? `v${latest.version} · ` : ''}${minSysLabel} · Apple silicon · Notarized`}
+      </p>
+    </div>
+  </header>
+
+  <section class="cmp-table-sec">
+    <div class="wrap">
+      <span class="kicker">{zh ? '01 · 架构与体验对比' : '01 · Side-by-side comparison'}</span>
+      <h2>{zh ? '核心差异，一表看清。' : 'Key differences at a glance.'}</h2>
+      <div class="table-scroll">
+        <table class="ctable">
+          <thead>
+            <tr>
+              <th scope="col">{zh ? '评估维度' : 'Dimension'}</th>
+              <th scope="col" class="col-aether">{d.name}</th>
+              <th scope="col">{spec.altAName}</th>
+              <th scope="col">{spec.altBName}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {spec.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.metric[lang]}</th>
+                <td class="col-aether"><b>{row.aether[lang]}</b></td>
+                <td>{row.altA[lang]}</td>
+                <td>{row.altB[lang]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-soft mig-sec">
+    <div class="wrap">
+      <span class="kicker">{zh ? '02 · 迁移指南' : '02 · Migration guide'}</span>
+      <h2>{spec.migrationTitle[lang]}</h2>
+      <div class="mig-grid">
+        {spec.migrationSteps.map((step, i) => (
+          <article class="mig-card">
+            <span class="mono mig-no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title[lang].replace(/^\d+\.\s*/, '')}</h3>
+            <p>{step.body[lang]}</p>
+          </article>
+        ))}
+      </div>
+
+      <aside class="honest-box">
+        <span class="mono honest-k">{zh ? '客观选型建议' : 'Honest trade-off'}</span>
+        <p>{spec.honestNote[lang]}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-dark cmp-bottom">
+    <div class="wrap center">
+      <div class="cmp-bot-icon"><AppIcon app={app} size={76} /></div>
+      <h2>{zh ? `亲自试试 ${d.name}。` : `Try ${d.name} on your Mac.`}</h2>
+      <p class="lede">{t(d.tagline, lang)}</p>
+      <div class="cta">
+        {latest?.download && (
+          <a class="btn btn-acc" href={downloadURL(app.id, latest.version)} rel="nofollow">
+            {zh ? '免费下载 Mac 版' : 'Download for Mac — Free'}
+          </a>
+        )}
+        <a class="btn btn-ghost-dk" href={appHref}>
+          {zh ? '查看截图与实测数据 →' : 'Screenshots & benchmarks →'}
+        </a>
+      </div>
+      <p class="mono cmp-meta" style="margin-top:16px">
+        {zh ? '完全免费 · 无需注册 · Apple 公证 · 随时可卸载无残留' : '100% Free · No account required · Apple Notarized'}
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cmp-hero { padding: 56px 0 68px; border-bottom: 1px solid var(--dkline); }
+  .back { display: inline-block; font-size: 13.5px; color: var(--dk-text-2); margin-bottom: 28px; }
+  .back:hover { color: #ffffff; }
+  .cmp-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cmp-hero h1 { font-size: clamp(36px, 5.4vw, 68px); max-width: 920px; margin-bottom: 18px; }
+  .cmp-lead { max-width: 680px; }
+  .cmp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .cmp-meta { margin-top: 14px; font-size: 12.5px; color: var(--dk-text-2); }
+
+  .cmp-table-sec h2, .mig-sec h2 { margin-top: 12px; }
+  .table-scroll { overflow-x: auto; margin-top: 36px; }
+  .ctable { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14.5px; }
+  .ctable th, .ctable td {
+    text-align: left;
+    padding: 20px 18px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .ctable thead th {
+    border-top: 0;
+    border-bottom: 2px solid var(--line-strong);
+    font-size: 13.5px;
+    color: var(--text-3);
+    font-weight: 640;
+  }
+  .ctable thead th.col-aether { color: var(--accent); }
+  .ctable tbody th { font-weight: 600; color: var(--text); width: 20%; }
+  .ctable td { color: var(--text-2); width: 26%; }
+  .ctable td.col-aether {
+    background: var(--soft);
+    color: var(--text);
+  }
+  .ctable td.col-aether b { font-weight: 620; }
+
+  .mig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .mig-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+  }
+  .mig-no { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .mig-card h3 { margin: 12px 0 10px; font-size: 19px; }
+  .mig-card p { font-size: 14.5px; color: var(--text-2); line-height: 1.65; }
+
+  .honest-box {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+  }
+  .honest-k { display: block; font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .honest-box p { font-size: 15px; color: var(--text-2); line-height: 1.7; }
+
+  .cmp-bottom { padding: 108px 0; }
+  .cmp-bot-icon { display: flex; justify-content: center; margin-bottom: 22px; }
+  .cmp-bottom h2 { margin-bottom: 12px; }
+
+  @media (max-width: 900px) {
+    .mig-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,5 +1,71 @@
 # AetherMail 版本记录
 releases:
+  - version: "2.0.0"
+    build: "14"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v2.0.0/AetherMail-2.0.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v2.0.0
+    sha256: c86ad03fb076d4bfe6f9b03ff50636697669c7c795ef51aceacaa4c89dd5bdd5
+    summary:
+      zh: 新增邮件稍后提醒（Snooze）与按需待办视图、正文内查找（⌘F）、主题外观与列表密度自定义，以及 macOS 原生 Liquid Glass 浮层质感。
+      en: Adds email Snooze reminders with an on-demand reminders view, in-mail Cmd+F find, appearance and list density preferences, and native macOS Liquid Glass floating surfaces.
+  - version: "1.9.0"
+    build: "13"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.9.0/AetherMail-1.9.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.9.0
+    sha256: c691325516f562ec395c223ac013ea14f712040e8457e22b49d6f93837629d3e
+    summary:
+      zh: 新增 SQLite 自动压缩整理与一键存储优化（VACUUM + WAL 截断 + 历史邮件智能提取重跑），释放冗余磁盘占用。
+      en: Adds automatic SQLite storage compaction and one-click optimization (VACUUM, WAL truncation, and smart re-extraction across historical messages).
+  - version: "1.8.0"
+    build: "12"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.8.0/AetherMail-1.8.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.8.0
+    sha256: b62ab68ce2414ed22f855a2c3a9ee97203c763ee45cf4039f983065d110d79a7
+    summary:
+      zh: 支持确定性 IMAP 会话串联（References / In-Reply-To / 中英文主题归一）与可折叠往来对话切换。
+      en: Adds deterministic IMAP conversation threading across References, In-Reply-To, and normalized subjects with a collapsible thread switcher.
+  - version: "1.7.0"
+    build: "11"
+    date: 2026-12-26
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.7.0/AetherMail-1.7.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.7.0
+    sha256: 04c2df3fc545583e2c814231c4889fa56c80367a602c56e13692134b3b2d6a29
+    summary:
+      zh: 新增邮件多选批量操作（⌘/⇧/⌘A）、列表悬停快捷按钮与当前视图一键全部标为已读。
+      en: Adds multi-select batch actions (Cmd/Shift/Cmd+A), row hover quick actions, and one-click Mark All Unread as Read.
+  - version: "1.6.0"
+    build: "10"
+    date: 2026-12-25
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.6.0/AetherMail-1.6.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.6.0
+    sha256: e6088bea8aa24389b591fd4d2e405f7f24f8132ce9051b73cd558e141fe65df0
+    summary:
+      zh: 精简顶部工具栏与模块化 SwiftUI 重构，居中 ⌘K 搜索入口，提供更安静专注的阅读界面。
+      en: Streamlines the unified top toolbar and refactors SwiftUI views with a centered Cmd+K search bar for a calmer reading workspace.
+  - version: "1.5.0"
+    build: "9"
+    date: 2026-12-06
+    channel: stable
+    platform: mac
+    download: https://github.com/bcblr1993/AetherMail/releases/download/v1.5.0/AetherMail-1.5.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherMail/releases/tag/v1.5.0
+    sha256: ceb91071829069a34a1e099a2c2807771dbcdf8fa3641a96e2940d060c8cf8a2
+    summary:
+      zh: 支持原生开机自启动（SMAppService）与静默常驻菜单栏模式。
+      en: Adds native macOS Launch at Login via SMAppService and optional silent menu bar residency.
   - version: "1.4.2"
     build: "8"
     date: 2026-12-06

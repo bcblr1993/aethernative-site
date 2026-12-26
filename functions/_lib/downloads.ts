@@ -32,10 +32,22 @@ export function safeDownloadTarget(value: unknown): string | null {
   } catch { return null; }
 }
 
+export function sanitizeSource(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const cleaned = raw.trim().toLowerCase();
+  return /^[a-z0-9][a-z0-9._-]{0,31}$/.test(cleaned) ? cleaned : null;
+}
+
 export async function recordDownload(db: D1Database, app: string, version: string, now = Date.now()) {
   await db.prepare(`INSERT INTO download_daily (day, app_id, version, requests) VALUES (?, ?, ?, 1)
     ON CONFLICT (day, app_id, version) DO UPDATE SET requests = requests + 1`)
     .bind(beijingDay(now), app, version).run();
+}
+
+export async function recordDownloadSource(db: D1Database, app: string, source: string, now = Date.now()) {
+  await db.prepare(`INSERT INTO download_source_daily (day, app_id, source, requests) VALUES (?, ?, ?, 1)
+    ON CONFLICT (day, app_id, source) DO UPDATE SET requests = requests + 1`)
+    .bind(beijingDay(now), app, source).run();
 }
 
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)

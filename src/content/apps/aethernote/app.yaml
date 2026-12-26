@@ -60,6 +60,22 @@ gallery:
       zh: 一周的晾衣绳
       en: Your weekly clothesline
     zh: ./media/clothesline.png
+  - label:
+      zh: 秒开随手记
+      en: Quick Capture
+    zh: ./media/capture.png
+  - label:
+      zh: 单日编辑工作台
+      en: Daily Editor
+    zh: ./media/editor.png
+  - label:
+      zh: 周回顾与全文搜索
+      en: Weekly Review & Search
+    zh: ./media/review.png
+  - label:
+      zh: 外观材质与备份设置
+      en: Appearance & Backup Settings
+    zh: ./media/settings.png
 showcase:
   eyebrow:
     zh: 原生界面
@@ -71,8 +87,8 @@ showcase:
     zh: 今天和过去的记录都可以继续编辑。周回顾按日期展开，方便阅读、复制与导出。
     en: Today's notes and past entries remain editable. The weekly review follows calendar order, ready to read, copy or export.
   note:
-    zh: 截图来自 macOS 27 上的真实运行界面（日期编辑器为 0.1.5，晾衣绳与设置为 0.1.4，回顾与配色为 0.1.3），内容均为演示数据。
-    en: Actual captures on macOS 27 (editor from 0.1.5, clothesline and Settings from 0.1.4, review and colors from 0.1.3). All entries are demos in the Chinese interface.
+    zh: 截图来自 AetherNote v0.3.0 在真实 Mac 上的运行界面，内容均为演示数据。
+    en: Actual captures from AetherNote v0.3.0 running on Mac. All entries are demo data in the Chinese interface.
   items:
     - title:
         zh: 给每一天，一点自己的颜色

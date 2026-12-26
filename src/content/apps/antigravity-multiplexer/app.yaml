@@ -39,41 +39,44 @@ notice:
 
 
 gallery:
-  - label: { zh: 真机实例列表, en: Instance list on Mac }
-    zh: ./media/instances-mac-v040-light.png
-    zhDark: ./media/instances-mac-v040-dark.png
+  - label: { zh: 实例列表与实时资源走势, en: Instances & Live Resource Trends }
+    zh: ./media/instances-mac-v340-light.png
+    zhDark: ./media/instances-mac-v340-dark.png
+  - label: { zh: 色彩研究与外观设置, en: Color Study & Appearance }
+    zh: ./media/settings-mac-v340-light.png
+    zhDark: ./media/settings-mac-v340-dark.png
   - label: { zh: 创建独立实例, en: Create an independent instance }
-    zh: ./media/create-mac-v040-light.png
-    zhDark: ./media/create-mac-v040-dark.png
+    zh: ./media/create-mac-v340-light.png
+    zhDark: ./media/create-mac-v340-dark.png
   - label: { zh: 管理器在线更新, en: In-app manager updates }
-    zh: ./media/updates-mac-v040-light.png
-    zhDark: ./media/updates-mac-v040-dark.png
+    zh: ./media/updates-mac-v340-light.png
+    zhDark: ./media/updates-mac-v340-dark.png
   - label: { zh: 清空工作空间确认, en: Clear workspace confirmation }
-    zh: ./media/clear-workspace-mac-v040-light.png
-    zhDark: ./media/clear-workspace-mac-v040-dark.png
+    zh: ./media/clear-workspace-mac-v340-light.png
+    zhDark: ./media/clear-workspace-mac-v340-dark.png
 
 showcase:
   eyebrow: { zh: 真机运行, en: Running on a real Mac }
   title: { zh: 与 macOS 外观一致的原生界面。, en: "A native interface that fits macOS." }
   lead:
-    zh: 来自 macOS 27 真机的管理器 0.4.0 界面，浅色与深色均有实例列表、创建确认、更新设置和工作空间清空确认截图；材质与控件遵从系统透明度设置。
-    en: Captured from manager 0.4.0 on a real macOS 27 Mac. Light and dark screenshots show the instance list, creation confirmation, update settings and workspace clearing confirmation. Materials and controls follow system transparency settings.
+    zh: 来自 macOS 真机的最新版本界面，浅色与深色均有实例状态与资源走势、Color Study 配色设置、创建确认、在线更新与工作空间清空确认截图；材质与控件遵从系统外观与透明度设置。
+    en: Captured from the latest release on a real Mac. Light and dark screenshots show live instance trends, Color Study appearance settings, instance creation, in-app updates, and workspace clearing confirmation.
   note:
-    zh: 图片仅展示管理器窗口；不包含账号、邮箱、登录凭据、个人文件路径或操作日志。图中路径为应用通用目录，英文页面沿用中文界面截图。
-    en: Only the manager windows are shown. No accounts, email addresses, credentials, personal file paths or operation logs appear. Paths shown are generic application directories. Screenshots show the Chinese UI.
+    zh: 图片仅展示管理器窗口；不包含账号、邮箱、登录凭据、个人文件路径或操作日志。图中路径为演示目录，英文页面沿用中文界面截图。
+    en: Only the manager windows are shown. No accounts, email addresses, credentials, personal file paths or operation logs appear. Paths shown are demo directories. Screenshots show the Chinese UI.
   items:
-    - title: { zh: 实例版本与运行状态, en: Versions and running status }
-      caption: { zh: 在一个列表中查看主实例与副本版本，以及各自的运行状态。, en: See the original and copies together with their versions and running status. }
-      image: ./media/instances-mac-v040-light.png
+    - title: { zh: "实例详情与 CPU / 内存实时走势", en: "Instance details & live CPU/memory trends" }
+      caption: { zh: "实时展示活跃工作区、任务动态、CPU 与常驻内存趋势曲线以及资料/缓存占比。", en: "Track active workspaces, agent progress, live CPU and RSS trends, plus data vs. cache storage breakdown." }
+      image: ./media/instances-mac-v340-light.png
+    - title: { zh: "色彩研究与窗口通透度", en: "Color Study & window translucency" }
+      caption: { zh: "内置 10 套策划配色与纯净画廊黑白默认主题，支持跟随系统深浅色与自定义通透度。", en: "Includes 10 curated palettes alongside Pure Monochrome default, synced with system appearance and translucency." }
+      image: ./media/settings-mac-v340-light.png
     - title: { zh: 创建前确认隔离信息, en: Review isolation before creation }
       caption: { zh: 确认英文实例名称、独立数据目录与登录回调；创建前校验官方源程序。, en: "Review the English instance name, separate data directory and callback before validating the official source app." }
-      image: ./media/create-mac-v040-light.png
+      image: ./media/create-mac-v340-light.png
     - title: { zh: 管理器自动更新, en: Automatic manager updates }
       caption: { zh: 管理器可自动检查、下载和安装更新，保留已有实例与账号数据。, en: "The manager can check, download and install updates while preserving existing instances and account data." }
-      image: ./media/updates-mac-v040-light.png
-    - title: { zh: 清空前确认范围, en: Confirm before clearing }
-      caption: { zh: 仅对停止的副本开放，明确显示清空范围并要求输入完整实例名称。, en: "Available only for stopped copies, with a clear scope and full-name confirmation." }
-      image: ./media/clear-workspace-mac-v040-light.png
+      image: ./media/updates-mac-v340-light.png
 
 features:
   eyebrow: { zh: 功能, en: Features }

@@ -1,0 +1,366 @@
+---
+import { downloadURL } from '../../../lib/download-url';
+import Base from '../../../layouts/Base.astro';
+import AppIcon from '../../../components/AppIcon.astro';
+import { getApps, getReleases, latestAppDownload } from '../../../lib/apps';
+import { COMPARISONS } from '../../../lib/comparisons';
+import { getWorkshopStats } from '../../../lib/stats';
+import { href, langParams, t, type Lang } from '../../../lib/i18n';
+
+export const getStaticPaths = langParams;
+const { lang } = Astro.props as { lang: Lang };
+const zh = lang === 'zh';
+
+const apps = await getApps();
+const stats = await getWorkshopStats(1);
+const items = await Promise.all(
+  apps.map(async (app) => {
+    const rs = await getReleases(app.id);
+    const latest = latestAppDownload(app, rs);
+    return { app, latest, count: rs.length, hasCompare: Boolean(COMPARISONS[app.id]) };
+  }),
+);
+
+const categories = [
+  { id: 'all', label: zh ? '全部' : 'All' },
+  { id: 'network', label: zh ? '网络与远程' : 'Network & Remote' },
+  { id: 'dev', label: zh ? '开发与终端' : 'Developer' },
+  { id: 'productivity', label: zh ? '效率与文字' : 'Productivity' },
+  { id: 'system', label: zh ? '系统与空间' : 'System' },
+  { id: 'media', label: zh ? '影音' : 'Media' },
+] as const;
+---
+<Base
+  lang={lang}
+  rawTitle={zh
+    ? `全部 ${apps.length} 款免费原生 Mac 应用 — Apple 芯片软件目录 · Aether Native`
+    : `All ${apps.length} Free Native macOS Apps for Apple Silicon · Aether Native`}
+  description={zh
+    ? `浏览并免费下载 Aether Native 全部 ${apps.length} 款 Apple 芯片原生 Mac 应用，无需注册，全部通过 Apple 公证并提供 SHA-256 校验。`
+    : `Browse and download all ${apps.length} free native Apple silicon macOS apps from Aether Native — no account needed, Apple notarized.`}
+  current="apps"
+>
+  <header class="band-dark dir-hero">
+    <div class="wrap">
+      <span class="kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>{zh ? `全部免费 · ${apps.length} 款应用 · ${stats.totalReleases} 个版本` : `100% Free · ${apps.length} Apps · ${stats.totalReleases} Releases`}</span>
+      </span>
+      <h1>{zh ? `${apps.length} 款免费原生 Mac 应用。` : `All ${apps.length} free native Mac apps.`}</h1>
+      <p class="lede">
+        {zh
+          ? '全部专为 Apple M 系列芯片编译，免费且无需注册账号，通过 Apple 公证并提供 SHA-256 校验与签名更新。'
+          : 'Built natively for Apple M-series silicon — completely free, no account needed, Apple notarized with SHA-256 checksums.'}
+      </p>
+    </div>
+  </header>
+
+  <section class="dir-main">
+    <div class="wrap">
+      <div class="dir-toolbar">
+        <div class="cat-tabs" role="tablist" aria-label={zh ? '按分类筛选' : 'Filter by category'}>
+          {categories.map((c, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={[{ on: i === 0 }]}
+              data-cat={c.id}
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="dir-search">
+          <input
+            type="search"
+            data-dir-search
+            placeholder={zh ? '搜索应用名称或用途…' : 'Search apps…'}
+            aria-label={zh ? '搜索应用' : 'Search apps'}
+            autocomplete="off"
+          />
+          <span class="mono dir-count" data-dir-count>{items.length}</span>
+        </div>
+      </div>
+
+      <div class="dir-grid" data-dir-grid>
+        {items.map(({ app, latest, count, hasCompare }) => {
+          const tagline = t(app.data.tagline, lang);
+          const summary = t(app.data.summary, lang);
+          const searchBlob = `${app.data.name} ${app.id} ${tagline} ${summary} ${app.data.tech.join(' ')}`.toLowerCase();
+          return (
+            <article class="app-row" data-app-card data-category={app.data.category} data-search={searchBlob}>
+              <div class="ar-top">
+                <a class="ar-head" href={href(lang, `/apps/${app.id}/`)}>
+                  <AppIcon app={app} size={56} />
+                  <div class="ar-title">
+                    <h2>{app.data.name}</h2>
+                    <p>{tagline}</p>
+                  </div>
+                </a>
+                <div class="ar-badges">
+                  <span class="mono ar-free">{zh ? '免费' : 'Free'}</span>
+                  {latest && <span class="mono ar-ver">v{latest.version}</span>}
+                </div>
+              </div>
+
+              <p class="ar-sum">{summary}</p>
+
+              {app.data.cardStats.length > 0 && (
+                <div class="ar-stats">
+                  {app.data.cardStats.slice(0, 3).map((s) => (
+                    <div>
+                      <b class="mono">{t(s.value, lang)}</b>
+                      <span>{t(s.label, lang)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div class="ar-foot">
+                <span class="mono ar-rels">
+                  <span data-app-dl={app.id}></span>
+                  {zh ? `${count} 个版本 · macOS ${app.data.minimumSystemVersion?.replace(/\.0$/, '') ?? '15'}+` : `${count} releases · macOS ${app.data.minimumSystemVersion?.replace(/\.0$/, '') ?? '15'}+`}
+                </span>
+                <div class="ar-acts">
+                  {latest?.download && (
+                    <a class="btn btn-acc btn-sm" href={downloadURL(app.id, latest.version)} rel="nofollow">
+                      {zh ? '免费下载 Mac 版' : 'Download Free'}
+                    </a>
+                  )}
+                  <a class="btn btn-ghost btn-sm" href={href(lang, `/apps/${app.id}/`)}>
+                    {zh ? '详情 →' : 'Details →'}
+                  </a>
+                  {hasCompare && (
+                    <a class="more ar-cmp" href={href(lang, `/apps/${app.id}/compare/`)}>
+                      {zh ? '对比替代' : 'Compare'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="dir-empty card" data-dir-empty hidden>
+        <p><b>{zh ? '没有找到匹配的应用' : 'No matching apps'}</b></p>
+        <p class="muted">{zh ? '试试切换分类或清空搜索关键词。' : 'Try switching category or clearing your search.'}</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-dir-reset>
+          {zh ? '显示全部应用' : 'Show all apps'}
+        </button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const zh = document.documentElement.lang.startsWith('zh');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat]'));
+  const input = document.querySelector<HTMLInputElement>('[data-dir-search]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-app-card]'));
+  const countEl = document.querySelector<HTMLElement>('[data-dir-count]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-dir-empty]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-dir-reset]');
+
+  let activeCat = 'all';
+  const filter = () => {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const catOk = activeCat === 'all' || card.dataset.category === activeCat;
+      const qOk = !q || (card.dataset.search ?? '').includes(q);
+      const vis = catOk && qOk;
+      card.hidden = !vis;
+      if (vis) shown++;
+    }
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  };
+
+  tabs.forEach((b) =>
+    b.addEventListener('click', () => {
+      activeCat = b.dataset.cat ?? 'all';
+      tabs.forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      filter();
+    }),
+  );
+  input?.addEventListener('input', filter);
+  resetBtn?.addEventListener('click', () => {
+    activeCat = 'all';
+    if (input) input.value = '';
+    tabs.forEach((x) => {
+      const on = x.dataset.cat === 'all';
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', String(on));
+    });
+    filter();
+  });
+
+  // Hydrate live download counts on directory cards
+  void fetch('/api/downloads', { credentials: 'omit' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!Array.isArray(data?.apps)) return;
+      document.querySelectorAll<HTMLElement>('[data-app-dl]').forEach((el) => {
+        const found = data.apps.find((a: { appId: string; total: number }) => a.appId === el.dataset.appDl);
+        const total = Number(found?.total) || 0;
+        if (total > 0) {
+          el.textContent = zh
+            ? `${total.toLocaleString('zh-CN')} 次下载 · `
+            : `${total.toLocaleString('en-US')} downloads · `;
+        }
+      });
+    })
+    .catch(() => {});
+</script>
+
+<style>
+  .dir-hero { padding: 64px 0 56px; border-bottom: 1px solid var(--dkline); }
+  .dir-hero h1 { font-size: clamp(38px, 5.8vw, 72px); margin: 16px 0 16px; }
+  .dir-main { padding: 52px 0 112px; }
+
+  .dir-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cat-tabs button {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 540;
+    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  }
+  .cat-tabs button:hover { color: var(--text); }
+  .cat-tabs button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .dir-search {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 320px;
+  }
+  .dir-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 42px 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+  }
+  .dir-search input:focus { outline: none; border-color: var(--accent); }
+  .dir-count {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .app-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .app-row:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .ar-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ar-head { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .ar-title { min-width: 0; }
+  .ar-title h2 { font-size: 20px; font-weight: 680; letter-spacing: -0.025em; line-height: 1.2; }
+  .ar-head:hover h2 { color: var(--accent); }
+  .ar-title p { font-size: 13.5px; color: var(--text-2); margin-top: 4px; }
+  .ar-badges { display: flex; gap: 6px; align-items: center; flex: none; }
+  .ar-free {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ar-ver {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .ar-sum {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.62;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ar-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .ar-stats b { display: block; font-size: 14.5px; color: var(--text); font-weight: 640; }
+  .ar-stats span { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+
+  .ar-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .ar-rels { font-size: 12px; color: var(--text-3); }
+  .ar-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ar-cmp { font-size: 13px; margin-left: 4px; }
+
+  .dir-empty { text-align: center; padding: 48px 24px; display: grid; gap: 10px; justify-items: center; }
+
+  @media (max-width: 900px) {
+    .dir-grid { grid-template-columns: 1fr; }
+    .dir-search { max-width: none; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .dir-hero { padding: 44px 0 40px; }
+    .app-row { padding: 22px; }
+    .ar-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>

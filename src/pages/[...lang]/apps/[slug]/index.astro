@@ -8,9 +8,10 @@ import AppReviews from '../../../../components/AppReviews.astro';
 import ThemeGallery from '../../../../components/ThemeGallery.astro';
 import Text from '../../../../components/Text.astro';
 import Checksum from '../../../../components/Checksum.astro';
-import PlatformBadges from '../../../../components/PlatformBadges.astro';
 import { getApps, getReleases, latestAppDownload, type App, type Release } from '../../../../lib/apps';
-import { href, langs, t, ui, type Lang } from '../../../../lib/i18n';
+import { fmtDate, href, langs, t, ui, type Lang } from '../../../../lib/i18n';
+import { getAppSeo, buildSoftwareJsonLd } from '../../../../lib/seo';
+import { COMPARISONS } from '../../../../lib/comparisons';
 
 export async function getStaticPaths() {
   const apps = await getApps();
@@ -30,21 +31,17 @@ export async function getStaticPaths() {
 const { lang, app, releases } = Astro.props as { lang: Lang; app: App; releases: Release[] };
 const u = ui[lang];
 const d = app.data;
+const zh = lang === 'zh';
 const base = href(lang, `/apps/${app.id}/`);
 const latest = latestAppDownload(app, releases);
-const previous = latest ? releases.slice(releases.indexOf(latest) + 1).find((r) => r.download) : undefined;
-// iPhone 版本尚未正式发布，公开站点暂不展示相关预告内容。
-const showIos = false;
+const firstRelease = releases[releases.length - 1];
+const recentReleases = releases.slice(0, 5);
+
 type Shot = (typeof d.gallery)[number];
 const shotOf = (s: Shot) => (lang === 'en' && s.en ? s.en : s.zh);
-// 深色版截图：英文页优先 enDark，没有时用 zhDark；都没有时该画面只有浅色
 const darkOf = (s: Shot) => (lang === 'en' && s.enDark ? s.enDark : s.zhDark);
 const hasDark = d.gallery.length > 0 && d.gallery.every((s) => darkOf(s));
-// 截图按真实大小的比例显示：最宽的窗口铺满画面区，较小的窗口（设置、菜单栏面板）相应缩小
-const widest = Math.max(...d.gallery.map((s) => shotOf(s).width), 1);
-const shotWidth = (s: Shot) => Math.max(45, Math.round((shotOf(s).width / widest) * 1000) / 10);
-const zh = lang === 'zh';
-// 只链接实际存在的文档页（src/content/apps/<id>/docs/*.yaml）
+
 const docIds = new Set((await getCollection('docs')).map((x) => x.id));
 const hasDoc = (key: string) => docIds.has(`${app.id}/${key}`);
 const docLinks = [
@@ -52,416 +49,601 @@ const docLinks = [
   { key: 'privacy', label: u.privacy },
   { key: 'license', label: u.license },
 ].filter((l) => hasDoc(l.key));
-// 分享预览图与“查看原图”链接需要独立生成的文件（只用 <Image> 引用的原图在构建时不会保留）
-const fulls = await Promise.all(d.gallery.map(async (s) => (await getImage({ src: shotOf(s), format: 'webp', quality: 90 })).src));
+
+const fulls = await Promise.all(
+  d.gallery.map(async (s) => (await getImage({ src: shotOf(s), format: 'webp', quality: 90 })).src),
+);
 const fullsDark = hasDark
   ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: darkOf(s)!, format: 'webp', quality: 90 })).src))
-  : [];
-const thumbs = d.gallery.length > 1
-  ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: shotOf(s), width: 220, format: 'webp', quality: 70 })).src))
-  : [];
-const thumbsDark = d.gallery.length > 1 && hasDark
-  ? await Promise.all(d.gallery.map(async (s) => (await getImage({ src: darkOf(s)!, width: 220, format: 'webp', quality: 70 })).src))
   : [];
 const showcaseFulls = d.showcase
   ? await Promise.all(d.showcase.items.map(async (x) => (await getImage({ src: x.image, format: 'webp', quality: 90 })).src))
   : [];
-const minSysLabel = d.minimumSystemVersion ? `macOS ${d.minimumSystemVersion.replace(/\.0$/, '')}+` : 'macOS';
-const ogImage = d.gallery[0] ? (await getImage({ src: shotOf(d.gallery[0]), width: 1200, format: 'png' })).src : undefined;
 
-const subnav = [
-  showIos && d.ios && { id: 'ios', label: zh ? 'iOS 版' : 'iPhone' },
-  d.protocols && { id: 'protocols', label: zh ? '协议' : 'Protocols' },
-  d.features && { id: 'features', label: zh ? '特性' : 'Features' },
-  d.benchmarks && { id: 'benchmarks', label: d.benchmarks.navLabel ? t(d.benchmarks.navLabel, lang) : zh ? '实测' : 'Benchmarks' },
-  d.faq && { id: 'faq', label: 'FAQ' },
-].filter(Boolean) as { id: string; label: string }[];
+const minSysLabel = d.minimumSystemVersion
+  ? `macOS ${d.minimumSystemVersion.replace(/\.0$/, '')}+`
+  : 'macOS';
+const ogImage = d.gallery[0]
+  ? (await getImage({ src: shotOf(d.gallery[0]), width: 1200, format: 'png' })).src
+  : undefined;
 
-const bands = [
-  d.experience && 'experience',
-  d.showcase && 'showcase',
-  d.protocols && 'protocols',
-  d.features && 'features',
-  d.benchmarks && 'benchmarks',
-  d.faq && 'faq',
-].filter(Boolean) as string[];
-const isAltBand = (key: string) => bands.indexOf(key) % 2 === 0;
-const finalAlt = bands.length % 2 === 0;
+const seo = getAppSeo(app.id, d.name, t(d.tagline, lang));
+const compareSpec = COMPARISONS[app.id];
+const origin = Astro.site?.origin ?? 'https://aethernative.com';
+const softwareJsonLd = buildSoftwareJsonLd({
+  name: d.name,
+  description: seo.description[lang],
+  url: `${origin}${base}`,
+  version: latest?.version,
+  minOs: d.minimumSystemVersion,
+  category: seo.category,
+  downloadUrl: latest?.download ? `${origin}${downloadURL(app.id, latest.version)}` : undefined,
+  image: ogImage ? `${origin}${ogImage}` : undefined,
+  lang,
+});
 
-const featClass = (i: number, total: number) => {
-  if (i === 0) return 'feat-wide';
-  const rem = total - 1;
-  if (rem % 2 === 1 && rem >= 3 && i >= total - 3) return 'feat-third';
-  return 'feat-half';
+// Big 3 numbers strip (strictly 3 columns matching concept v2)
+const bigNumbers = d.cardStats.length >= 3
+  ? d.cardStats.slice(0, 3).map((s) => ({ v: t(s.value, lang), l: t(s.label, lang) }))
+  : d.benchmarks?.stats.slice(0, 3).map((s) => ({ v: t(s.value, lang), l: t(s.label, lang) })) ?? [];
+
+// Build alternating storytelling chapters from real screenshots + real copy
+interface StoryChapter {
+  no: string;
+  title: string;
+  body: string;
+  shot: Shot;
+  full: string;
+  darkFull?: string;
+  narrow?: boolean;
+}
+
+const storyChapters: StoryChapter[] = [];
+if (app.id === 'aetherroute' && d.gallery.length >= 5) {
+  const routeStories = [
+    {
+      idx: 4,
+      narrow: true,
+      title: zh ? '菜单栏，就是控制台。' : 'Your menu bar is the console.',
+      body: zh
+        ? '连接状态、实时流量、当前节点和路由模式，点开菜单栏图标就能看到，也能直接切换，不用打开主窗口。'
+        : 'Connection status, live throughput, active node, and routing mode — inspect and switch straight from the menu bar without opening the main window.',
+    },
+    {
+      idx: 1,
+      narrow: false,
+      title: zh ? '节点，挑最快的那个。' : 'Pick the fastest node at a glance.',
+      body: zh
+        ? '策略组、延迟测试和筛选集中在一页。上千个节点导入也只需要一眨眼。'
+        : 'Policy groups, layered latency checks, and search in one clean view. Even thousands of nodes import in a blink.',
+    },
+    {
+      idx: 2,
+      narrow: false,
+      title: zh ? '订阅和用量，一页看清。' : 'Subscriptions and quota, crystal clear.',
+      body: zh
+        ? '每个配置的流量、到期时间和更新状态都写在卡片上，订阅地址加密保存在钥匙串。'
+        : 'Traffic usage, expiry dates, and sync health on every card — with subscription URLs encrypted in macOS Keychain.',
+    },
+    {
+      idx: 3,
+      narrow: false,
+      title: zh ? 'DNS 和隐私，默认就对。' : 'DNS and privacy, right by default.',
+      body: zh
+        ? '透明代理基于 Apple 官方网络扩展，不改路由表和系统 DNS，和公司 VPN 更不容易冲突。'
+        : 'Transparent Proxy runs on Apple’s official Network Extension without mutating routes or system DNS, coexisting cleanly with corporate VPNs.',
+    },
+  ];
+  routeStories.forEach((s, i) => {
+    const shot = d.gallery[s.idx];
+    if (!shot) return;
+    storyChapters.push({
+      no: String(i + 1).padStart(2, '0'),
+      title: s.title,
+      body: s.body,
+      shot,
+      full: fulls[s.idx],
+      darkFull: fullsDark[s.idx],
+      narrow: s.narrow,
+    });
+  });
+} else if (!d.themeGallery && d.gallery.length > 1) {
+  const narrativeSources = [
+    ...(d.experience?.cards.map((c) => ({ title: t(c.title, lang), body: t(c.body, lang) })) ?? []),
+    ...(d.features?.items.map((f) => ({ title: t(f.title, lang), body: t(f.body, lang) })) ?? []),
+  ];
+  d.gallery.slice(1, 5).forEach((shot, i) => {
+    const src = narrativeSources[i];
+    const imgMeta = shotOf(shot);
+    const isNarrow = imgMeta.height > imgMeta.width * 1.15;
+    storyChapters.push({
+      no: String(i + 1).padStart(2, '0'),
+      title: src?.title ?? t(shot.label, lang),
+      body: src?.body ?? t(shot.label, lang),
+      shot,
+      full: fulls[i + 1],
+      darkFull: fullsDark[i + 1],
+      narrow: isNarrow,
+    });
+  });
+}
+
+// Technical specification 6-grid (strictly matching concept v2)
+const techSpecs = [
+  {
+    k: zh ? '系统要求' : 'System requirements',
+    v: `${minSysLabel} · ${zh ? 'Apple M 系列芯片' : 'Apple M-series silicon'}`,
+  },
+  {
+    k: zh ? '技术栈' : 'Architecture',
+    v: d.tech.length > 0 ? d.tech.slice(0, 4).join(' · ') : 'Swift · SwiftUI · Native macOS',
+  },
+  {
+    k: zh ? '当前正式版' : 'Latest release',
+    v: latest ? `v${latest.version} (${fmtDate(latest.date, lang)})` : '—',
+  },
+  {
+    k: zh ? '安全与签名' : 'Signing & verification',
+    v: zh ? 'Apple 公证 · SHA-256 校验' : 'Apple Notarized · SHA-256 Verified',
+  },
+  {
+    k: zh ? '自动更新' : 'Updates',
+    v: d.sparklePublicKey
+      ? zh ? 'Sparkle Ed25519 签名在线更新' : 'Sparkle Ed25519 signed in-app updates'
+      : zh ? '签名校验的应用内更新' : 'Verified in-app updates',
+  },
+  {
+    k: zh ? '发版记录' : 'Release history',
+    v: firstRelease
+      ? zh
+        ? `${releases.length} 个版本 · 自 ${fmtDate(firstRelease.date, lang)}`
+        : `${releases.length} releases · since ${fmtDate(firstRelease.date, lang)}`
+      : `${releases.length}`,
+  },
+];
+
+const cleanReleaseSum = (raw: string) => {
+  const s = raw.trim();
+  if (!s || /^v?\d/.test(s) || s.startsWith(d.name)) {
+    return zh ? '查看完整版本说明与校验信息' : 'View full release notes & checksum';
+  }
+  return s;
 };
 ---
-<Base lang={lang} title={d.name} description={t(d.tagline, lang)} current="apps" image={ogImage}>
-  <div class="subnav">
+<Base
+  lang={lang}
+  rawTitle={seo.title[lang]}
+  description={seo.description[lang]}
+  current="apps"
+  image={ogImage}
+  jsonLd={softwareJsonLd}
+>
+  <!-- 1. DARK MONUMENTAL HERO -->
+  <header class:list={['band-dark', 'ap-hero', { 'no-stage': !d.themeGallery && d.gallery.length === 0 }]} id="top">
     <div class="wrap">
-      <a class="sn-name" href="#top"><AppIcon app={app} size={24} eager /><span>{d.name}</span></a>
-      <div class="sn-links">
-        <a href="#reviews">{zh ? '评分与评论' : 'Reviews'}</a>
-        {subnav.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
-        {releases.length > 0 && <a href={`${base}releases/`}>{u.releases}</a>}
-        <a href={`${base}issues/`}>{zh ? '已知问题' : 'Known issues'}</a>
-        {hasDoc('support') && <a href={`${base}support/`}>{u.help}</a>}
+      <div class="ap-top-row">
+        <a class="back" href={href(lang, '/apps/')}>← {zh ? '全部应用' : 'All apps'}</a>
+        {compareSpec && (
+          <a class="ap-cmp-pill" href={`${base}compare/`}>
+            {zh ? `对比 ${compareSpec.altAName} / ${compareSpec.altBName} →` : `vs ${compareSpec.altAName} & ${compareSpec.altBName} →`}
+          </a>
+        )}
       </div>
-      {latest?.download && <a class="btn btn-p btn-sm" href={downloadURL(app.id, latest.version)} rel="nofollow">{u.download(latest.version)}</a>}
-    </div>
-  </div>
 
-  <header class="hero" id="top">
-    <div class="wrap center">
-      <div class="hero-icon"><AppIcon app={app} size={104} eager /></div>
-      <p class="eyebrow"><Text v={d.hero.eyebrow} lang={lang} /></p>
-      <h1>{t(d.hero.title, lang).split('\n').map((line) => <span class="hero-title-line">{line}</span>)}</h1>
-      <p class="lead"><Text v={d.hero.lead} lang={lang} /></p>
-      <div class="cta">
-        {latest?.download && <a class="btn btn-p" href={downloadURL(app.id, latest.version)} rel="nofollow">{u.macDownload(latest.version)} ↓</a>}
-        {releases.length > 0 && <a class="btn btn-s" href={`${base}releases/`}>{u.allReleases} →</a>}
+      <div class="ap-title">
+        <AppIcon app={app} size={74} eager />
+        <h1>{d.name}</h1>
       </div>
-      <div class="hero-meta">
-        <p class="req muted"><Text v={d.hero.requirements} lang={lang} /></p>
-        <p class="hero-trust muted">
-          <span>{zh ? 'Apple M 系列芯片' : 'Apple M-Series'}</span>
-          <span>{minSysLabel}</span>
-          <span>{zh ? 'Apple 公证' : 'Apple Notarized'}</span>
-          {latest?.sha256 && <span>{zh ? 'SHA-256 校验' : 'SHA-256 Verified'}</span>}
-          <a class="more" href="#reviews">{zh ? '评分与评论 ↓' : 'Reviews & ratings ↓'}</a>
-        </p>
-      </div>
-      {d.notice && <p class="notice"><Text v={d.notice} lang={lang} /></p>}
-    </div>
 
-    <div class="wrap">
-      {d.themeGallery && <ThemeGallery gallery={d.themeGallery} name={d.name} lang={lang} />}
+      <p class="ap-lead">{seo.heroKeywords[lang]}</p>
+      <p class="ap-sub">{t(d.tagline, lang)}</p>
+
+      <div class="ap-meta">
+        {latest?.download && (
+          <a class="btn btn-acc" href={downloadURL(app.id, latest.version)} rel="nofollow">
+            {zh ? '免费下载 Mac 版' : 'Download for Mac — Free'}
+          </a>
+        )}
+        {releases.length > 0 && (
+          <a class="btn btn-ghost-dk" href={`${base}releases/`}>
+            {zh ? '版本记录' : 'Release notes'}
+          </a>
+        )}
+        <a
+          class="ap-proof mono"
+          href="#reviews"
+          data-app-proof={app.id}
+          data-lang={lang}
+          hidden
+        ></a>
+      </div>
+
+      <p class="ap-free-line">
+        <strong class="ap-free-tag">{zh ? '免费 · 无需注册账号' : 'Free · No account needed'}</strong>
+        <span class="mono ap-req">
+          {latest ? `v${latest.version} · ` : ''}{minSysLabel} · {zh ? 'Apple 芯片 · Apple 公证' : 'Apple silicon · Notarized'}
+        </span>
+        {d.ios && (
+          <a class="ap-ios-jump" href="#ios-waitlist">
+            {zh ? '· iPhone 版候补名单 ↓' : '· iPhone waitlist ↓'}
+          </a>
+        )}
+      </p>
+
+      {d.notice && (
+        <p class="ap-notice"><Text v={d.notice} lang={lang} /></p>
+      )}
+
+      {d.themeGallery && (
+        <div class="ap-stage-wrap">
+          <ThemeGallery gallery={d.themeGallery} name={d.name} lang={lang} />
+        </div>
+      )}
+
       {!d.themeGallery && d.gallery.length > 0 && (
-        <div class="stage" data-reveal data-has-dark={hasDark ? 'true' : undefined} data-stage-tone={d.galleryTone} data-look="light">
-          <div class="stage-top">
-            <div class="stage-head-meta">
-              <span class="eyebrow">{d.name} for Mac</span>
-              {d.gallery.length > 1 && <span class="stage-counter" data-stage-counter>1 / {d.gallery.length}</span>}
-            </div>
-            <div class="stage-tools">
-              {d.gallery.length > 1 && <button class="icon-btn" type="button" data-autoplay aria-pressed="true">{zh ? '暂停轮播' : 'Pause slideshow'}</button>}
-              {hasDark && (
-                <div class="seg look-seg" role="group" aria-label={u.look}>
-                  <span class="seg-pill" aria-hidden="true"></span>
-                  <button type="button" data-look-btn="light" aria-pressed="true">{u.lookLight}</button>
-                  <button type="button" data-look-btn="dark" aria-pressed="false">{u.lookDark}</button>
-                </div>
-              )}
-              <button class="icon-btn" type="button" data-stage-zoom>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-                <span>{zh ? '放大预览' : 'Zoom'}</span>
-              </button>
-              <a class="more" id="stage-full" href={fulls[0]} target="_blank" rel="noopener">{u.openFull}</a>
-            </div>
-          </div>
-          <div class="stage-shots">
-            {d.gallery.length > 1 && (
-              <>
-                <button class="stage-arrow stage-prev" type="button" data-stage-prev aria-label={zh ? '上一张截图' : 'Previous screenshot'}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <button class="stage-arrow stage-next" type="button" data-stage-next aria-label={zh ? '下一张截图' : 'Next screenshot'}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-              </>
-            )}
-            {d.gallery.map((s, i) => (
-              <figure data-shot={i} data-label={t(s.label, lang)} data-active={i === 0 ? 'true' : undefined} data-seen={i === 0 ? 'true' : undefined} style={`--w: ${shotWidth(s)}%`}>
-                <Image class="layer layer-light" src={shotOf(s)} alt={`${d.name} — ${t(s.label, lang)}`} widths={[480, 800, 1400, 2000]} quality={78} sizes="(max-width: 1120px) 100vw, 1072px" loading={i === 0 ? 'eager' : 'lazy'} data-full={fulls[i]} />
+        <div
+          class="ap-stage"
+          data-stage
+          data-has-dark={hasDark ? 'true' : undefined}
+          data-look="light"
+        >
+          {(d.gallery.length > 1 || hasDark) && (
+            <div class="ap-stage-bar">
+              <div class="ap-tabs" role="tablist" aria-label={u.screenshots}>
+                {d.gallery.map((s, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={[{ on: i === 0 }]}
+                    data-stage-tab={i}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                  >
+                    {t(s.label, lang)}
+                  </button>
+                ))}
+              </div>
+              <div class="ap-stage-tools">
                 {hasDark && (
-                  <Image class="layer layer-dark" src={darkOf(s)!} alt={`${d.name} — ${t(s.label, lang)} (${u.lookDark})`} widths={[480, 800, 1400, 2000]} quality={78} sizes="(max-width: 1120px) 100vw, 1072px" loading="lazy" data-full={fullsDark[i]} />
+                  <div class="ap-look" role="group" aria-label={u.look}>
+                    <button type="button" data-look-btn="light" aria-pressed="true">{u.lookLight}</button>
+                    <button type="button" data-look-btn="dark" aria-pressed="false">{u.lookDark}</button>
+                  </div>
+                )}
+                <button type="button" class="ap-zoom-btn" data-stage-zoom>
+                  {zh ? '放大查看' : 'Zoom'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div class="ap-shot">
+            {d.gallery.map((s, i) => (
+              <figure
+                class:list={['ap-fig', { on: i === 0 }]}
+                data-stage-fig={i}
+                data-label={t(s.label, lang)}
+                hidden={i !== 0}
+              >
+                <Image
+                  class="layer-light"
+                  src={shotOf(s)}
+                  alt={`${d.name} — ${t(s.label, lang)}`}
+                  widths={[640, 1200, 1800]}
+                  sizes="(max-width: 1200px) 100vw, 1120px"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  data-full={fulls[i]}
+                />
+                {hasDark && (
+                  <Image
+                    class="layer-dark"
+                    src={darkOf(s)!}
+                    alt={`${d.name} — ${t(s.label, lang)} (${u.lookDark})`}
+                    widths={[640, 1200, 1800]}
+                    sizes="(max-width: 1200px) 100vw, 1120px"
+                    loading="lazy"
+                    data-full={fullsDark[i]}
+                  />
                 )}
               </figure>
             ))}
           </div>
-          {d.gallery.length > 1 && (
-            <div class="stage-filmstrip" role="group" aria-label={u.screenshots}>
-              {d.gallery.map((s, i) => (
-                <button class="film-item" type="button" data-target={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-                  <span class="film-thumb">
-                    <img class="thumb-light" src={thumbs[i]} alt="" loading="lazy" decoding="async" />
-                    {hasDark && <img class="thumb-dark" src={thumbsDark[i]} alt="" loading="lazy" decoding="async" />}
-                  </span>
-                  <span class="film-label">{t(s.label, lang)}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      {latest && (
-        <div class:list={['release-line', { solo: d.gallery.length === 0 && !d.themeGallery }]}>
-          <div class="rl-info">
-            <PlatformBadges app={app} lang={lang} tech={false} />
-            <span class="rl-links">
-              <strong class="rl-ver">{d.name} {latest.version}</strong>
-              <span class="rl-dot" aria-hidden="true">·</span>
-              <a class="more" href={`${base}releases/${latest.version}/`}>{u.releaseNotes}</a>
-              {previous && (
-                <>
-                  <span class="rl-dot" aria-hidden="true">·</span>
-                  <a class="more" href={`${base}releases/${previous.version}/`}>{previous.version} {u.previous}</a>
-                </>
-              )}
-              <span class="rl-dot" aria-hidden="true">·</span>
-              <a class="more" href={`${base}issues/`}>{zh ? '已知问题' : 'Known issues'}</a>
-            </span>
-          </div>
-          {latest.sha256 && <div class="rl-sum"><span class="muted small">{u.sha}</span><Checksum value={latest.sha256} lang={lang} /></div>}
         </div>
       )}
     </div>
   </header>
 
-  {showIos && d.ios && (
-    <section data-reveal id="ios" class="ios">
-      <div class="wrap">
-        <div class="ios-hero card">
+  <!-- 2. THREE BIG MONOSPACE NUMBERS -->
+  {bigNumbers.length > 0 && (
+    <section class="nums-band">
+      <div class="wrap nums">
+        {bigNumbers.map((item) => (
           <div>
-            <div class="badges"><span class="badge soon">{d.name} for iOS · <Text v={d.ios.badge} lang={lang} /></span></div>
-            <h2><Text v={d.ios.title} lang={lang} /></h2>
-            <p class="lead"><Text v={d.ios.lead} lang={lang} /></p>
-            <div class="badges chips">{d.ios.chips.map((c) => <span class="badge gray">{c}</span>)}</div>
-            <p class="ios-status"><Text v={d.ios.status} lang={lang} /></p>
-            <p class="muted small"><Text v={d.ios.requirements} lang={lang} /></p>
-            {d.sync && <a class="more" href="#sync">{zh ? '了解多设备同步 ↓' : 'Explore multi-device sync ↓'}</a>}
+            <b class="mono">{item.v}</b>
+            <span>{item.l}</span>
           </div>
-          <div class="phone"><Image src={d.ios.image} alt={`${d.name} iPhone`} widths={[300, 600]} sizes="300px" /></div>
-        </div>
-        <p class="note"><Text v={d.ios.notice} lang={lang} /></p>
-        <div class="grid-3 ios-feats">
-          {d.ios.features.map((f) => (
-            <div class="card">
-              <div class="kicker">{f.kicker}</div>
-              <h3><Text v={f.title} lang={lang} /></h3>
-              <p><Text v={f.body} lang={lang} /></p>
-            </div>
-          ))}
-        </div>
-        <div class="sec-head shots-head">
-          <div><div class="eyebrow">A closer look</div><h2><Text v={d.ios.shotsTitle} lang={lang} /></h2></div>
-          <p class="muted small"><Text v={d.ios.shotsNote} lang={lang} /></p>
-        </div>
-        <div class="phones">
-          {d.ios.shots.map((s) => (
-            <figure>
-              <div class="phone"><Image src={s.image} alt={t(s.title, lang)} widths={[300, 600]} sizes="(max-width: 640px) 70vw, 300px" /></div>
-              <figcaption><b><Text v={s.title} lang={lang} /></b><Text v={s.caption} lang={lang} /></figcaption>
-            </figure>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
   )}
 
-  {showIos && d.sync && (
-    <section data-reveal id="sync" class="sync">
-      <div class="wrap">
-        <div class="center">
-          <div class="eyebrow"><Text v={d.sync.eyebrow} lang={lang} /></div>
-          <h2 class="mt"><Text v={d.sync.title} lang={lang} /></h2>
+  <!-- 2B. FEATURED REAL USER QUOTE (hydrated from live approved community comments; hidden if none qualifies) -->
+  <section class="feat-rev-band" data-featured-review={app.id} data-lang={lang} hidden>
+    <div class="wrap feat-rev">
+      <span class="feat-rev-mark" aria-hidden="true">“</span>
+      <blockquote class="feat-rev-body" data-fr-body></blockquote>
+      <div class="feat-rev-meta">
+        <span class="mono" data-fr-author></span>
+        <a class="feat-rev-link" href="#reviews">{zh ? '查看全部用户评价 →' : 'Read all reviews →'}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ALTERNATING STORYTELLING CHAPTERS -->
+  {storyChapters.map((ch, idx) => (
+    <section class:list={['chap', { flip: idx % 2 === 1 }]}>
+      <div class="wrap chap-grid">
+        <div class="chap-copy">
+          <div class="no mono">{ch.no}</div>
+          <h3>{ch.title}</h3>
+          <p>{ch.body}</p>
         </div>
-        <Image class="sync-art" src={d.sync.image} alt={t(d.sync.imageAlt, lang)} />
-        <p class="lead center-block"><Text v={d.sync.lead} lang={lang} /></p>
-        <div class="grid-3 mt-lg">
-          {d.sync.points.map((p) => (
-            <div class="card flat"><h3 class="h4"><Text v={p.title} lang={lang} /></h3><p><Text v={p.body} lang={lang} /></p></div>
-          ))}
-        </div>
-        <p class="note"><Text v={d.sync.note} lang={lang} /></p>
+        <button
+          type="button"
+          class:list={['chap-img', { narrow: ch.narrow }]}
+          data-chapter-zoom
+          data-full={ch.full}
+          data-dark-full={ch.darkFull}
+          data-title={`${d.name} · ${ch.title}`}
+          aria-label={`${ch.title} — ${zh ? '点击放大' : 'Zoom'}`}
+        >
+          <Image
+            src={shotOf(ch.shot)}
+            alt={`${d.name} — ${ch.title}`}
+            widths={[540, 1080]}
+            sizes={ch.narrow ? '360px' : '(max-width: 900px) 100vw, 60vw'}
+            loading="lazy"
+          />
+        </button>
       </div>
     </section>
-  )}
+  ))}
 
-  {d.experience && (
-    <section data-reveal class:list={['band', 'experience', { 'band-alt': isAltBand('experience') }]}>
+  <!-- 4. SHOWCASE PANELS (when app has dedicated menubar/companion showcase) -->
+  {d.showcase && d.showcase.items.length > 0 && (
+    <section class="band-soft sc-sec" id="showcase">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><Text v={d.experience.eyebrow} lang={lang} /></div>
-            <h2><Text v={d.experience.title} lang={lang} /></h2>
+            <span class="kicker"><Text v={d.showcase.eyebrow} lang={lang} /></span>
+            <h2><Text v={d.showcase.title} lang={lang} /></h2>
+            {d.showcase.lead && <p class="lede"><Text v={d.showcase.lead} lang={lang} /></p>}
+          </div>
+        </div>
+        <div class="sc-grid">
+          {d.showcase.items.map((x, idx) => (
+            <figure
+              class="sc-card"
+              data-showcase-item={idx}
+              data-full={showcaseFulls[idx]}
+              data-title={t(x.title, lang)}
+              data-caption={t(x.caption, lang)}
+            >
+              <button type="button" class="sc-trigger" aria-label={`${t(x.title, lang)} — ${zh ? '点击放大' : 'Zoom'}`}>
+                <Image src={x.image} alt={t(x.title, lang)} width={Math.min(640, Math.round(x.image.width / 2))} densities={[1, 2]} loading="lazy" />
+              </button>
+              <figcaption>
+                <b><Text v={x.title} lang={lang} /></b>
+                <span><Text v={x.caption} lang={lang} /></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        {d.showcase.note && <p class="muted small sc-note"><Text v={d.showcase.note} lang={lang} /></p>}
+      </div>
+    </section>
+  )}
+
+  <!-- 5. CORE CAPABILITIES -->
+  {d.features && d.features.items.length > 0 && (
+    <section class="feat-sec" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker"><Text v={d.features.eyebrow} lang={lang} /></span>
+            <h2><Text v={d.features.title} lang={lang} /></h2>
+            <p class="lede"><Text v={d.features.lead} lang={lang} /></p>
+          </div>
+        </div>
+
+        <div class="feat-grid">
+          {d.features.items.map((f, idx) => (
+            <article class="feat-item">
+              <div class="feat-k mono">{String(idx + 1).padStart(2, '0')} · <Text v={f.kicker} lang={lang} /></div>
+              <h3><Text v={f.title} lang={lang} /></h3>
+              <p><Text v={f.body} lang={lang} /></p>
+              {f.details.length > 0 && (
+                <details class="fold feat-fold">
+                  <summary>{u.explore}</summary>
+                  <ul class="fold-body">
+                    {f.details.map((x) => <li><Text v={x} lang={lang} /></li>)}
+                  </ul>
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 6. PROTOCOLS (AetherRoute) -->
+  {d.protocols && (
+    <section class="band-soft proto-sec" id="protocols">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker"><Text v={d.protocols.eyebrow} lang={lang} /></span>
+            <h2><Text v={d.protocols.title} lang={lang} /></h2>
+            <p class="lede"><Text v={d.protocols.lead} lang={lang} /></p>
           </div>
         </div>
         <div class="grid-3">
-          {d.experience.cards.map((c, i) => (
-            <div class="card exp-card">
-              <span class="exp-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3><Text v={c.title} lang={lang} /></h3>
-              <p class="mt-sm"><Text v={c.body} lang={lang} /></p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {d.showcase && (
-    <section data-reveal id="showcase" class:list={['band', 'showcase', { 'band-alt': isAltBand('showcase') }]}>
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow"><Text v={d.showcase.eyebrow} lang={lang} /></div>
-            <h2><Text v={d.showcase.title} lang={lang} /></h2>
-            {d.showcase.lead && <p class="lead"><Text v={d.showcase.lead} lang={lang} /></p>}
-          </div>
-        </div>
-        <div class:list={['sc-grid', { 'sc-even': d.showcase.items.length === 4 || d.showcase.items.length === 2 }]}>
-          {d.showcase.items.map((x, idx) => (
-            <figure class="card sc-card" data-showcase-item={idx} data-full={showcaseFulls[idx]} data-title={t(x.title, lang)} data-caption={t(x.caption, lang)}>
-              <button class="sc-img sc-trigger" type="button" aria-label={`${t(x.title, lang)} — ${zh ? '点击放大' : 'Zoom'}`}>
-                <Image src={x.image} alt={t(x.title, lang)} width={Math.round(x.image.width / 2)} densities={[1, 2]} />
-                <span class="sc-zoom" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-                </span>
-              </button>
-              <figcaption><b><Text v={x.title} lang={lang} /></b><span><Text v={x.caption} lang={lang} /></span></figcaption>
-            </figure>
-          ))}
-        </div>
-        {d.showcase.note && <p class="muted small mt-lg"><Text v={d.showcase.note} lang={lang} /></p>}
-      </div>
-    </section>
-  )}
-
-  {d.protocols && (
-    <section data-reveal id="protocols" class:list={['band', { 'band-alt': isAltBand('protocols') }]}>
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow"><Text v={d.protocols.eyebrow} lang={lang} /></div>
-            <h2><Text v={d.protocols.title} lang={lang} /></h2>
-            <p class="lead"><Text v={d.protocols.lead} lang={lang} /></p>
-          </div>
-        </div>
-        <div class="grid-3 protos">
           {d.protocols.items.map((p) => (
-            <details class="card proto">
+            <details class="card proto-card">
               <summary>
-                <span class="proto-head">
+                <span class="proto-name">
                   <b>{p.name}</b>
-                  <span class="proto-tag">{p.tag}</span>
+                  <small class="mono">{p.tag}</small>
                 </span>
-                <span class="proto-plus" aria-hidden="true"></span>
+                <span class="proto-plus" aria-hidden="true">+</span>
               </summary>
               <p><Text v={p.body} lang={lang} /></p>
-              <div class="badges">{p.chips.map((c) => <span class="badge gray">{c}</span>)}</div>
+              <div class="badges proto-chips">
+                {p.chips.map((c) => <span class="badge gray">{c}</span>)}
+              </div>
             </details>
           ))}
         </div>
-        {d.protocols.tools.length > 0 && (
-          <div class="grid-3 mt-lg">
-            {d.protocols.tools.map((x) => (
-              <div class="card tool-card">
-                <h3 class="h4"><Text v={x.title} lang={lang} /></h3>
-                <p><Text v={x.body} lang={lang} /></p>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   )}
 
-  {d.features && (
-    <section data-reveal id="features" class:list={['band', { 'band-alt': isAltBand('features') }]}>
+  <!-- 7. BENCHMARKS -->
+  {d.benchmarks && (
+    <section class="bench-sec" id="benchmarks">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow"><Text v={d.features.eyebrow} lang={lang} /></div>
-            <h2><Text v={d.features.title} lang={lang} /></h2>
-            <p class="lead"><Text v={d.features.lead} lang={lang} /></p>
+            <span class="kicker"><Text v={d.benchmarks.eyebrow} lang={lang} /></span>
+            <h2><Text v={d.benchmarks.title} lang={lang} /></h2>
+            <p class="lede"><Text v={d.benchmarks.lead} lang={lang} /></p>
           </div>
         </div>
-        <div class="feats">
-          {d.features.items.map((f, i) => (
-            <div class:list={['card', 'feat-card', featClass(i, d.features!.items.length)]}>
-              <div class="kicker"><Text v={f.kicker} lang={lang} /></div>
-              <h3><Text v={f.title} lang={lang} /></h3>
-              <p class="mt-sm"><Text v={f.body} lang={lang} /></p>
-              {f.details.length > 0 && (
-                <details class="fold">
-                  <summary>{u.explore}</summary>
-                  <ul class="fold-body">{f.details.map((x) => <li><Text v={x} lang={lang} /></li>)}</ul>
-                </details>
-              )}
+
+        <div class="bench-cards">
+          {d.benchmarks.stats.map((s) => (
+            <div class="bench-card">
+              <b class="mono"><Text v={s.value} lang={lang} /></b>
+              <span class="bench-label"><Text v={s.label} lang={lang} /></span>
+              <p><Text v={s.note} lang={lang} /></p>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  )}
 
-  {d.benchmarks && (
-    <section data-reveal id="benchmarks" class:list={['band', { 'band-alt': isAltBand('benchmarks') }]}>
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow"><Text v={d.benchmarks.eyebrow} lang={lang} /></div>
-            <h2><Text v={d.benchmarks.title} lang={lang} /></h2>
-            <p class="lead"><Text v={d.benchmarks.lead} lang={lang} /></p>
-          </div>
-        </div>
-        {!d.benchmarks.table?.expanded && (
-          <div class={d.benchmarks.stats.length === 3 ? 'grid-3' : 'grid-4'}>
-            {d.benchmarks.stats.map((s) => (
-              <div class="card bench">
-                <strong><Text v={s.value} lang={lang} /></strong>
-                <span><Text v={s.label} lang={lang} /></span>
-                <p><Text v={s.note} lang={lang} /></p>
-              </div>
-            ))}
-          </div>
-        )}
         {d.benchmarks.table && (
-          <details class="fold compare" open={d.benchmarks.table.expanded}>
+          <details class="fold bench-compare" open={d.benchmarks.table.expanded}>
             <summary>{d.benchmarks.table.title ? t(d.benchmarks.table.title, lang) : u.compare}</summary>
             <div class="fold-body">
               <div class="table-wrap">
-                <table>
+                <table class="cmp-table">
                   <thead>
-                    <tr>{d.benchmarks.table.columns.map((c) => <th scope="col"><Text v={c} lang={lang} /></th>)}</tr>
+                    <tr>
+                      {d.benchmarks.table.columns.map((c) => <th scope="col"><Text v={c} lang={lang} /></th>)}
+                    </tr>
                   </thead>
                   <tbody>
                     {d.benchmarks.table.rows.map((r) => (
                       <tr>
                         <th scope="row"><Text v={r.metric} lang={lang} /></th>
-                        {r.cells.map((c) => <td><b><Text v={c.value} lang={lang} /></b><span><Text v={c.note} lang={lang} /></span></td>)}
+                        {r.cells.map((c) => (
+                          <td>
+                            <b><Text v={c.value} lang={lang} /></b>
+                            <span><Text v={c.note} lang={lang} /></span>
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              {d.benchmarks.footnote && <p class="muted small mt-sm bench-footnote"><Text v={d.benchmarks.footnote} lang={lang} /></p>}
+              {d.benchmarks.footnote && <p class="muted small bench-fn"><Text v={d.benchmarks.footnote} lang={lang} /></p>}
             </div>
           </details>
-        )}
-        {d.benchmarks.table?.expanded && (
-          <div class:list={[d.benchmarks.stats.length === 3 ? 'grid-3' : 'grid-4', 'comparison-stats']}>
-            {d.benchmarks.stats.map((s) => (
-              <div class="card bench">
-                <strong><Text v={s.value} lang={lang} /></strong>
-                <span><Text v={s.label} lang={lang} /></span>
-                <p><Text v={s.note} lang={lang} /></p>
-              </div>
-            ))}
-          </div>
         )}
       </div>
     </section>
   )}
 
-  {d.faq && (
-    <section data-reveal id="faq" class:list={['band', { 'band-alt': isAltBand('faq') }]}>
-      <div class="wrap faq">
+  <!-- 8. TECHNICAL SPECIFICATIONS (6-CELL HAIRLINE GRID) -->
+  <section class="band-soft spec" id="specs">
+    <div class="wrap">
+      <h2>{zh ? '技术规格' : 'Technical specifications'}</h2>
+      <div class="spec-grid">
+        {techSpecs.map((item) => (
+          <div>
+            <small>{item.k}</small>
+            <b>{item.v}</b>
+          </div>
+        ))}
+      </div>
+      {latest?.sha256 && (
+        <div class="spec-sha">
+          <span class="mono small muted">{u.sha} · v{latest.version}</span>
+          <Checksum value={latest.sha256} lang={lang} />
+        </div>
+      )}
+      {compareSpec && (
+        <div class="spec-cmp">
+          <a class="btn btn-ghost btn-sm" href={`${base}compare/`}>
+            {zh
+              ? `对比 ${compareSpec.altAName} / ${compareSpec.altBName} 与迁移指南 →`
+              : `Compare vs ${compareSpec.altAName} & ${compareSpec.altBName} →`}
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 9. RECENT RELEASES RAIL -->
+  {recentReleases.length > 0 && (
+    <section class="rail" id="releases">
+      <div class="wrap">
+        <div class="rail-head">
+          <h2>{zh ? '最近的版本' : 'Recent releases'}</h2>
+          <span class="mono rail-meta">
+            {firstRelease
+              ? zh
+                ? `${releases.length} 个版本 · 自 ${fmtDate(firstRelease.date, lang)}`
+                : `${releases.length} releases · since ${fmtDate(firstRelease.date, lang)}`
+              : `${releases.length}`}
+          </span>
+        </div>
+
+        <div class="rail-list">
+          {recentReleases.map((r) => (
+            <a class="rail-item" href={`${base}releases/${r.version}/`}>
+              <span class="v mono">{r.version}</span>
+              <span class="d mono">{fmtDate(r.date, lang)}</span>
+              <p>{cleanReleaseSum(t(r.summary, lang))}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="rail-foot">
+          <a class="btn btn-ghost btn-sm" href={`${base}releases/`}>
+            {zh ? `全部 ${releases.length} 个版本记录 →` : `All ${releases.length} releases →`}
+          </a>
+          <a class="btn btn-ghost btn-sm" href={`${base}issues/`}>
+            {zh ? '已知问题与修复进度 →' : 'Known issues →'}
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 10. FAQ -->
+  {d.faq && d.faq.items.length > 0 && (
+    <section class="band-soft faq-sec" id="faq">
+      <div class="wrap faq-grid">
         <div class="faq-intro">
-          <div class="eyebrow"><Text v={d.faq.eyebrow} lang={lang} /></div>
-          <h2 class="mt"><Text v={d.faq.title} lang={lang} /></h2>
-          <p class="lead mt"><Text v={d.faq.lead} lang={lang} /></p>
-          {d.repo && <a class="btn btn-s mt-lg" href={d.repo} rel="noopener">{zh ? '在 GitHub 了解项目 ↗' : 'Explore on GitHub ↗'}</a>}
+          <span class="kicker"><Text v={d.faq.eyebrow} lang={lang} /></span>
+          <h2><Text v={d.faq.title} lang={lang} /></h2>
+          <p class="lede"><Text v={d.faq.lead} lang={lang} /></p>
+          {d.repo && (
+            <a class="btn btn-ghost btn-sm faq-repo" href={d.repo} target="_blank" rel="noopener noreferrer">
+              {zh ? '在 GitHub 查看项目 ↗' : 'View on GitHub ↗'}
+            </a>
+          )}
         </div>
         <div class="faq-list">
           {d.faq.items.map((f) => (
@@ -475,1184 +657,1013 @@ const featClass = (i: number, total: number) => {
     </section>
   )}
 
-  {d.cta && (
-    <section data-reveal class:list={['final', { 'band-alt': finalAlt }]}>
-      <div class="wrap">
-        <div class="final-card center">
-          <div class="final-icon"><AppIcon app={app} size={80} /></div>
-          <p class="eyebrow">{d.name} for Mac</p>
-          <h2 class="mt"><Text v={d.cta.title} lang={lang} /></h2>
-          <div class="cta">
-            {latest?.download && <a class="btn btn-p" href={downloadURL(app.id, latest.version)} rel="nofollow">{u.macDownload(latest.version)} ↓</a>}
-            {releases.length > 0 && <a class="btn btn-s" href={`${base}releases/`}>{u.allReleases} →</a>}
+  <!-- 10B. IPHONE COMPANION WAITLIST (when app has iOS companion preview, e.g. AetherRoute) -->
+  {d.ios && (
+    <section class="ios-band" id="ios-waitlist">
+      <div class="wrap ios-grid">
+        <div class="ios-copy">
+          <span class="kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{t(d.ios.badge, lang)} · iPhone</span>
+          </span>
+          <h2><Text v={d.ios.title} lang={lang} /></h2>
+          <p class="lede ios-lead">{t(d.ios.lead, lang)}</p>
+          <div class="ios-chips">
+            {d.ios.chips.map((chip) => <span class="mono ios-chip">{chip}</span>)}
           </div>
-          <p class="req muted"><Text v={d.cta.note} lang={lang} /></p>
-          <nav class="doc-links" aria-label={d.name}>
-            {releases.length > 0 && <a href={`${base}releases/`}>{u.releases}</a>}
-            <a href={`${base}issues/`}>{zh ? '已知问题' : 'Known issues'}</a>
-            {docLinks.map((l) => <a href={`${base}${l.key}/`}>{l.label}</a>)}
-            <a href={`${href(lang, '/feedback/')}?app=${app.id}`}>{u.feedback.nav}</a>
-            {d.repo && <a href={d.repo} rel="noopener">GitHub ↗</a>}
-          </nav>
+
+          <form
+            class="ios-form"
+            data-ios-waitlist
+            data-product={`${app.id}-ios`}
+            data-lang={lang}
+            novalidate
+          >
+            <label class="sr-only" for="ios-wl-email">
+              {zh ? '留邮箱接收 iPhone 版上线通知' : 'Email for iPhone launch notification'}
+            </label>
+            <input
+              id="ios-wl-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder={zh ? '输入邮箱，iPhone 版开放测试/上架时通知你…' : 'Enter email for iPhone launch notice…'}
+              data-ios-email
+            />
+            <button type="submit" class="btn btn-acc" data-ios-submit>
+              {zh ? '加入 iPhone 候补名单' : 'Join iPhone waitlist'}
+            </button>
+          </form>
+          <p class="ios-msg" data-ios-msg role="status" aria-live="polite" hidden></p>
+          <p class="ios-note mono">
+            {zh ? '仅在开放公开测试或正式上架时发一封邮件，绝不发推广邮件。' : 'One launch email only when public beta or App Store ships. Zero spam.'}
+          </p>
+        </div>
+
+        <div class="ios-visual">
+          <div class="ios-frame">
+            <Image
+              src={d.ios.image}
+              alt={`${d.name} for iPhone`}
+              widths={[320, 640]}
+              sizes="(max-width: 900px) 260px, 300px"
+              loading="lazy"
+            />
+          </div>
+          {d.ios.requirements && (
+            <p class="ios-req"><Text v={d.ios.requirements} lang={lang} /></p>
+          )}
         </div>
       </div>
     </section>
   )}
+
+  <!-- 11. REVIEWS -->
   <AppReviews appId={app.id} lang={lang} />
+
+  <!-- 12. DARK CLOSING CTA -->
+  <section class="band-dark ap-cta">
+    <div class="wrap center">
+      <div class="ap-cta-icon"><AppIcon app={app} size={88} /></div>
+      <h2>{d.cta ? t(d.cta.title, lang) : t(d.tagline, lang)}</h2>
+      {d.cta?.note && <p class="lede ap-cta-note"><Text v={d.cta.note} lang={lang} /></p>}
+      <div class="cta">
+        {latest?.download && (
+          <a class="btn btn-acc" href={downloadURL(app.id, latest.version)} rel="nofollow">
+            {zh ? `免费下载 ${d.name}` : `Download ${d.name} — Free`}
+          </a>
+        )}
+        <a class="btn btn-ghost-dk" href={href(lang, '/#hub')}>
+          {zh ? '了解 Aether Hub' : 'Explore Aether Hub'}
+        </a>
+      </div>
+      <p class="mono ap-cta-free">
+        {zh
+          ? `免费 · 无需注册账号 · ${latest ? `v${latest.version} · ` : ''}${minSysLabel} · Apple 公证`
+          : `Free · No account needed · ${latest ? `v${latest.version} · ` : ''}${minSysLabel} · Notarized`}
+      </p>
+      <nav class="doc-links" aria-label={d.name}>
+        {releases.length > 0 && <a href={`${base}releases/`}>{u.releases}</a>}
+        {compareSpec && (
+          <a href={`${base}compare/`}>
+            {zh ? `对比 ${compareSpec.altAName}` : `vs ${compareSpec.altAName}`}
+          </a>
+        )}
+        <a href={`${base}issues/`}>{zh ? '已知问题' : 'Known issues'}</a>
+        {docLinks.map((l) => <a href={`${base}${l.key}/`}>{l.label}</a>)}
+        <a href={`${href(lang, '/feedback/')}?app=${app.id}`}>{u.feedback.nav}</a>
+        {d.repo && <a href={d.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+      </nav>
+    </div>
+  </section>
+
+  <!-- 13. FLOATING STICKY DOWNLOAD PILL -->
+  {latest?.download && (
+    <div class="sticky-dl" data-sticky-dl aria-label={zh ? '快速下载' : 'Quick download'}>
+      <AppIcon app={app} size={28} />
+      <b>{d.name}</b>
+      <span class="mono">v{latest.version} · {minSysLabel}</span>
+      <a class="btn btn-acc btn-sm" href={downloadURL(app.id, latest.version)} rel="nofollow">
+        {zh ? '免费下载' : 'Free Download'}
+      </a>
+    </div>
+  )}
 </Base>
 
 <script>
-  // ---------- 图集：画面切换、浅色/深色、自动轮播 ----------
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const stage = document.querySelector<HTMLElement>('.stage');
-  const full = document.getElementById('stage-full') as HTMLAnchorElement | null;
-  const figures = Array.from(document.querySelectorAll<HTMLElement>('.stage-shots figure'));
-  const tabs = document.querySelector<HTMLElement>('.stage-filmstrip');
-  const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.stage-filmstrip button'));
-  const lookButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look-btn]'));
-  const counterEl = document.querySelector<HTMLElement>('[data-stage-counter]');
-  const prevStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-prev]');
-  const nextStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-next]');
-  const zoomStageBtn = document.querySelector<HTMLButtonElement>('[data-stage-zoom]');
-  let current = 0;
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (stage) {
+    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
+    const figs = Array.from(stage.querySelectorAll<HTMLElement>('[data-stage-fig]'));
+    const lookBtns = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-look-btn]'));
+    const zoomBtn = stage.querySelector<HTMLButtonElement>('[data-stage-zoom]');
+    let idx = 0;
 
-  // 分段控件的滑块：移动到被按下的按钮下方
-  const placePill = (group: Element | null, btn: HTMLElement | undefined) => {
-    const pill = group?.querySelector<HTMLElement>('.seg-pill');
-    if (!pill || !btn) return;
-    pill.style.width = `${btn.offsetWidth}px`;
-    pill.style.transform = `translateX(${btn.offsetLeft}px)`;
-    pill.style.height = `${btn.offsetHeight}px`;
-    pill.style.top = `${btn.offsetTop}px`;
-  };
-  const syncFull = () => {
-    if (!full || !stage) return;
-    const look = stage.dataset.look === 'dark' ? '.layer-dark' : '.layer-light';
-    const img = figures[current]?.querySelector<HTMLImageElement>(look) ?? figures[current]?.querySelector('img');
-    if (img?.dataset.full) full.href = img.dataset.full;
-  };
+    const showTab = (next: number) => {
+      if (!figs[next]) return;
+      idx = next;
+      tabs.forEach((b, k) => {
+        const on = k === next;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      figs.forEach((f, k) => {
+        const on = k === next;
+        f.hidden = !on;
+        f.classList.toggle('on', on);
+      });
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => showTab(Number(b.dataset.stageTab))));
 
-  const show = (i: number) => {
-    if (i === current || !figures[i]) return;
-    figures[i].dataset.seen = 'true';
-    // 先让新画面以透明状态参与布局（强制一次样式计算），再切到可见，保证淡入过渡生效
-    void figures[i].offsetWidth;
-    figures.forEach((f, k) => (k === i ? (f.dataset.active = 'true') : delete f.dataset.active));
-    current = i;
-    tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    if (counterEl) counterEl.textContent = `${i + 1} / ${figures.length}`;
-    syncFull();
-    // 只横向滚动胶片条让当前项居中；不用 scrollIntoView，以免自动轮播时把整页拽走
-    const btn = tabButtons[i];
-    if (tabs && btn && tabs.scrollWidth > tabs.clientWidth) {
-      tabs.scrollTo({ left: btn.offsetLeft - (tabs.clientWidth - btn.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
-    }
-  };
-
-  // 浅色/深色：默认跟随网站外观；在图集里手动选过后以手动为准，直到网站外观再次变化
-  let manualLook: string | null = null;
-  const setLook = (look: string) => {
-    if (!stage || !stage.dataset.hasDark) return;
-    if (look === 'dark') stage.dataset.darkLoaded = 'true';
-    stage.dataset.look = look;
-    lookButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lookBtn === look)));
-    placePill(lookButtons[0]?.parentElement ?? null, lookButtons.find((b) => b.dataset.lookBtn === look));
-    syncFull();
-  };
-  lookButtons.forEach((b) =>
-    b.addEventListener('click', () => {
-      manualLook = b.dataset.lookBtn ?? 'light';
-      setLook(manualLook);
-      stopAutoplay();
-    }),
-  );
-  new MutationObserver(() => {
-    manualLook = null;
+    const setLook = (look: 'light' | 'dark') => {
+      if (stage.dataset.hasDark !== 'true') return;
+      stage.dataset.look = look;
+      lookBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lookBtn === look)));
+    };
+    lookBtns.forEach((b) =>
+      b.addEventListener('click', () => setLook((b.dataset.lookBtn as 'light' | 'dark') ?? 'light')),
+    );
     setLook(root.dataset.theme === 'dark' ? 'dark' : 'light');
-  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  setLook(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
-  // 自动轮播：进入视口后每 6 秒换一个画面；悬停、聚焦或任何点击后停止
-  const interval = 6000;
-  let timer = 0;
-  let stopped = reduce.matches || figures.length < 2;
-  let inView = false;
-  let hovered = false;
-  const autoplayButton = document.querySelector<HTMLButtonElement>('[data-autoplay]');
-  const syncAutoplay = () => {
-    stage?.classList.toggle('autoplay-off', stopped);
-    if (!autoplayButton) return;
-    autoplayButton.setAttribute('aria-pressed', String(!stopped));
-    autoplayButton.textContent = root.lang.startsWith('zh')
-      ? stopped ? '播放轮播' : '暂停轮播'
-      : stopped ? 'Play slideshow' : 'Pause slideshow';
-  };
-  const progress = document.querySelector<HTMLElement>('.seg-progress');
-  const restartProgress = () => {
-    if (!progress) return;
-    progress.style.animation = 'none';
-    void progress.offsetWidth;
-    progress.style.animation = `seg-progress ${interval}ms linear forwards`;
-  };
-  const tick = () => {
-    show((current + 1) % figures.length);
-    restartProgress();
-  };
-  const startAutoplay = (explicit = false) => {
-    if (stopped || timer || !inView || document.hidden || (!explicit && (hovered || stage?.contains(document.activeElement)))) return;
-    restartProgress();
-    timer = window.setInterval(tick, interval);
-  };
-  const pauseAutoplay = () => {
-    window.clearInterval(timer);
-    timer = 0;
-    if (progress) progress.style.animation = 'none';
-  };
-  function stopAutoplay() {
-    stopped = true;
-    pauseAutoplay();
-    syncAutoplay();
-  }
-  syncAutoplay();
-  autoplayButton?.addEventListener('click', () => {
-    stopped = !stopped;
-    syncAutoplay();
-    if (stopped) pauseAutoplay(); else startAutoplay(true);
-  });
-  document.addEventListener('visibilitychange', () => document.hidden ? pauseAutoplay() : startAutoplay());
-  reduce.addEventListener('change', () => { if (reduce.matches) stopAutoplay(); });
-  tabButtons.forEach((b) =>
-    b.addEventListener('click', () => {
-      stopAutoplay();
-      show(Number(b.dataset.target));
-    }),
-  );
-  stage?.addEventListener('pointerenter', () => { hovered = true; pauseAutoplay(); });
-  stage?.addEventListener('pointerleave', () => { hovered = false; startAutoplay(); });
-  stage?.addEventListener('focusin', pauseAutoplay);
-  stage?.addEventListener('focusout', () => requestAnimationFrame(() => startAutoplay()));
-  tabs?.addEventListener('keydown', (e) => {
-    const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!k) return;
-    e.preventDefault();
-    stopAutoplay();
-    const next = (current + k + figures.length) % figures.length;
-    show(next);
-    tabButtons[next]?.focus();
-  });
-  if (stage && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.4;
-      if (inView) startAutoplay(); else pauseAutoplay();
-    }, { threshold: 0.4 }).observe(stage);
+    const openLb = () => {
+      const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
+      if (!lb) return;
+      const hasDarkMode = stage.dataset.hasDark === 'true';
+      const items = figs.map((f) => {
+        const l = f.querySelector<HTMLImageElement>('.layer-light');
+        const dk = f.querySelector<HTMLImageElement>('.layer-dark');
+        return {
+          src: l?.dataset.full ?? l?.src ?? '',
+          darkSrc: dk?.dataset.full ?? dk?.src,
+          full: l?.dataset.full,
+          darkFull: dk?.dataset.full,
+          title: f.dataset.label ?? l?.alt ?? '',
+        };
+      });
+      lb.open({
+        items,
+        index: idx,
+        hasDark: hasDarkMode,
+        look: stage.dataset.look === 'dark' ? 'dark' : 'light',
+        onIndexChange: (n: number) => showTab(n),
+        onLookChange: (l: 'light' | 'dark') => setLook(l),
+      });
+    };
+    zoomBtn?.addEventListener('click', openLb);
+    figs.forEach((f) => f.addEventListener('click', openLb));
   }
 
-  const layoutPills = () => {
-    const look = stage?.dataset.look ?? 'light';
-    placePill(lookButtons[0]?.parentElement ?? null, lookButtons.find((b) => b.dataset.lookBtn === look));
-  };
-  layoutPills();
-  addEventListener('resize', layoutPills);
-  document.fonts?.ready.then(layoutPills);
-  requestAnimationFrame(() => stage?.classList.add('pills-ready'));
-
-  prevStageBtn?.addEventListener('click', () => {
-    stopAutoplay();
-    show((current - 1 + figures.length) % figures.length);
-  });
-  nextStageBtn?.addEventListener('click', () => {
-    stopAutoplay();
-    show((current + 1) % figures.length);
-  });
-
-  const openStageLightbox = () => {
-    const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
-    if (!lb || !stage || !figures.length) return;
-    stopAutoplay();
-    const hasDarkMode = stage.dataset.hasDark === 'true';
-    const items = figures.map((f) => {
-      const light = f.querySelector<HTMLImageElement>('.layer-light');
-      const dark = f.querySelector<HTMLImageElement>('.layer-dark');
-      return {
-        src: light?.dataset.full ?? light?.src ?? '',
-        darkSrc: dark?.dataset.full ?? dark?.src,
-        full: light?.dataset.full,
-        darkFull: dark?.dataset.full,
-        title: f.dataset.label ?? light?.alt ?? '',
-      };
+  // Chapter zoom lightbox
+  const chapterZooms = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter-zoom]'));
+  if (chapterZooms.length) {
+    const chItems = chapterZooms.map((el) => ({
+      src: el.dataset.full ?? el.querySelector('img')?.src ?? '',
+      full: el.dataset.full ?? el.querySelector('img')?.src ?? '',
+      title: el.dataset.title ?? '',
+    }));
+    chapterZooms.forEach((el, i) => {
+      el.addEventListener('click', () => {
+        const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
+        lb?.open({ items: chItems, index: i });
+      });
     });
-    lb.open({
-      items,
-      index: current,
-      hasDark: hasDarkMode,
-      look: stage.dataset.look === 'dark' ? 'dark' : 'light',
-      onIndexChange: (nextIdx: number) => show(nextIdx),
-      onLookChange: (nextLook: 'light' | 'dark') => {
-        manualLook = nextLook;
-        setLook(nextLook);
-      },
-    });
-  };
-  zoomStageBtn?.addEventListener('click', openStageLightbox);
-  figures.forEach((f) => f.addEventListener('click', openStageLightbox));
+  }
 
-  const showcaseFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-item]'));
-  if (showcaseFigures.length) {
-    const scItems = showcaseFigures.map((el) => ({
+  // Showcase zoom lightbox
+  const scItemsEls = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-item]'));
+  if (scItemsEls.length) {
+    const scItems = scItemsEls.map((el) => ({
       src: el.dataset.full ?? el.querySelector('img')?.src ?? '',
       full: el.dataset.full ?? el.querySelector('img')?.src ?? '',
       title: el.dataset.title ?? '',
       caption: el.dataset.caption ?? '',
     }));
-    showcaseFigures.forEach((el, idx) => {
+    scItemsEls.forEach((el, i) => {
       el.querySelector('.sc-trigger')?.addEventListener('click', () => {
         const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
-        lb?.open({ items: scItems, index: idx });
+        lb?.open({ items: scItems, index: i });
       });
     });
   }
 
-  const subLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.sn-links a[href^="#"]'));
-  if (subLinks.length && 'IntersectionObserver' in window) {
-    const targets = subLinks.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as Element[];
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (!visible[0]) return;
-        const id = `#${visible[0].target.id}`;
-        subLinks.forEach((a) => a.toggleAttribute('data-current', a.getAttribute('href') === id));
-      },
-      { rootMargin: '-120px 0px -55% 0px', threshold: 0 },
-    );
-    targets.forEach((t) => navObserver.observe(t));
+  // Floating sticky download pill
+  const sticky = document.querySelector<HTMLElement>('[data-sticky-dl]');
+  if (sticky) {
+    const checkSticky = () => {
+      const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 280;
+      sticky.classList.toggle('show', window.scrollY > 560 && !nearBottom);
+    };
+    checkSticky();
+    window.addEventListener('scroll', checkSticky, { passive: true });
+  }
+
+  // Live above-the-fold social proof (real downloads + community average; never shows small rating counts)
+  const proofEl = document.querySelector<HTMLElement>('[data-app-proof]');
+  if (proofEl) {
+    const appId = proofEl.dataset.appProof!;
+    const zh = proofEl.dataset.lang === 'zh';
+    Promise.all([
+      fetch('/api/downloads').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/community').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([dlData, comData]) => {
+      const dlApps: Array<{ appId: string; total: number }> = Array.isArray(dlData?.apps) ? dlData.apps : [];
+      const appDl = Number(dlApps.find((a) => a.appId === appId)?.total ?? 0);
+      const suiteDl = dlApps.reduce((acc, a) => acc + (Number(a.total) || 0), 0);
+      const comApps: Array<{ appId: string; ratings: number; average: number | null }> = Array.isArray(comData?.apps)
+        ? comData.apps
+        : [];
+      const com = comApps.find((a) => a.appId === appId);
+      const avg = com && typeof com.average === 'number' && com.ratings > 0 ? com.average : null;
+
+      const parts: string[] = [];
+      if (avg !== null) {
+        parts.push(`★ ${avg.toFixed(1)}`);
+      }
+      if (appDl >= 50) {
+        parts.push(
+          zh
+            ? `${appDl.toLocaleString('zh-CN')} 次下载`
+            : `${appDl.toLocaleString('en-US')} downloads`,
+        );
+      } else if (suiteDl >= 100) {
+        parts.push(
+          zh
+            ? `套件累计 ${suiteDl.toLocaleString('zh-CN')}+ 次下载`
+            : `${suiteDl.toLocaleString('en-US')}+ suite downloads`,
+        );
+      }
+      if (parts.length > 0) {
+        proofEl.textContent = parts.join(' · ');
+        proofEl.hidden = false;
+      }
+    });
+  }
+
+  // Featured positive user quote (real approved community comments only; hidden if none qualifies)
+  const frEl = document.querySelector<HTMLElement>('[data-featured-review]');
+  if (frEl) {
+    const appId = frEl.dataset.featuredReview!;
+    const zh = frEl.dataset.lang === 'zh';
+    const supportRe = /[?？]|bug|崩溃|打不开|报错|闪退|无法|不能|卡死|故障|cpu|内存高|error|crash|issue|broken|help|fix|failed|fail/i;
+    const positiveRe = /好用|流畅|原生|干净|优雅|赞|喜欢|感谢|轻量|省心|不错|满意|推荐|丝滑|惊艳|太棒|支持|牛|强|great|clean|fast|love|smooth|native|awesome|nice|solid|best|thank/i;
+    fetch(`/api/community/${encodeURIComponent(appId)}`, { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const comments: Array<{
+          body: string;
+          author: string;
+          authorRole?: string;
+          parentId?: string | null;
+          likeCount?: number;
+        }> = Array.isArray(data?.comments) ? data.comments : [];
+        const candidates = comments
+          .filter((c) => {
+            if (!c || typeof c.body !== 'string') return false;
+            if (c.authorRole === 'owner' || c.parentId) return false;
+            const text = c.body.trim();
+            if (text.length < 10 || text.length > 180) return false;
+            if (supportRe.test(text)) return false;
+            return positiveRe.test(text) || (c.likeCount ?? 0) >= 2;
+          })
+          .sort((a, b) => {
+            const likeDiff = (b.likeCount ?? 0) - (a.likeCount ?? 0);
+            if (likeDiff !== 0) return likeDiff;
+            return (positiveRe.test(b.body) ? 1 : 0) - (positiveRe.test(a.body) ? 1 : 0);
+          });
+        const best = candidates[0];
+        if (!best) return;
+        const bodyEl = frEl.querySelector<HTMLElement>('[data-fr-body]');
+        const authorEl = frEl.querySelector<HTMLElement>('[data-fr-author]');
+        if (bodyEl && authorEl) {
+          bodyEl.textContent = best.body.trim();
+          const authorLabel = zh ? best.author : best.author.replace('访客 ', 'Guest ');
+          authorEl.textContent = `— ${authorLabel}`;
+          frEl.hidden = false;
+        }
+      })
+      .catch(() => {});
+  }
+
+  // Inline iPhone companion waitlist form
+  const iosForm = document.querySelector<HTMLFormElement>('[data-ios-waitlist]');
+  if (iosForm) {
+    const product = iosForm.dataset.product!;
+    const zh = iosForm.dataset.lang === 'zh';
+    const emailInput = iosForm.querySelector<HTMLInputElement>('[data-ios-email]')!;
+    const submitBtn = iosForm.querySelector<HTMLButtonElement>('[data-ios-submit]')!;
+    const msgEl = iosForm.parentElement?.querySelector<HTMLElement>('[data-ios-msg]');
+    const STORAGE_KEY = 'aether-workshop-wants';
+
+    const markJoined = () => {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        s[product] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch {}
+      submitBtn.textContent = zh ? '已加入候补 ✓' : 'On the waitlist ✓';
+      submitBtn.disabled = true;
+      emailInput.disabled = true;
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved[product]) {
+        markJoined();
+        if (msgEl) {
+          msgEl.textContent = zh ? '你已加入 iPhone 版候补名单，上线时会发邮件通知你。' : 'You’re on the iPhone waitlist — we’ll email you at launch.';
+          msgEl.className = 'ios-msg ok';
+          msgEl.hidden = false;
+        }
+      }
+    } catch {}
+
+    iosForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        if (msgEl) {
+          msgEl.textContent = zh ? '请输入有效的邮箱地址。' : 'Please enter a valid email address.';
+          msgEl.className = 'ios-msg err';
+          msgEl.hidden = false;
+        }
+        emailInput.focus();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = zh ? '提交中…' : 'Joining…';
+      if (msgEl) msgEl.hidden = true;
+
+      let source: string | undefined;
+      try { source = sessionStorage.getItem('an_src') || undefined; } catch {}
+
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product, email, lang: zh ? 'zh' : 'en', source }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'failed');
+        markJoined();
+        if (msgEl) {
+          msgEl.textContent = data.alreadyJoined
+            ? zh ? '你已经在 iPhone 候补名单里了，上线时会第一时间邮件通知你。' : 'You’re already on the iPhone list — we’ll email you at launch.'
+            : zh ? '登记成功！iPhone 版开放测试或上架时会第一时间发邮件通知你。' : 'You’re in! We’ll send one email when the iPhone version launches.';
+          msgEl.className = 'ios-msg ok';
+          msgEl.hidden = false;
+        }
+      } catch {
+        if (msgEl) {
+          msgEl.textContent = zh ? '暂时无法提交，请稍后再试。' : 'Could not join right now — please try again shortly.';
+          msgEl.className = 'ios-msg err';
+          msgEl.hidden = false;
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = zh ? '重试' : 'Try again';
+      }
+    });
   }
 </script>
 
 <style>
-  /* ---------- 吸顶二级导航 ---------- */
-  .subnav {
-    position: sticky;
-    top: var(--nav-h);
-    z-index: 40;
-    background: var(--glass);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--line);
-  }
-  .subnav .wrap {
+  /* ---------- 1. DARK MONUMENTAL HERO ---------- */
+  .ap-hero { padding: 30px 0 0; overflow: hidden; }
+  .ap-hero.no-stage { padding-bottom: 72px; }
+  .ap-top-row {
     display: flex;
     align-items: center;
-    gap: 20px;
-    height: 52px;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
-  .sn-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-weight: 600;
-    font-size: 15.5px;
-    letter-spacing: -0.015em;
-    min-width: 0;
-    color: var(--text);
+  .back {
+    display: inline-block;
+    font-size: 13.5px;
+    color: var(--dk-text-2);
+    transition: color 0.16s var(--ease-out);
   }
-  .sn-name span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .back:hover { color: #ffffff; }
+  .ap-cmp-pill {
+    font-size: 12.5px;
+    color: #d4d4d8;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--dkline-strong);
+    background: rgba(255, 255, 255, 0.04);
+    transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
   }
-  .sn-links {
+  .ap-cmp-pill:hover {
+    color: #ffffff;
+    border-color: var(--accent);
+    background: rgba(255, 94, 14, 0.1);
+  }
+
+  .ap-title {
     display: flex;
     align-items: center;
     gap: 18px;
-    margin-left: auto;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-2);
-    white-space: nowrap;
+    margin: 18px 0 12px;
   }
-  .sn-links a {
-    transition: color 0.15s var(--ease-out);
+  .ap-title h1 {
+    font-size: clamp(38px, 5.4vw, 72px);
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+    font-weight: 750;
+    color: #ffffff;
   }
-  .sn-links a:hover,
-  .sn-links a[data-current] {
-    color: var(--text);
+  .ap-lead {
+    font-size: clamp(16.5px, 1.85vw, 19.5px);
+    line-height: 1.48;
+    color: #f4f4f5;
+    max-width: 900px;
+    font-weight: 520;
   }
-  .sn-links a[data-current] {
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .subnav .btn {
-    flex: none;
-    white-space: nowrap;
-  }
-  :global(html) {
-    scroll-padding-top: calc(var(--nav-h) + 64px);
-  }
-
-  /* ---------- 产品 Hero ---------- */
-  .hero {
-    padding: 68px 0 48px;
-  }
-  .hero-icon {
-    width: 104px;
-    height: 104px;
-    margin: 0 auto 20px;
-    display: grid;
-    place-items: center;
-    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.12)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.06));
-  }
-  :global([data-theme='dark']) .hero-icon {
-    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.48)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
-  }
-  .hero h1 {
-    margin: 14px 0 18px;
-    text-wrap: balance;
-  }
-  .hero-title-line {
-    display: block;
-    text-wrap: balance;
-  }
-  .hero-meta {
-    margin-top: 22px;
-    display: grid;
-    gap: 8px;
-    justify-items: center;
-  }
-  .req {
-    font-size: 13px;
-    line-height: 1.55;
-  }
-  .hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px 12px;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-  .hero-trust > span + span::before,
-  .hero-trust > a::before {
-    content: '·';
-    margin-right: 12px;
-    opacity: 0.45;
-  }
-  .hero-trust .more {
-    font-size: 12.5px;
-  }
-  .notice {
-    max-width: 640px;
-    margin: 22px auto 0;
-    padding: 12px 18px;
-    border-radius: var(--radius-sm);
-    background: var(--warn-soft);
-    border: 1px solid color-mix(in srgb, var(--warn) 18%, transparent);
-    color: var(--text);
-    font-size: 13px;
+  .ap-sub {
+    margin-top: 6px;
+    font-size: 15px;
     line-height: 1.6;
-    text-align: left;
+    color: var(--dk-text-2);
+    max-width: 680px;
   }
 
-  /* ---------- 截图舞台（纯正工作室画布） ---------- */
-  .stage {
-    position: relative;
-    margin-top: 52px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-lg), var(--specular);
-    padding: 20px;
-  }
-  .stage-top {
+  .ap-meta {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 0 6px 14px;
     flex-wrap: wrap;
+    margin-top: 20px;
   }
-  .stage-head-meta {
+  .ap-proof {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-  }
-  .stage-counter {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-3);
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    padding: 2px 8px;
+    padding: 8px 14px;
     border-radius: 999px;
-    font-variant-numeric: tabular-nums;
-  }
-  .stage-tools {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .stage-shots {
-    position: relative;
-    aspect-ratio: 1145 / 700;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: radial-gradient(120% 100% at 50% 0%, #f1f3f7 0%, #e5e8ef 100%);
-  }
-  .stage[data-look='dark'] .stage-shots,
-  .stage[data-stage-tone='dark'] .stage-shots,
-  :global([data-theme='dark']) .stage:not([data-has-dark]):not([data-stage-tone='light']) .stage-shots {
-    background: radial-gradient(120% 100% at 50% 0%, #191b22 0%, #0d0e13 100%);
-  }
-  .stage-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 4;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(20, 22, 28, 0.56);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-  }
-  .stage-shots:hover .stage-arrow,
-  .stage-shots:focus-within .stage-arrow {
-    opacity: 1;
-  }
-  .stage-arrow:hover {
-    background: rgba(20, 22, 28, 0.82);
-    transform: translateY(-50%) scale(1.06);
-  }
-  .stage-prev { left: 14px; }
-  .stage-next { right: 14px; }
-  .stage-shots figure {
-    position: absolute;
-    inset: 0;
-    display: none;
-    place-items: center;
-    padding: 3.2% 3.6%;
-    opacity: 0;
-    cursor: zoom-in;
-    transform: translateY(6px) scale(0.992);
-    transition: opacity 0.45s var(--ease-out), transform 0.52s var(--ease-out);
-  }
-  .stage-shots figure[data-seen] {
-    display: grid;
-  }
-  .stage-shots figure[data-active] {
-    opacity: 1;
-    transform: none;
-    z-index: 1;
-  }
-  .stage-shots figure > :global(img) {
-    grid-area: 1 / 1;
-    width: var(--w, 100%);
-    max-height: 100%;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.2)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
-    transition: opacity 0.4s var(--ease-out);
-  }
-  .stage[data-look='dark'] .stage-shots figure > :global(img),
-  :global([data-theme='dark']) .stage:not([data-has-dark]) .stage-shots figure > :global(img) {
-    filter: drop-shadow(0 24px 52px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
-  }
-  .stage-shots figure > :global(.layer-dark) {
-    display: none;
-    opacity: 0;
-  }
-  .stage[data-dark-loaded] .stage-shots figure > :global(.layer-dark) {
-    display: block;
-  }
-  .stage[data-look='dark'] .stage-shots figure > :global(.layer-dark) {
-    opacity: 1;
-  }
-  .stage[data-look='dark'] .stage-shots figure > :global(.layer-light) {
-    opacity: 0;
-  }
-
-  /* 分段控件：带滑块的胶囊（画面标签与浅色/深色开关共用） */
-  .seg {
-    position: relative;
-    display: inline-flex;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-  }
-  .seg button {
-    position: relative;
-    z-index: 1;
-    border: 0;
-    background: none;
-    color: var(--text-2);
-    border-radius: 999px;
-    padding: 6px 14px;
+    border: 1px solid var(--dkline-strong);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f4f4f5;
     font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.25s var(--ease-out);
+    font-weight: 560;
+    transition: border-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
   }
-  .seg button:hover {
-    color: var(--text);
-  }
-  .seg button[aria-pressed='true'] {
-    color: var(--bg);
-    font-weight: 550;
-  }
-  .seg-pill {
-    position: absolute;
-    left: 0;
-    top: 3px;
-    height: calc(100% - 6px);
-    border-radius: 999px;
-    background: var(--text);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-  }
-  .stage.pills-ready .seg-pill {
-    transition: transform 0.42s var(--ease-out), width 0.42s var(--ease-out);
-  }
-  .seg-progress {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 2px;
-    width: 0;
-    background: color-mix(in srgb, var(--bg) 50%, transparent);
-  }
-  .stage.autoplay-off .seg-progress {
-    display: none;
-  }
-  @keyframes seg-progress {
-    from { width: 0; }
-    to { width: 100%; }
-  }
-  .look-seg button {
-    padding: 4px 12px;
-    font-size: 12px;
-  }
-  .stage-filmstrip {
+  .ap-proof[hidden] { display: none; }
+  .ap-proof:hover { border-color: var(--accent); color: #ffffff; }
+
+  .ap-free-line {
+    margin-top: 12px;
     display: flex;
-    gap: 10px;
-    margin: 16px auto 0;
-    padding: 4px 2px 2px;
-    max-width: 100%;
-    width: max-content;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .film-item {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 6px;
-    width: 116px;
-    flex: none;
-    padding: 5px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: var(--surface-2);
-    color: var(--text-2);
-    cursor: pointer;
-    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
-  }
-  .film-item:hover {
-    border-color: var(--line-strong);
-    color: var(--text);
-    transform: translateY(-2px);
-  }
-  .film-item[aria-pressed='true'] {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-  }
-  .film-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 7px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    display: grid;
-    place-items: center;
-  }
-  .film-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .film-thumb .thumb-dark {
-    display: none;
-  }
-  .stage[data-look='dark'] .film-thumb:has(.thumb-dark) .thumb-light {
-    display: none;
-  }
-  .stage[data-look='dark'] .film-thumb:has(.thumb-dark) .thumb-dark {
-    display: block;
-  }
-  .film-label {
-    font-size: 11.5px;
-    font-weight: 500;
-    line-height: 1.25;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .film-item[aria-pressed='true'] .film-label {
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .stage-shots figure,
-    .stage-shots figure > :global(img) {
-      transition: none;
-      transform: none;
-    }
-  }
-
-  /* ---------- 版本与 SHA-256 校验条 ---------- */
-  .release-line {
-    display: flex;
+    gap: 10px;
     flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--dk-text-2);
+  }
+  .ap-free-tag {
+    color: #ffffff;
+    font-weight: 640;
+    letter-spacing: -0.01em;
+  }
+  .ap-req { font-size: 12.5px; color: var(--dk-text-2); }
+  .ap-ios-jump {
+    font-size: 12.5px;
+    color: #ffb088;
+    font-weight: 560;
+    transition: color 0.16s var(--ease-out);
+  }
+  .ap-ios-jump:hover { color: #ffffff; }
+
+  .ap-notice {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--dkline);
+    color: var(--dk-text-2);
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: 780px;
+  }
+
+  .ap-stage-wrap { margin-top: 28px; padding-bottom: 36px; }
+  .ap-stage { margin-top: 26px; }
+  .ap-stage-bar {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 20px;
-    margin-top: 18px;
-    padding: 14px 18px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm), var(--specular);
-    font-size: 13.5px;
-    color: var(--text-2);
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
   }
-  .release-line.solo {
-    margin: 36px auto 0;
-    max-width: 880px;
-  }
-  .rl-info {
+  .ap-tabs {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-  }
-  .rl-links {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
   }
-  .rl-ver {
+  .ap-tabs button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 520;
+    color: var(--dk-text-2);
+    border: 1px solid var(--dkline);
+    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  }
+  .ap-tabs button:hover { color: #ffffff; border-color: var(--dkline-strong); }
+  .ap-tabs button.on {
+    background: #ffffff;
+    color: #0b0b0d;
+    border-color: #ffffff;
+    font-weight: 600;
+  }
+  .ap-stage-tools { display: flex; align-items: center; gap: 8px; }
+  .ap-look {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 999px;
+    border: 1px solid var(--dkline);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .ap-look button {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--dk-text-2);
+  }
+  .ap-look button[aria-pressed='true'] {
+    background: #ffffff;
+    color: #0b0b0d;
+    font-weight: 600;
+  }
+  .ap-zoom-btn {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--dkline);
+    color: var(--dk-text-2);
+    font-size: 12.5px;
+  }
+  .ap-zoom-btn:hover { color: #ffffff; border-color: var(--dkline-strong); }
+
+  .ap-shot {
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+    box-shadow: 0 -10px 80px rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--dkline);
+    border-bottom: 0;
+    background: var(--dk2);
+  }
+  .ap-fig { cursor: zoom-in; }
+  .ap-fig img { width: 100%; height: auto; display: block; }
+  .ap-fig .layer-dark { display: none; }
+  .ap-stage[data-look='dark'] .ap-fig .layer-light { display: none; }
+  .ap-stage[data-look='dark'] .ap-fig .layer-dark { display: block; }
+
+  /* ---------- 2. BIG 3 NUMBERS ---------- */
+  .nums-band { padding: 0; border-bottom: 1px solid var(--line); }
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nums > div { padding: 48px 24px 48px 0; }
+  .nums > div + div { padding-left: 40px; border-left: 1px solid var(--line); }
+  .nums b {
+    display: block;
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
     color: var(--text);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
-  .rl-dot {
-    color: var(--text-3);
+  .nums span {
+    display: block;
+    font-size: 14px;
+    color: var(--text-2);
+    margin-top: 10px;
   }
-  .rl-sum {
-    display: flex;
+
+  /* ---------- 3. STORYTELLING CHAPTERS ---------- */
+  .chap { padding: 108px 0; }
+  .chap + .chap { border-top: 1px solid var(--line); }
+  .chap-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 64px;
     align-items: center;
-    gap: 10px;
-    flex: 1 1 400px;
-    min-width: 0;
   }
-  .rl-sum > .muted {
-    white-space: nowrap;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+  .chap-grid > * { min-width: 0; }
+  .chap.flip .chap-copy { order: 2; }
+  .chap .no { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .chap h3 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    font-weight: 700;
+    margin: 14px 0 16px;
   }
-  .rl-sum :global(.checksum) {
-    flex: 1;
-    min-width: 0;
+  .chap p { color: var(--text-2); font-size: 16.5px; line-height: 1.68; }
+  .chap-img {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.14);
+    cursor: zoom-in;
+    transition: transform 0.25s var(--ease-out);
   }
+  .chap-img:hover { transform: translateY(-2px); }
+  .chap-img img { width: 100%; height: auto; display: block; }
+  .chap-img.narrow { max-width: 360px; margin-left: auto; }
+  .chap.flip .chap-img.narrow { margin-left: 0; margin-right: auto; }
 
-  /* ---------- 章节交替韵律 ---------- */
-  .band-alt {
-    background: var(--bg-alt);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .mt { margin-top: 12px; }
-  .mt-sm { margin-top: 8px; }
-  .mt-lg { margin-top: 28px; }
-  .small { font-size: 13px; }
-  .flat { box-shadow: none; }
-  .h4 { font-size: 18px; margin-bottom: 8px; }
-  .kicker {
-    font-size: 11.5px;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-  .center-block { margin: 28px auto 0; text-align: center; }
-
-  /* ---------- iOS 保留区块样式 ---------- */
-  .ios-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 48px; }
-  .ios-hero h2 { margin: 16px 0 16px; }
-  .ios-hero .lead { font-size: 17px; }
-  .ios-hero .chips { margin: 20px 0 16px; }
-  .ios-status { font-weight: 600; margin-bottom: 6px; }
-  .ios-hero .more { display: inline-block; margin-top: 16px; }
-  .phone { max-width: 260px; margin: 0 auto; border-radius: 36px; overflow: hidden; border: 6px solid #1d1d1f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); background: #1d1d1f; }
-  .ios-feats { margin-top: 20px; }
-  .shots-head { margin-top: 80px; }
-  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .phones figcaption { text-align: center; margin-top: 18px; font-size: 14px; color: var(--text-2); }
-  .phones figcaption b { display: block; color: var(--text); font-size: 16px; margin-bottom: 2px; }
-  .sync { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .sync-art { margin: 40px auto 0; width: 100%; max-width: 900px; }
-  .sync .card { background: var(--bg); }
-
-  /* ---------- Experience ---------- */
-  .exp-card {
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.2s var(--ease-out), transform 0.25s var(--ease-out);
-  }
-  .exp-card:hover {
-    border-color: var(--line-strong);
-  }
-  .exp-num {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-3);
-    margin-bottom: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- Showcase ---------- */
+  /* ---------- 4. SHOWCASE ---------- */
   .sc-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    align-items: stretch;
-  }
-  .sc-grid.sc-even {
-    grid-template-columns: repeat(2, 1fr);
   }
   .sc-card {
-    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
+    gap: 14px;
   }
-  .sc-img {
-    position: relative;
-    width: 100%;
-    display: grid;
-    place-items: center;
-    min-height: 168px;
-    padding: 20px;
-    border-radius: 14px;
-    background: radial-gradient(110% 100% at 50% 0%, #f1f3f8 0%, #e6e9f0 100%);
-    border: 1px solid var(--line);
+  .sc-trigger {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--soft);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
     cursor: zoom-in;
-    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
   }
-  .sc-img:hover {
-    border-color: var(--line-strong);
-  }
-  .sc-zoom {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--glass);
-    border: 1px solid var(--line-strong);
-    color: var(--text-2);
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
-  }
-  .sc-img:hover .sc-zoom,
-  .sc-img:focus-visible .sc-zoom {
-    opacity: 1;
-    transform: scale(1);
-  }
-  :global([data-theme='dark']) .sc-img {
-    background: radial-gradient(110% 100% at 50% 0%, #1c1e26 0%, #121318 100%);
-  }
-  .sc-img :global(img) {
-    max-width: 100%;
-    height: auto;
-    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.14));
-  }
-  :global([data-theme='dark']) .sc-img :global(img) {
-    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
-  }
-  .sc-card figcaption {
-    margin-top: 16px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-2);
-  }
-  .sc-card figcaption b {
-    display: block;
-    color: var(--text);
-    font-size: 16px;
-    font-weight: 650;
-    margin-bottom: 4px;
-  }
+  .sc-trigger img { max-height: 260px; width: auto; border-radius: 8px; }
+  .sc-card figcaption b { display: block; font-size: 15px; color: var(--text); }
+  .sc-card figcaption span { display: block; font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .sc-note { margin-top: 20px; }
 
-  /* ---------- Protocols ---------- */
-  .protos {
-    align-items: start;
+  /* ---------- 5. CORE CAPABILITIES ---------- */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
   }
-  .proto {
-    padding: 20px 22px;
-    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  .feat-item {
+    padding: 32px 32px 32px 0;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
   }
-  .proto:hover {
-    border-color: var(--line-strong);
+  .feat-item:nth-child(even) {
+    padding-left: 36px;
+    padding-right: 0;
+    border-left: 1px solid var(--line);
   }
-  .proto[open] {
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow), var(--specular);
-  }
-  .proto summary {
+  .feat-k { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.04em; }
+  .feat-item h3 { margin: 10px 0 10px; font-size: 21px; }
+  .feat-item p { color: var(--text-2); font-size: 15px; line-height: 1.65; }
+  .feat-fold { margin-top: 16px; }
+  .feat-fold summary { padding: 12px 0; font-size: 14px; color: var(--text-2); }
+  .feat-fold ul { padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+
+  /* ---------- 6. PROTOCOLS ---------- */
+  .proto-card { padding: 20px 22px; }
+  .proto-card > summary {
     list-style: none;
     cursor: pointer;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
   }
-  .proto summary::-webkit-details-marker {
-    display: none;
-  }
-  .proto-head {
-    display: grid;
-    gap: 3px;
-    min-width: 0;
-  }
-  .proto-head b {
-    font-size: 17px;
-    font-weight: 650;
-    color: var(--text);
-  }
-  .proto-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--text-3);
-    font-weight: 600;
-  }
-  .proto[open] .proto-tag {
-    color: var(--accent);
-  }
-  .proto-plus {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text-3);
-    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
-    background-position: center;
-    background-size: 9px 1.5px, 1.5px 9px;
-    background-repeat: no-repeat;
-    transition: transform 0.25s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
-  }
-  .proto[open] .proto-plus {
-    transform: rotate(45deg);
-    background-color: var(--surface-3);
-    color: var(--text);
-  }
-  .proto p {
-    margin: 14px 0;
-    font-size: 14px;
-    line-height: 1.65;
-  }
-  .tool-card {
-    padding: 24px 26px;
-  }
+  .proto-card > summary::-webkit-details-marker { display: none; }
+  .proto-name b { display: block; font-size: 17px; color: var(--text); }
+  .proto-name small { font-size: 11px; color: var(--text-3); }
+  .proto-plus { color: var(--text-3); font-size: 18px; }
+  .proto-card p { margin-top: 12px; font-size: 14px; }
+  .proto-chips { margin-top: 12px; }
 
-  /* ---------- Features Bento Grid ---------- */
-  .feats {
+  /* ---------- 7. BENCHMARKS ---------- */
+  .bench-cards {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
-  }
-  .feat-card {
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.2s var(--ease-out);
-  }
-  .feat-card:hover {
-    border-color: var(--line-strong);
-  }
-  .feat-wide {
-    grid-column: 1 / -1;
-    padding: 34px 36px;
-  }
-  .feat-wide h3 {
-    font-size: clamp(22px, 2.4vw, 26px);
-  }
-  .feat-wide > p {
-    max-width: 72ch;
-    font-size: 15.5px;
-  }
-  .feat-half {
-    grid-column: span 3;
-  }
-  .feat-third {
-    grid-column: span 2;
-  }
-  .feat-card > p {
-    margin-bottom: 18px;
-  }
-  .feat-card > p:last-child {
-    margin-bottom: 0;
-  }
-  .feats .fold {
-    margin-top: auto;
-  }
-  .feats .fold > summary {
-    font-size: 13.5px;
-    color: var(--accent);
-    padding: 14px 0 4px;
-  }
-  .feats ul.fold-body {
-    padding-left: 1.2em;
-    padding-top: 8px;
-    display: grid;
-    gap: 9px;
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  /* ---------- Benchmarks ---------- */
-  .bench {
-    display: flex;
-    flex-direction: column;
-  }
-  .bench strong {
-    display: block;
-    font-size: clamp(24px, 2.6vw, 32px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-  .bench span {
-    display: block;
-    font-weight: 600;
-    font-size: 14.5px;
-    color: var(--text);
-    margin-top: 8px;
-  }
-  .bench p {
-    font-size: 13px;
-    line-height: 1.58;
-    margin-top: 8px;
-  }
-  .compare {
-    margin-top: 28px;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .compare .fold-body {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .comparison-stats {
-    margin-top: 28px;
-  }
-  .table-wrap {
-    max-width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    min-width: 720px;
-  }
-  th, td {
-    text-align: left;
-    vertical-align: top;
-    padding: 16px 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
-  tbody tr:last-child th,
-  tbody tr:last-child td {
-    border-bottom: 0;
+  .bench-card { padding: 28px 20px 28px 0; }
+  .bench-card + .bench-card { padding-left: 24px; border-left: 1px solid var(--line); }
+  .bench-card b { display: block; font-size: clamp(24px, 2.8vw, 34px); color: var(--text); line-height: 1.1; }
+  .bench-label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-top: 8px; }
+  .bench-card p { font-size: 13px; color: var(--text-2); margin-top: 6px; line-height: 1.55; }
+  .bench-compare { margin-top: 28px; }
+  .table-wrap { overflow-x: auto; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp-table th, .cmp-table td {
+    text-align: left;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
   }
-  thead th {
-    background: var(--surface-2);
-    color: var(--text-3);
-    font-weight: 650;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    border-bottom: 1px solid var(--line-strong);
+  .cmp-table thead th { font-size: 12.5px; color: var(--text-3); font-weight: 600; }
+  .cmp-table td b { display: block; color: var(--text); font-weight: 600; }
+  .cmp-table td span { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 3px; }
+  .bench-fn { margin-top: 12px; }
+
+  /* ---------- 8. TECHNICAL SPECS ---------- */
+  .spec h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 36px;
+    border-top: 1px solid var(--line);
   }
-  thead th:nth-child(2) {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+  .spec-grid > div {
+    padding: 24px 24px 24px 0;
+    border-bottom: 1px solid var(--line);
   }
-  tbody th {
-    font-weight: 600;
-    color: var(--text);
-    width: 18%;
-  }
-  td b {
-    display: block;
-    color: var(--text);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 3px;
-  }
-  td span {
-    color: var(--text-3);
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-  td:nth-child(2) {
-    background: var(--accent-soft);
-  }
-  tbody tr:hover th,
-  tbody tr:hover td:not(:nth-child(2)) {
-    background: color-mix(in srgb, var(--surface-2) 60%, transparent);
-  }
-  .bench-footnote {
-    margin-top: 12px;
-    line-height: 1.6;
+  .spec-grid small { display: block; font-size: 12.5px; color: var(--text-3); margin-bottom: 4px; }
+  .spec-grid b { font-size: 16.5px; letter-spacing: -0.015em; color: var(--text); font-weight: 620; }
+  .spec-sha { margin-top: 24px; display: grid; gap: 8px; max-width: 720px; min-width: 0; }
+  .spec-cmp { margin-top: 22px; max-width: 100%; }
+  .spec-cmp .btn {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 36px;
+    padding-block: 8px;
+    text-align: center;
   }
 
-  /* ---------- FAQ ---------- */
-  .faq {
+  /* ---------- 2B. FEATURED REAL USER QUOTE ---------- */
+  .feat-rev-band {
+    padding: 26px 0;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .feat-rev-band[hidden] { display: none; }
+  .feat-rev {
     display: grid;
-    grid-template-columns: 1fr 1.55fr;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 22px;
+  }
+  .feat-rev-mark {
+    font-size: 40px;
+    line-height: 0.7;
+    color: var(--accent);
+    font-family: Georgia, serif;
+    user-select: none;
+  }
+  .feat-rev-body {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .feat-rev-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .feat-rev-meta .mono { font-size: 12px; color: var(--text-3); }
+  .feat-rev-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .feat-rev-link:hover { text-decoration: underline; }
+
+  /* ---------- 10B. IPHONE COMPANION WAITLIST ---------- */
+  .ios-band {
+    padding: 96px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .ios-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .ios-copy h2 {
+    margin: 14px 0 14px;
+    font-size: clamp(30px, 3.8vw, 46px);
+  }
+  .ios-lead { max-width: 560px; }
+  .ios-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .ios-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+  }
+  .ios-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    max-width: 540px;
+  }
+  .ios-form input {
+    flex: 1 1 240px;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14.5px;
+  }
+  .ios-form input:focus { outline: none; border-color: var(--accent); }
+  .ios-msg {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding: 10px 14px;
+    border-radius: 10px;
+    max-width: 540px;
+  }
+  .ios-msg[hidden] { display: none; }
+  .ios-msg.ok { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
+  .ios-msg.err { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+  .ios-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .ios-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .ios-frame {
+    width: min(290px, 76vw);
+    border-radius: 36px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+    background: #0b0b0d;
+  }
+  .ios-frame img { width: 100%; height: auto; display: block; }
+  .ios-req {
+    font-size: 12.5px;
+    color: var(--text-3);
+    text-align: center;
+    line-height: 1.55;
+    max-width: 340px;
+  }
+  .ap-cta-free {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--dk-text-2);
+  }
+
+  /* ---------- 9. RECENT RELEASES RAIL ---------- */
+  .rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .rail-head h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .rail-meta { font-size: 13px; color: var(--text-3); }
+  .rail-list { margin-top: 36px; }
+  .rail-item {
+    display: grid;
+    grid-template-columns: 120px 120px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+    transition: background-color 0.16s var(--ease-out);
+  }
+  .rail-item:last-child { border-bottom: 1px solid var(--line); }
+  .rail-item:hover .v { color: var(--accent); }
+  .rail-item .v { font-size: 18px; font-weight: 600; color: var(--text); transition: color 0.16s var(--ease-out); }
+  .rail-item .d { font-size: 13px; color: var(--text-3); }
+  .rail-item p { color: var(--text-2); font-size: 14.5px; line-height: 1.55; }
+  .rail-foot { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  /* ---------- 10. FAQ ---------- */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 56px;
     align-items: start;
   }
-  @media (min-width: 901px) {
-    .faq-intro {
-      position: sticky;
-      top: calc(var(--nav-h) + 72px);
-    }
-  }
-  .faq-intro .btn {
-    display: inline-flex;
-  }
-  .faq-list .fold:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .faq-list .fold > .fold-body {
-    max-width: 66ch;
-    line-height: 1.72;
-  }
+  .faq-intro h2 { margin: 12px 0 14px; font-size: clamp(28px, 3.6vw, 40px); }
+  .faq-repo { margin-top: 24px; }
 
-  /* ---------- 底部 CTA 收尾卡 ---------- */
-  .final-card {
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow), var(--specular);
-    padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 56px);
-  }
-  .final-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 18px;
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
-  }
-  :global([data-theme='dark']) .final-icon {
-    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.42));
-  }
-  .final-card h2 {
-    max-width: 640px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .final-card .req {
-    margin-top: 18px;
-  }
+  /* ---------- 12. DARK CLOSING CTA ---------- */
+  .ap-cta { padding: 120px 0; }
+  .ap-cta-icon { display: flex; justify-content: center; margin-bottom: 24px; }
+  .ap-cta-note { margin-top: 14px; }
   .doc-links {
     display: flex;
-    gap: 8px 22px;
     justify-content: center;
+    gap: 10px 22px;
     flex-wrap: wrap;
-    margin-top: 36px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--dkline);
     font-size: 13.5px;
-    color: var(--text-2);
+    color: var(--dk-text-2);
   }
-  .doc-links a {
-    padding: 4px 2px;
-    transition: color 0.15s var(--ease-out);
+  .doc-links a:hover { color: #ffffff; }
+
+  /* ---------- 13. FLOATING STICKY DOWNLOAD PILL ---------- */
+  .sticky-dl {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 120px);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    background: rgba(14, 14, 16, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #ffffff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s var(--ease-out);
+    font-size: 14px;
+    max-width: calc(100vw - 24px);
   }
-  .doc-links a:hover {
-    color: var(--text);
+  .sticky-dl.show { transform: translate(-50%, 0); }
+  .sticky-dl b { white-space: nowrap; }
+  .sticky-dl .mono { color: #a1a1aa; font-size: 12.5px; white-space: nowrap; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .nums { grid-template-columns: 1fr; }
+    .nums > div { padding: 28px 0; }
+    .nums > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+
+    .chap-grid, .faq-grid, .ios-grid { grid-template-columns: 1fr; gap: 32px; }
+    .feat-rev { grid-template-columns: auto minmax(0, 1fr); }
+    .feat-rev-meta { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+    .chap.flip .chap-copy { order: 0; }
+    .chap-img.narrow { margin: 0 auto; }
+
+    .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feat-grid { grid-template-columns: 1fr; }
+    .feat-item, .feat-item:nth-child(even) { padding: 24px 0; border-left: 0; }
+
+    .bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bench-card:nth-child(3) { padding-left: 0; border-left: 0; }
+    .bench-card:nth-child(3), .bench-card:nth-child(4) { border-top: 1px solid var(--line); }
+
+    .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rail-item { grid-template-columns: 90px 1fr; gap: 8px 16px; }
+    .rail-item p { grid-column: 1 / -1; }
   }
 
-  /* ---------- 响应式适配 ---------- */
-  @media (max-width: 900px) {
-    .sn-links { display: none; }
-    .subnav .btn { margin-left: auto; }
-    .ios-hero { grid-template-columns: 1fr; padding: 32px; }
-    .sc-grid { grid-template-columns: repeat(2, 1fr); }
-    .feats { grid-template-columns: repeat(2, 1fr); }
-    .feat-wide { grid-column: 1 / -1; padding: 28px; }
-    .feat-half, .feat-third { grid-column: span 1; }
-    .faq { grid-template-columns: 1fr; gap: 28px; }
-  }
-  @media (max-width: 640px) {
-    .hero { padding: 52px 0 36px; }
-    .hero-icon { width: 88px; height: 88px; }
-    .hero-icon :global(.product-icon) { --icon-size: 88px !important; }
-    .sn-name { font-size: 15px; }
-    .subnav .wrap { gap: 12px; }
-    .stage { padding: 10px; border-radius: 20px; margin-top: 38px; }
-    .stage-top { padding: 4px 6px 10px; }
-    .stage-shots { aspect-ratio: 1145 / 760; border-radius: 14px; }
-    .stage-shots figure { padding: 2.5%; }
-    .stage-arrow { opacity: 1; width: 32px; height: 32px; }
-    .stage-prev { left: 8px; }
-    .stage-next { right: 8px; }
-    .stage-filmstrip { justify-content: flex-start; }
-    .film-item { width: 96px; }
-    .release-line { padding: 14px; }
-    .rl-sum { flex-basis: 100%; }
-    .sc-grid, .sc-grid.sc-even { grid-template-columns: 1fr; }
-    .feats { grid-template-columns: 1fr; }
-    .feat-wide, .feat-half, .feat-third { grid-column: auto; padding: 22px; }
-    .ios-hero { padding: 24px; }
-    .phones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-    .phones figure { scroll-snap-align: center; }
+  @media (max-width: 560px) {
+    .ap-title { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 24px; }
+    .sc-grid, .bench-cards, .spec-grid { grid-template-columns: 1fr; }
+    .bench-card + .bench-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .chap { padding: 76px 0; }
+    .sticky-dl .mono { display: none; }
   }
 </style>

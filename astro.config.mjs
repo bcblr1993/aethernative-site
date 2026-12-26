@@ -7,8 +7,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      // 管理后台不进入站点地图
-      filter: (page) => !page.includes('/admin/'),
+      // 排除管理后台与逐个历史版本详情页（仅保留 /releases/ 枢纽页），避免数百个版本页稀释主产品页权重
+      filter: (page) => !page.includes('/admin/') && !/\/releases\/[^/]+\/$/.test(new URL(page).pathname),
       i18n: { defaultLocale: 'zh', locales: { zh: 'zh-CN', en: 'en' } },
     }),
   ],

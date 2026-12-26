@@ -1,0 +1,233 @@
+---
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<dialog class="wl-dialog" data-waitlist-dialog data-lang={lang} aria-labelledby="wl-title">
+  <form class="wl-card" data-waitlist-form method="dialog" novalidate>
+    <div class="wl-top">
+      <span class="kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>{zh ? '上线通知 · 候补名单' : 'Launch Notify · Waitlist'}</span>
+      </span>
+      <button type="button" class="wl-close" data-wl-close aria-label={zh ? '关闭' : 'Close'}>×</button>
+    </div>
+
+    <h3 id="wl-title" data-wl-title>{zh ? '上线时第一时间通知你' : 'Get notified at launch'}</h3>
+    <p class="wl-desc" data-wl-desc>
+      {zh
+        ? '留个常用邮箱，产品发布公开测试或正式版时发一次邮件提醒。绝不发送推广邮件。'
+        : 'Leave your email and we’ll send a single note when public beta or v1.0 ships. Zero marketing spam.'}
+    </p>
+
+    <div class="wl-field">
+      <label class="sr-only" for="wl-email">{zh ? '电子邮箱' : 'Email address'}</label>
+      <input
+        id="wl-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder={zh ? '输入你的邮箱地址…' : 'you@example.com'}
+        data-wl-email
+      />
+      <button type="submit" class="btn btn-acc" data-wl-submit>
+        {zh ? '加入候补名单' : 'Join waitlist'}
+      </button>
+    </div>
+
+    <p class="wl-msg" data-wl-msg role="status" aria-live="polite" hidden></p>
+    <p class="wl-privacy">
+      {zh ? '邮箱仅用于上线提醒，不共享给任何第三方。' : 'Used only for this launch notification. Never shared with third parties.'}
+    </p>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-waitlist-dialog]');
+  if (dialog) {
+    const zh = dialog.dataset.lang === 'zh';
+    const form = dialog.querySelector<HTMLFormElement>('[data-waitlist-form]')!;
+    const titleEl = dialog.querySelector<HTMLElement>('[data-wl-title]')!;
+    const emailInput = dialog.querySelector<HTMLInputElement>('[data-wl-email]')!;
+    const submitBtn = dialog.querySelector<HTMLButtonElement>('[data-wl-submit]')!;
+    const msgEl = dialog.querySelector<HTMLElement>('[data-wl-msg]')!;
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-wl-close]')!;
+
+    const STORAGE_KEY = 'aether-workshop-wants';
+    const loadWants = (): Record<string, boolean> => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    };
+    const saveWants = (s: Record<string, boolean>) => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+    };
+
+    let activeProduct = '';
+    let activeTrigger: HTMLButtonElement | null = null;
+
+    const markJoined = (product: string) => {
+      const wants = loadWants();
+      wants[product] = true;
+      saveWants(wants);
+      document.querySelectorAll<HTMLButtonElement>(`[data-waitlist-open="${product}"]`).forEach((btn) => {
+        btn.classList.add('done');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = zh ? '已加入候补 ✓ 上线时邮件通知' : 'On the list ✓ We’ll email you';
+      });
+    };
+
+    // Hydrate previously joined states
+    const initial = loadWants();
+    Object.keys(initial).forEach((k) => { if (initial[k]) markJoined(k); });
+
+    const openFor = (product: string, label: string, trigger?: HTMLButtonElement | null) => {
+      activeProduct = product;
+      activeTrigger = trigger ?? null;
+      titleEl.textContent = zh ? `订阅 ${label} 上线通知` : `Notify me when ${label} ships`;
+      msgEl.hidden = true;
+      msgEl.className = 'wl-msg';
+      submitBtn.disabled = false;
+      submitBtn.textContent = zh ? '加入候补名单' : 'Join waitlist';
+      dialog.showModal();
+      emailInput.focus();
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-waitlist-open]');
+      if (!btn) return;
+      openFor(btn.dataset.waitlistOpen!, btn.dataset.waitlistLabel || btn.dataset.waitlistOpen!, btn);
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        msgEl.textContent = zh ? '请输入有效的邮箱地址。' : 'Please enter a valid email address.';
+        msgEl.className = 'wl-msg err';
+        msgEl.hidden = false;
+        emailInput.focus();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = zh ? '提交中…' : 'Joining…';
+      msgEl.hidden = true;
+
+      let source: string | undefined;
+      try { source = sessionStorage.getItem('an_src') || undefined; } catch {}
+
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: activeProduct, email, lang: zh ? 'zh' : 'en', source }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'failed');
+        markJoined(activeProduct);
+        msgEl.textContent = data.alreadyJoined
+          ? zh ? '你已经在候补名单里了，上线时会第一时间邮件通知你。' : 'You’re already on the list — we’ll email you at launch.'
+          : zh ? '已登记成功！上线时会第一时间发邮件通知你。' : 'You’re in! We’ll send one email when it launches.';
+        msgEl.className = 'wl-msg ok';
+        msgEl.hidden = false;
+        submitBtn.textContent = zh ? '已加入 ✓' : 'Joined ✓';
+        if (activeTrigger) activeTrigger.blur();
+      } catch {
+        msgEl.textContent = zh ? '暂时无法提交，请稍后再试或加入 Telegram 交流群。' : 'Could not join right now — please try again shortly.';
+        msgEl.className = 'wl-msg err';
+        msgEl.hidden = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = zh ? '重试' : 'Try again';
+      }
+    });
+  }
+</script>
+
+<style>
+  .wl-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(460px, calc(100vw - 28px));
+    width: 100%;
+    color: var(--text);
+  }
+  .wl-dialog::backdrop {
+    background: rgba(8, 8, 10, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .wl-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  .wl-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .wl-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--text-2);
+    font-size: 20px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+  .wl-close:hover { color: var(--text); background: var(--surface-3); }
+  .wl-card h3 {
+    margin: 16px 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.025em;
+  }
+  .wl-desc {
+    font-size: 14.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .wl-field {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .wl-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+  }
+  .wl-field input:focus { outline: none; border-color: var(--accent); }
+  .wl-field .btn { width: 100%; }
+  .wl-msg {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .wl-msg.ok { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
+  .wl-msg.err { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+  .wl-privacy {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+</style>

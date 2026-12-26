@@ -33,7 +33,14 @@ const channelLabel = (r: Release) =>
 const channelClass = (r: Release) =>
   r.channel === 'beta' ? 'soon' : r.channel === 'preview' ? 'gray' : r === latest ? 'ok' : 'gray';
 ---
-<Base lang={lang} title={`${app.data.name} ${u.releases}`} current="apps">
+<Base
+  lang={lang}
+  title={`${app.data.name} ${u.releases}`}
+  description={zh
+    ? `${app.data.name} 全部历史版本记录、更新日志、免费 macOS 安装包下载与 SHA-256 校验和。`
+    : `Full ${app.data.name} release history, changelogs, free macOS downloads, and SHA-256 checksums.`}
+  current="apps"
+>
   <div class="wrap releases-page">
     <header class="page-hero">
       <nav class="crumb-nav" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>

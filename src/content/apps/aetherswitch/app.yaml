@@ -41,6 +41,18 @@ hero:
     zh: Apple 芯片（M1 及更新）/ macOS 14+
     en: Apple silicon (M1 or later) / macOS 14+
 
+gallery:
+  - label: { zh: "概览看板与实时吞吐", en: "Overview Dashboard & Bandwidth" }
+    zh: ./media/overview-zh.png
+  - label: { zh: "网络接口与实时速率", en: "Network Interfaces & Speed" }
+    zh: ./media/network-light.png
+    zhDark: ./media/network-dark.png
+  - label: { zh: "电池功率与蓝牙外设电量", en: "Battery Power & Accessories" }
+    zh: ./media/battery-light.png
+    zhDark: ./media/battery-dark.png
+  - label: { zh: "高频系统快捷开关", en: "Essential System Quick Toggles" }
+    zh: ./media/toggles-zh.png
+
 showcase:
   eyebrow: { zh: 界面设计与交互体验, en: Interface and Experience }
   title: { zh: "抬眼即览系统脉搏，点按随心掌控。", en: "System pulse at a glance, controls at your fingertips." }

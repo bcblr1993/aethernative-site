@@ -1,1394 +1,1804 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import AppCard from '../../components/AppCard.astro';
 import AppIcon from '../../components/AppIcon.astro';
-import { Image, getImage } from 'astro:assets';
-import { downloadURL } from '../../lib/download-url';
-import { getApps, getRecentReleases, getReleases, latestAppDownload } from '../../lib/apps';
-import { fmtDate, href, langParams, t, ui, type Lang } from '../../lib/i18n';
+import WaitlistDialog from '../../components/WaitlistDialog.astro';
+import { getApps, getReleases, latestAppDownload } from '../../lib/apps';
+import { getWorkshopStats } from '../../lib/stats';
+import { href, langParams, site, t, type Lang } from '../../lib/i18n';
+
+import routeOverviewZh from '../../content/apps/aetherroute/media/mac-v35/overview-zh.png';
+import routeOverviewEn from '../../content/apps/aetherroute/media/mac-v35/overview-en.png';
+import routePanelZh from '../../content/apps/aetherroute/media/mac-v35/panel-zh.png';
+import routePanelEn from '../../content/apps/aetherroute/media/mac-v35/panel-en.png';
+import mailInbox from '../../content/apps/aethermail/media/shot_01_inbox.png';
+import termDark from '../../content/apps/aetherterm/media/dracula-main.png';
+import notchDash from '../../content/apps/notchquota/media/dashboard-030.png';
+import switchDark from '../../content/apps/aetherswitch/media/network-dark.png';
+import keyMenu from '../../content/apps/aetherkey/media/menu-106.png';
+import noteCapture from '../../content/apps/aethernote/media/capture.png';
+import diskSmartCare from '../../content/apps/aetherdisk/media/smartcare-light.png';
+import guardIcon from '../../content/apps/aetherguard/media/icon.png';
 
 export const getStaticPaths = langParams;
 const { lang } = Astro.props as { lang: Lang };
-const u = ui[lang];
 const zh = lang === 'zh';
 
 const apps = await getApps();
-const cards = await Promise.all(apps.map(async (app) => ({ app, releases: await getReleases(app.id) })));
-const recent = await getRecentReleases(6);
-const featured = cards.find(({ app }) => app.data.featured && app.data.gallery[0]) ?? cards.find(({ app }) => app.data.gallery[0]);
-const dockApps = cards.map(({ app }) => app);
+const stats = await getWorkshopStats(7);
+const appById = new Map(apps.map((a) => [a.id, a]));
+const latestById = new Map(
+  await Promise.all(
+    apps.map(async (app) => {
+      const rs = await getReleases(app.id);
+      return [app.id, latestAppDownload(app, rs)?.version ?? rs[0]?.version ?? ''] as const;
+    }),
+  ),
+);
 
-const renderResponsive = async (src: Parameters<typeof getImage>[0]['src']) => {
-  const widths = [720, 1120, 1600];
-  const renditions = await Promise.all(widths.map((width) => getImage({ src, width, format: 'webp', quality: 84 })));
-  const full = await getImage({ src, format: 'webp', quality: 90 });
-  return {
-    src: renditions[1].src,
-    srcset: renditions.map((r, i) => `${r.src} ${widths[i]}w`).join(', '),
-    full: full.src,
-  };
+const routeOverview = zh ? routeOverviewZh : routeOverviewEn;
+const routePanel = zh ? routePanelZh : routePanelEn;
+
+const menubarItems = [
+  {
+    id: 'aetherroute',
+    shot: routePanel,
+    desc: zh
+      ? '连接状态、实时流量、节点和路由模式，都在这块面板里切换。'
+      : 'Connection status, live speed, nodes, and routing mode — all switched inside one popover.',
+  },
+  {
+    id: 'notchquota',
+    shot: notchDash,
+    desc: zh
+      ? 'Codex、Claude、Antigravity 的剩余额度和重置时间，一眼看清。'
+      : 'Remaining quotas and reset timers for Codex, Claude, and Antigravity at a glance.',
+  },
+  {
+    id: 'aetherswitch',
+    shot: switchDark,
+    desc: zh
+      ? 'CPU、GPU、内存、磁盘和网速。折叠时常驻内存约 14 MB。'
+      : 'CPU, GPU, memory, disk, and network live in the menu bar — ~14 MB idle footprint.',
+  },
+  {
+    id: 'aetherkey',
+    shot: keyMenu,
+    desc: zh
+      ? '原生拼音输入法。词库和学习记录都只在本机。'
+      : 'Native Chinese Pinyin input method. Lexicons and learning stay strictly on your Mac.',
+  },
+  {
+    id: 'aethernote',
+    shot: noteCapture,
+    desc: zh
+      ? '按 ⌃⌥N 随手记一行，挂到今天的便签上。'
+      : 'Press ⌃⌥N to jot down a line and pin it straight onto today’s card.',
+  },
+].filter((item) => appById.has(item.id));
+
+const personas = [
+  {
+    key: 'dev',
+    label: zh ? '写代码' : 'Writing code',
+    shot: termDark,
+    shotAlt: zh ? 'AetherTerm 终端工作台' : 'AetherTerm workspace',
+    apps: [
+      {
+        id: 'aetherterm',
+        why: zh ? '终端、SFTP、进程监控和密钥保险库放在一个窗口。' : 'Terminal, SFTP, server monitoring, and key vault in one native window.',
+      },
+      {
+        id: 'antigravity-multiplexer',
+        why: zh ? '同时开多个 Antigravity，账号和数据各自独立。' : 'Run multiple isolated Antigravity instances side by side.',
+      },
+      {
+        id: 'notchquota',
+        why: zh ? 'AI 订阅还剩多少额度，看刘海就知道。' : 'Check remaining AI subscription quotas right in your notch.',
+      },
+      {
+        id: 'aetherswitch',
+        why: zh ? '编译时 CPU 和内存跑到多少，菜单栏一眼可见。' : 'Watch CPU and memory load during builds from the menu bar.',
+      },
+    ],
+  },
+  {
+    key: 'net',
+    label: zh ? '远程与网络' : 'Remote & network',
+    shot: routeOverview,
+    shotAlt: zh ? 'AetherRoute 概览界面' : 'AetherRoute overview',
+    apps: [
+      {
+        id: 'aetherroute',
+        why: zh ? '透明代理与 TUN 双引擎，和公司 VPN 共存。' : 'Transparent Proxy and TUN engines that coexist cleanly with work VPNs.',
+      },
+      {
+        id: 'aetherscreens',
+        why: zh ? '原生远程桌面，连到家里或机房的另一台机器。' : 'Native Metal-accelerated VNC & RDP remote desktop across machines.',
+      },
+      {
+        id: 'aethertransfer',
+        why: zh ? 'SFTP / FTPS / S3 双栏传输，大文件校验可控。' : 'Dual-pane SFTP, FTPS, and S3/R2 transfers with clear logs.',
+      },
+      {
+        id: 'aetherterm',
+        why: zh ? '登录服务器，顺手看一眼负载。' : 'SSH into servers and inspect live system telemetry in one place.',
+      },
+    ],
+  },
+  {
+    key: 'write',
+    label: zh ? '邮件与文字' : 'Mail & writing',
+    shot: mailInbox,
+    shotAlt: zh ? 'AetherMail 统一收件箱' : 'AetherMail unified inbox',
+    apps: [
+      {
+        id: 'aethermail',
+        why: zh ? '多个邮箱一个收件箱，验证码自动提取，10 万封毫秒检索。' : 'Unified inbox with local OTP extraction and sub-millisecond search.',
+      },
+      {
+        id: 'aethernote',
+        why: zh ? '一天一张便签，周末回看这一周做了什么。' : 'One card per day — glance back over your entire week on Friday.',
+      },
+      {
+        id: 'aetherkey',
+        why: zh ? '不联网、不上传的原生拼音输入法。' : 'Offline-first native Pinyin input method with zero telemetry.',
+      },
+    ],
+  },
+  {
+    key: 'tidy',
+    label: zh ? '整理 Mac' : 'Tidying Mac',
+    shot: diskSmartCare,
+    shotAlt: zh ? 'AetherDisk 智能护理界面' : 'AetherDisk Smart Care',
+    apps: [
+      {
+        id: 'aetherdisk',
+        why: zh ? '空间都去哪了？智能护理与气泡透镜一次看清。' : 'See where every gigabyte went with Smart Care and Space Lens.',
+      },
+      {
+        id: 'aetherzip',
+        why: zh ? '右键解压，加密分享压缩包。' : 'Finder-integrated compression, extraction, and encrypted archives.',
+      },
+      {
+        id: 'aetherswitch',
+        why: zh ? '常用系统开关和硬件状态集中在菜单栏。' : 'Everyday system toggles and telemetry tucked cleanly in the menu bar.',
+      },
+      {
+        id: 'aetherfilm',
+        why: zh ? '直接流式播放本地与 NAS 里的影片，不用先拷贝。' : 'Stream local and SMB/WebDAV NAS films directly with hardware decode.',
+      },
+    ],
+  },
+];
+
+const hubRows = [
+  { id: 'aetherroute', verLabel: latestById.get('aetherroute') ? `4.0.1 → ${latestById.get('aetherroute')}` : '4.0.2', state: 'upd', pill: zh ? '更新' : 'Update' },
+  { id: 'aetherterm', verLabel: latestById.get('aetherterm') ? `1.36.0 → ${latestById.get('aetherterm')}` : '1.37.0', state: 'upd', pill: zh ? '更新' : 'Update' },
+  { id: 'aethermail', verLabel: latestById.get('aethermail') || '2.0.0', state: 'ok', pill: zh ? '已是最新' : 'Up to date' },
+  { id: 'aetherswitch', verLabel: latestById.get('aetherswitch') || '2.1.0', state: 'ok', pill: zh ? '已是最新' : 'Up to date' },
+  { id: 'aethernote', verLabel: latestById.get('aethernote') || '0.4.0', state: 'ok', pill: zh ? '已是最新' : 'Up to date' },
+  { id: 'aetherdisk', verLabel: zh ? '未安装' : 'Not installed', state: 'get', pill: zh ? '安装' : 'Install' },
+].filter((r) => appById.has(r.id));
+
+const labProjects = [
+  {
+    id: 'aethercapture',
+    letter: 'C',
+    icon: null,
+    name: 'AetherCapture',
+    desc: zh
+      ? '截图、原地标注、贴图和录屏。零第三方依赖，文件只留在本机。'
+      : 'Screenshots, inline annotation, floating pins, and screen recording. Zero dependencies, strictly local.',
+    status: zh ? '内测中' : 'Private beta',
+    beta: true,
+  },
+  {
+    id: 'aether-privacyveil',
+    letter: 'V',
+    icon: null,
+    name: 'Aether PrivacyVeil',
+    desc: zh
+      ? '离开座位前点一下，所有屏幕立刻遮住；回来用 Touch ID 解开。'
+      : 'One click before stepping away veils every display instantly; unlock back with Touch ID.',
+    status: zh ? '开发中' : 'In development',
+    beta: false,
+  },
+  {
+    id: 'aetherguard',
+    letter: 'G',
+    icon: guardIcon,
+    name: 'AetherGuard',
+    desc: zh
+      ? '带着 iPhone 走近自动解锁，走开自动锁屏。'
+      : 'Walk up with your iPhone to unlock automatically; step away to lock.',
+    status: zh ? '开发中' : 'In development',
+    beta: false,
+  },
+  {
+    id: 'aetherroute-ios',
+    letter: 'R',
+    icon: appById.get('aetherroute')?.data.icon ?? null,
+    name: 'AetherRoute for iPhone',
+    desc: zh
+      ? '熟悉的连接带到 iPhone，配置通过 iCloud 加密同步。'
+      : 'Your Mac routing setup on iPhone, synced end-to-end encrypted via iCloud.',
+    status: zh ? '内测中' : 'Private beta',
+    beta: true,
+  },
+];
+
+const benchRows = [
+  {
+    id: 'aetherroute',
+    cells: [
+      { v: '~210 MB', l: zh ? '整体内存' : 'Total memory' },
+      { v: '0.0–0.1%', l: zh ? '后台 CPU' : 'Idle CPU' },
+      { v: '10 h+', l: zh ? '长跑无泄漏' : 'Leak-free soak' },
+    ],
+  },
+  {
+    id: 'aetherswitch',
+    cells: [
+      { v: '~14 MB', l: zh ? '折叠时常驻内存' : 'Idle footprint' },
+      { v: '≤ 50 MB', l: zh ? '全部详情页峰值' : 'Peak expanded' },
+      { v: '≤ 0.1%', l: zh ? '后台 CPU' : 'Idle CPU' },
+    ],
+  },
+  {
+    id: 'aethermail',
+    cells: [
+      { v: '~155 MB', l: zh ? '静默内存' : 'Idle memory' },
+      { v: '0.553 ms', l: zh ? '10 万封检索 P50' : '100k search P50' },
+      { v: '52,157/s', l: zh ? '本地索引吞吐' : 'Index throughput' },
+    ],
+  },
+].filter((r) => appById.has(r.id));
+
+const cleanSummary = (appName: string, raw: string) => {
+  const s = raw.trim();
+  if (!s || /^v?\d/.test(s) || s.startsWith(appName) || s.startsWith('Aether')) {
+    return zh ? '更新说明见版本页' : 'See release page for full notes';
+  }
+  return s;
 };
 
-interface StageEntry {
-  id: string;
-  name: string;
-  version: string;
-  tagline: string;
-  pageUrl: string;
-  downloadUrl: string;
-  iconSrc: string;
-  tone: 'auto' | 'dark' | 'light';
-  lightSrc: string;
-  lightSrcset: string;
-  lightFull: string;
-  darkSrc?: string;
-  darkSrcset?: string;
-  darkFull?: string;
-}
-
-const stageEntries: StageEntry[] = [];
-for (const { app, releases } of cards) {
-  const d = app.data;
-  const g0 = d.gallery[0];
-  const tgLight = d.themeGallery?.themes.find((th) => th.appearance === 'light')?.shots[0] ?? d.themeGallery?.themes[0]?.shots[0];
-  const tgDark = d.themeGallery?.themes.find((th) => th.appearance === 'dark')?.shots[0];
-  const lightAsset = g0 ? (lang === 'en' && g0.en ? g0.en : g0.zh) : tgLight ? (lang === 'en' && tgLight.en ? tgLight.en : tgLight.zh) : undefined;
-  if (!lightAsset) continue;
-  const darkAsset = g0?.zhDark
-    ? (lang === 'en' && g0.enDark ? g0.enDark : g0.zhDark)
-    : tgDark
-      ? (lang === 'en' && tgDark.en ? tgDark.en : tgDark.zh)
-      : undefined;
-  const lightImg = await renderResponsive(lightAsset);
-  const darkImg = darkAsset ? await renderResponsive(darkAsset) : undefined;
-  const iconImg = await getImage({ src: d.icon, width: 48, height: 48, format: 'webp', quality: 86 });
-  const latest = latestAppDownload(app, releases);
-  stageEntries.push({
-    id: app.id,
-    name: d.name,
-    version: latest ? `v${latest.version.replace(/^v/, '')}` : '',
-    tagline: t(d.tagline, lang),
-    pageUrl: href(lang, `/apps/${app.id}/`),
-    downloadUrl: latest?.download ? downloadURL(app.id, latest.version) : href(lang, `/apps/${app.id}/`),
-    iconSrc: iconImg.src,
-    tone: d.galleryTone ?? 'auto',
-    lightSrc: lightImg.src,
-    lightSrcset: lightImg.srcset,
-    lightFull: lightImg.full,
-    darkSrc: darkImg?.src,
-    darkSrcset: darkImg?.srcset,
-    darkFull: darkImg?.full,
-  });
-}
-
-const activeStage = stageEntries.find((s) => s.id === featured?.app.id) ?? stageEntries[0];
-const stageIds = new Set(stageEntries.map((s) => s.id));
-const heroShot = featured?.app.data.gallery[0];
-const heroLight = heroShot ? (lang === 'en' && heroShot.en ? heroShot.en : heroShot.zh) : undefined;
-const heroDark = heroShot?.zhDark ? (lang === 'en' && heroShot.enDark ? heroShot.enDark : heroShot.zhDark) : undefined;
-
-const categoryDefs = [
-  { id: 'all', label: zh ? '全部' : 'All' },
-  { id: 'network', label: zh ? '网络与远程' : 'Network & Remote' },
-  { id: 'productivity', label: zh ? '效率与沟通' : 'Productivity & Mail' },
-  { id: 'dev', label: zh ? '开发与终端' : 'Dev & Terminal' },
-  { id: 'system', label: zh ? '系统与工具' : 'System & Utilities' },
-  { id: 'media', label: zh ? '影音与记录' : 'Media & Notes' },
-] as const;
-
-const catCounts = new Map<string, number>();
-for (const { app } of cards) {
-  const c = app.data.category ?? 'system';
-  catCounts.set(c, (catCounts.get(c) ?? 0) + 1);
-}
-const categories = categoryDefs
-  .map((c) => ({ ...c, count: c.id === 'all' ? cards.length : (catCounts.get(c.id) ?? 0) }))
-  .filter((c) => c.id === 'all' || c.count > 0);
-
-const stats = [
-  { v: '100%', l: zh ? 'Apple M 系列芯片原生' : 'Apple M-series native' },
-  { v: '0', l: zh ? 'Electron / 网页壳' : 'Electron / web wrappers' },
-  { v: '~0.1%', l: zh ? '后台静默 CPU*' : 'Background idle CPU*' },
-  { v: `${apps.length}`, l: zh ? '款正式发布应用' : 'Released Mac apps' },
-];
-
-const principles = zh
-  ? [
-      ['原生到底', 'arm64 原生编译，SwiftUI / AppKit 界面，不套网页壳，启动即用。'],
-      ['能效优先', '按需刷新、后台静默、批量处理。性能数据实测公开，不靠形容词。'],
-      ['隐私默认', '数据留在本地，同步经端到端加密。不做追踪，不收集不必要的信息。'],
-      ['持续打磨', '只展示已有正式版本的产品，并持续提供签名更新与清晰的版本记录。'],
-    ]
-  : [
-      ['Native all the way', 'Compiled for arm64 with SwiftUI and AppKit. No web wrappers — ready the moment you open it.'],
-      ['Efficiency first', 'On-demand updates, quiet backgrounds, batched work. Performance is measured and published, not just described.'],
-      ['Private by default', 'Your data stays on device and sync is end-to-end encrypted. No tracking, nothing unnecessary collected.'],
-      ['Actively refined', 'Only formally released products are listed, with signed updates and a clear release history.'],
-    ];
-
-const icons = [
-  '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',
-  '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-  '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
-  '<rect x="2" y="4" width="13" height="10" rx="2"/><rect x="16" y="8" width="6" height="12" rx="1.5"/>',
-];
-
-const siliconSpecs = zh
-  ? [
-      { k: 'ARCH', l: '芯片架构', v: 'Apple M-Series (arm64)' },
-      { k: 'RUNTIME', l: '原生栈', v: 'SwiftUI · AppKit · Rust' },
-      { k: 'TRUST', l: '签名安全', v: 'Apple Notarized · Keychain' },
-      { k: 'MEMORY', l: '内存模型', v: 'Unified Memory Zero-Copy' },
-    ]
-  : [
-      { k: 'ARCH', l: 'Chip Architecture', v: 'Apple M-Series (arm64)' },
-      { k: 'RUNTIME', l: 'Native Stack', v: 'SwiftUI · AppKit · Rust' },
-      { k: 'TRUST', l: 'Verification', v: 'Apple Notarized · Keychain' },
-      { k: 'MEMORY', l: 'Memory Model', v: 'Unified Memory Zero-Copy' },
-    ];
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Aether Native',
+  url: 'https://aethernative.com',
+  sameAs: [site.github],
+  description: zh
+    ? `${apps.length} 款完全免费的 Apple 芯片原生 macOS 工具（SwiftUI + Rust），覆盖代理路由、邮件客户端、SSH 终端、远程桌面与磁盘分析。`
+    : `${apps.length} free native macOS utilities built with SwiftUI & Rust for Apple silicon.`,
+};
 ---
-<Base lang={lang}>
-  <header class="hero">
-    <div class="hero-ambient" aria-hidden="true"></div>
-    <div class="wrap hero-center">
-      <span class="chip"><b></b>{zh ? '专为 Apple M 系列芯片原生打造 · 零网页壳' : 'Built natively for Apple M-Series · Zero web wrappers'}</span>
-      <h1>
-        {zh
-          ? <>让 Mac 更轻，<br /><span class="grad">也更强。</span></>
-          : <>A lighter, faster<br /><span class="grad">way to use your Mac.</span></>}
-      </h1>
-      <p class="lead">
-        {zh
-          ? '一系列专为 Apple M 系列芯片打造的原生 Mac 工具。没有网页壳，没有臃肿后台——只把性能、电量和注意力，用在真正重要的地方。'
-          : 'A growing family of truly native Mac tools built for Apple M-series silicon. No web wrappers or bloated background work — just thoughtful software that respects your performance, battery, and focus.'}
-      </p>
-      <div class="cta">
-        <a class="btn btn-p" href="#apps">{zh ? `探索 ${apps.length} 款应用` : `Explore ${apps.length} apps`} <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-s" href="#why">{zh ? '为什么坚持原生' : 'Why native matters'} <span aria-hidden="true">→</span></a>
+<Base
+  lang={lang}
+  rawTitle={zh
+    ? `Aether Native — ${apps.length} 款免费 Apple 芯片原生 Mac 应用（无 Electron）`
+    : `Aether Native — ${apps.length} Free Native macOS Apps for Apple Silicon`}
+  description={zh
+    ? `${apps.length} 款完全免费、无需注册的 Apple 芯片原生 macOS 工具：代理路由、本地邮箱、SSH 终端、远程桌面与磁盘清理。${stats.totalReleases} 个公开发布版本，零 Electron 网页壳。`
+    : `${apps.length} free native macOS apps for Apple silicon — proxy client, local email, SSH terminal, remote desktop & disk cleaner. ${stats.totalReleases} public releases, zero Electron.`}
+  jsonLd={homeJsonLd}
+>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-kicker-row">
+        <span class="kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>
+            {zh
+              ? `独立 Mac 软件工坊 · ${stats.latestDate.slice(5)} 发布了 ${stats.latestDayCount} 个新版本`
+              : `Independent Mac Workshop · ${stats.latestDayCount} releases shipped on ${stats.latestDate.slice(5)}`}
+          </span>
+        </span>
+        <span class="hero-proof mono" data-suite-proof hidden></span>
       </div>
-      <ul class="hero-notes" aria-label={zh ? '产品特点' : 'Product qualities'}>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? '仅支持 Apple M 系列芯片 (arm64)' : 'Apple M-series silicon only (arm64)'}</span>
-        </li>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? 'SwiftUI · AppKit · Rust 原生架构' : 'SwiftUI · AppKit · Rust native'}</span>
-        </li>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>{zh ? 'Apple 公证签名 · 本地隐私优先' : 'Apple notarized · Local-first privacy'}</span>
-        </li>
-      </ul>
-    </div>
 
-    <div class="wrap stage-wrap">
-      {featured && heroLight && activeStage && (
-        <div
-          class="studio-window"
-          data-hero-stage
-          data-stages={JSON.stringify(stageEntries)}
-          data-active-id={activeStage.id}
-          data-tone={activeStage.tone}
-          aria-label={zh ? `${activeStage.name} 应用预览` : `${activeStage.name} app preview`}
-        >
-          <div class="studio-bar">
-            <div class="studio-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="studio-title">
-              <img class="studio-icon" data-stage-icon src={activeStage.iconSrc} width="18" height="18" alt="" />
-              <span data-stage-name>{activeStage.name}</span>
-              {activeStage.version && <span class="studio-ver" data-stage-ver>{activeStage.version}</span>}
-            </div>
-            <div class="studio-actions">
-              {stageEntries.length > 1 && (
-                <div class="studio-step-group">
-                  <button type="button" class="studio-step" data-hero-prev aria-label={zh ? '上一个应用预览' : 'Previous app preview'}>‹</button>
-                  <button type="button" class="studio-step" data-hero-next aria-label={zh ? '下一个应用预览' : 'Next app preview'}>›</button>
-                </div>
-              )}
-              <button type="button" class="studio-zoom" data-hero-zoom aria-label={zh ? '放大查看截图' : 'Zoom screenshot'} title={zh ? '放大预览' : 'Zoom'}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-              </button>
-              <a class="studio-link" data-stage-link href={activeStage.pageUrl}>
-                {zh ? '查看应用' : 'View app'} <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class:list={['studio-screen', { 'stage-has-dark': Boolean(heroDark) }]} data-stage-screen>
-            <Image
-              class="stage-img stage-light"
-              src={heroLight}
-              alt={zh ? `${featured.app.data.name} 应用界面` : `${featured.app.data.name} interface`}
-              widths={[720, 1120, 1600]}
-              sizes="(max-width: 960px) calc(100vw - 32px), 980px"
-              quality={86}
-              loading="eager"
-              data-stage-img-light
-            />
-            <img
-              class="stage-img stage-dark"
-              src={activeStage.darkSrc ?? activeStage.lightSrc}
-              srcset={activeStage.darkSrcset ?? ''}
-              sizes="(max-width: 960px) calc(100vw - 32px), 980px"
-              alt={zh ? `${activeStage.name} 深色界面` : `${activeStage.name} dark interface`}
-              loading="eager"
-              decoding="async"
-              data-stage-img-dark
-            />
-          </div>
-          <div class="studio-foot">
-            <span class="studio-tagline" data-stage-tagline>{activeStage.tagline}</span>
-            <a class="studio-dl" data-stage-dl href={activeStage.downloadUrl} rel="nofollow">
-              {zh ? '立即下载' : 'Download'} ↓
+      <h1>
+        {zh ? (
+          <>Mac 值得<br />更好的小工具。</>
+        ) : (
+          <>Mac deserves<br />better small tools.</>
+        )}
+      </h1>
+
+      <div class="hero-row">
+        <p class="lede">
+          {zh
+            ? `${apps.length} 款完全免费的 Apple 芯片原生 macOS 应用 — 代理路由、本地邮箱、SSH 终端、远程桌面与磁盘清理。没有网页壳，打开即用。`
+            : `${apps.length} free native macOS apps for Apple silicon — proxy client, local email, SSH terminal, remote desktop & disk cleaner. Zero Electron wrappers.`}
+        </p>
+        <div class="hero-cta-wrap">
+          <div class="ctas">
+            <a class="btn btn-acc" href={href(lang, '/apps/')}>
+              {zh ? `免费下载 ${apps.length} 款 Mac 应用` : `Browse ${apps.length} Free Mac Apps`}
+            </a>
+            <a class="btn btn-ghost" href="#log">
+              {zh ? '看看最近发了什么 →' : 'See recent releases →'}
             </a>
           </div>
-        </div>
-      )}
-
-      {dockApps.length > 0 && (
-        <nav class="app-dock" aria-label={zh ? '应用快速导览' : 'Quick app dock'}>
-          {dockApps.map((app) => {
-            const hasStage = stageIds.has(app.id);
-            return (
-              <a
-                class:list={['dock-item', { 'is-active': activeStage?.id === app.id }]}
-                href={href(lang, `/apps/${app.id}/`)}
-                data-dock-app={hasStage ? app.id : undefined}
-                aria-label={app.data.name}
-              >
-                <AppIcon app={app} size={42} eager />
-                <span class="dock-tip" aria-hidden="true">{app.data.name}</span>
-              </a>
-            );
-          })}
-        </nav>
-      )}
-    </div>
-
-    <div class="wrap center">
-      <div class="stats">
-        {stats.map((s) => (
-          <div class="stat">
-            <strong>{s.v}</strong>
-            <span>{s.l}</span>
-          </div>
-        ))}
-      </div>
-      <p class="foot muted">{u.benchmarkNote}</p>
-    </div>
-  </header>
-
-  <section id="apps">
-    <div class="wrap">
-      <div class="sec-head apps-head">
-        <div>
-          <div class="eyebrow">Apps</div>
-          <h2>{zh ? '软件作品' : 'Our apps'}</h2>
-        </div>
-      </div>
-
-      <div class="apps-toolbar">
-        <div class="cat-tabs" role="group" aria-label={zh ? '按分类筛选应用' : 'Filter apps by category'}>
-          {categories.map((c) => (
-            <button
-              type="button"
-              class="cat-tab"
-              data-category-filter={c.id}
-              aria-pressed={c.id === 'all' ? 'true' : 'false'}
-            >
-              <span>{c.label}</span>
-              <span class="cat-count">{c.count}</span>
-            </button>
-          ))}
-        </div>
-
-        <label class="app-search">
-          <span class="sr-only">{zh ? '搜索应用' : 'Search apps'}</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
-          <input type="search" data-app-search placeholder={zh ? '搜索应用名称或功能…' : 'Search apps or features…'} autocomplete="off" />
-        </label>
-      </div>
-
-      <div class="grid-3 apps-grid">
-        {cards.map(({ app, releases }) => (
-          <AppCard app={app} releases={releases} lang={lang} category={app.data.category} />
-        ))}
-      </div>
-
-      <div class="empty-apps card" data-empty-apps hidden>
-        <strong>{zh ? '没有找到匹配的应用' : 'No matching apps'}</strong>
-        <span>{zh ? '试试更短的关键词，或切换分类筛选。' : 'Try a shorter search or switch to another category.'}</span>
-        <button type="button" class="btn btn-s btn-sm empty-reset" data-reset-filters>
-          {zh ? '显示全部应用' : 'Show all apps'}
-        </button>
-      </div>
-
-      <p class="results-count muted" data-results-count aria-live="polite"></p>
-      <p class="download-note muted">{zh ? '下载量为本站自开始统计以来各正式版本的累计下载发起次数，不代表安装人数。' : 'Totals count download requests through this site across released versions; counts are not unique installs.'}</p>
-      <p class="soon muted">{u.moreSoon}</p>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">Philosophy</div>
-          <h2>{zh ? <>每一款软件，<br />都守同样的准则。</> : <>Every app.<br />The same principles.</>}</h2>
-        </div>
-      </div>
-
-      <div class="grid-4 principles-grid">
-        {principles.map(([title, body], i) => (
-          <div class="card pcard">
-            <div class="pcard-head">
-              <div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} /></div>
-              <div class="pnum">0{i + 1}</div>
-            </div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="silicon">
-        <div class="silicon-copy">
-          <div class="eyebrow silicon-eyebrow">Apple M-Series · arm64 Native</div>
-          <h3>{zh ? <>不是“能在 M 芯片上跑”，<br />而是“为 M 芯片而写”。</> : <>Not just “runs on Apple silicon.”<br />Written for it.</>}</h3>
-          <p>
+          <p class="free-note mono">
             {zh
-              ? '面向 Apple M 系列芯片与现代 macOS 系统深度优化：从统一内存到能效核心调度，每款软件都针对架构特性单独调优，并附上可复现的测试条件。'
-              : 'Deeply optimized for Apple M-series chips and modern macOS: from unified memory to efficiency-core scheduling, every app is tuned for the silicon architecture — with reproducible test conditions published alongside.'}
+              ? '全部免费 · 无需注册账号 · Apple 公证 · 仅支持 Apple 芯片'
+              : '100% Free · No account needed · Apple Notarized · Apple Silicon'}
           </p>
         </div>
+      </div>
 
-        <div class="silicon-specs" aria-label={zh ? 'Apple Silicon 技术规格' : 'Apple Silicon technical stack'}>
-          {siliconSpecs.map((spec) => (
-            <div class="spec-row">
-              <div class="spec-key">
-                <span class="spec-tag">{spec.k}</span>
-                <span class="spec-label">{spec.l}</span>
-              </div>
-              <code class="spec-val">{spec.v}</code>
-            </div>
-          ))}
+      <div class="ticker">
+        <div>
+          <b class="mono">{apps.length}</b>
+          <span>{zh ? '款免费原生应用' : 'Free native Mac apps'}</span>
+        </div>
+        <div>
+          <b class="mono">{stats.totalReleases}</b>
+          <span>{zh ? '个已发布版本' : 'Published releases'}</span>
+        </div>
+        <div>
+          <b class="mono">{stats.last30Days}</b>
+          <span>{zh ? '个版本 · 近 30 天' : 'Releases · last 30 days'}</span>
+        </div>
+        <div>
+          <b class="mono" data-suite-downloads>0</b>
+          <span data-suite-downloads-label>{zh ? '行网页壳代码' : 'Lines of web wrapper'}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="collage">
+        <div class="col-item c1">
+          <Image src={mailInbox} alt={zh ? 'AetherMail 统一收件箱' : 'AetherMail unified inbox'} widths={[640, 1100]} sizes="(max-width: 900px) 100vw, 44vw" loading="eager" />
+        </div>
+        <div class="col-item c3">
+          <Image src={termDark} alt={zh ? 'AetherTerm 工作台' : 'AetherTerm terminal workspace'} widths={[640, 1100]} sizes="(max-width: 900px) 100vw, 44vw" loading="eager" />
+        </div>
+        <div class="col-item c2">
+          <Image src={routeOverview} alt={zh ? 'AetherRoute 概览' : 'AetherRoute overview'} widths={[720, 1280]} sizes="(max-width: 900px) 100vw, 62vw" loading="eager" />
         </div>
       </div>
     </div>
   </section>
 
-  <section id="updates" class="updates-sec">
+  <!-- 2. MENUBAR THEATER -->
+  <section class="band-dark mb" id="menubar" data-menubar-theater>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="mb-head">
         <div>
-          <div class="eyebrow">Changelog</div>
-          <h2>{zh ? '最近更新' : 'Recent updates'}</h2>
+          <span class="kicker">{zh ? '它们住在哪里' : 'Where they live'}</span>
+          <h2 class="sec-title">
+            {zh ? (
+              <>大部分时候，<br />它们只是菜单栏里的一个小图标。</>
+            ) : (
+              <>Most of the time,<br />they’re just a quiet menu bar icon.</>
+            )}
+          </h2>
         </div>
-        <a class="more" href={href(lang, '/news/')}>{u.news.all} →</a>
+        <p class="lede mb-lede">
+          {zh
+            ? '不抢窗口、不占 Dock。需要的时候点一下，用完就收起。试试点右上角的图标。'
+            : 'No window clutter, no Dock icon. Click when you need it, dismiss when done. Try clicking an icon in the bar.'}
+        </p>
       </div>
 
-      <div class="updates card">
-        {recent.map(({ app, release }) => (
-          <a class="up" href={href(lang, `/apps/${app.id}/releases/${release.version}/`)}>
-            <div class="up-id">
-              <AppIcon app={app} size={36} />
-              <div class="up-title">
-                <span class="up-name">{app.data.name}</span>
-                <span class="up-ver">{release.version.startsWith('v') ? release.version : `v${release.version}`}</span>
+      <div class="menubar" role="toolbar" aria-label={zh ? '模拟 macOS 菜单栏' : 'Simulated macOS menu bar'}>
+        <div class="mb-left" aria-hidden="true">
+          <b>{zh ? '访达' : 'Finder'}</b>
+          <span>{zh ? '文件' : 'File'}</span>
+          <span>{zh ? '编辑' : 'Edit'}</span>
+          <span>{zh ? '显示' : 'View'}</span>
+          <span>{zh ? '前往' : 'Go'}</span>
+          <span>{zh ? '窗口' : 'Window'}</span>
+        </div>
+        <div class="mb-right">
+          {menubarItems.map((item, i) => {
+            const app = appById.get(item.id)!;
+            return (
+              <button
+                type="button"
+                class:list={['mbi', { on: i === 0 }]}
+                data-mb-btn={item.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                title={app.data.name}
+                aria-label={app.data.name}
+              >
+                <AppIcon app={app} size={18} />
+              </button>
+            );
+          })}
+          <span class="clock mono" data-mb-clock>{zh ? '周六 11:20' : 'Sat 11:20'}</span>
+        </div>
+      </div>
+
+      <div class="drop">
+        <div class="drop-copy">
+          {menubarItems.map((item, i) => {
+            const app = appById.get(item.id)!;
+            return (
+              <div class="mb-pane" data-mb-copy={item.id} hidden={i !== 0}>
+                <div class="mb-app-title">
+                  <AppIcon app={app} size={44} />
+                  <span>{app.data.name}</span>
+                </div>
+                <p>{item.desc}</p>
+                <a class="btn btn-ghost-dk btn-sm" href={href(lang, `/apps/${app.id}/`)}>
+                  {zh ? `看看 ${app.data.name} →` : `Explore ${app.data.name} →`}
+                </a>
               </div>
+            );
+          })}
+
+          <div class="mb-list" role="tablist" aria-label={zh ? '菜单栏应用列表' : 'Menu bar apps'}>
+            {menubarItems.map((item, i) => {
+              const app = appById.get(item.id)!;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={[{ on: i === 0 }]}
+                  data-mb-btn={item.id}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                >
+                  <AppIcon app={app} size={28} />
+                  <span>{app.data.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="drop-shot">
+          {menubarItems.map((item, i) => {
+            const app = appById.get(item.id)!;
+            return (
+              <div class="mb-shot-pane" data-mb-shot={item.id} hidden={i !== 0}>
+                <Image
+                  src={item.shot}
+                  alt={zh ? `${app.data.name} 菜单栏面板` : `${app.data.name} menu bar popover`}
+                  widths={[480, 900]}
+                  sizes="(max-width: 900px) 92vw, 480px"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PERSONA PICKER -->
+  <section class="persona" id="persona" data-persona-picker>
+    <div class="wrap">
+      <span class="kicker">{zh ? '从你的一天开始' : 'Start from your workflow'}</span>
+      <h2 class="sec-title">{zh ? '你平时用 Mac 做什么？' : 'What do you do on your Mac?'}</h2>
+
+      <div class="ptabs" role="tablist" aria-label={zh ? '按使用场景筛选' : 'Filter by workflow'}>
+        {personas.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={[{ on: i === 0 }]}
+            data-persona-tab={p.key}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      {personas.map((p, i) => (
+        <div class="pbody" data-persona-panel={p.key} hidden={i !== 0}>
+          <div class="plist">
+            {p.apps.map((entry) => {
+              const app = appById.get(entry.id);
+              if (!app) return null;
+              const ver = latestById.get(app.id);
+              return (
+                <a class="pitem" href={href(lang, `/apps/${app.id}/`)}>
+                  <AppIcon app={app} size={48} />
+                  <div class="pitem-copy">
+                    <div class="pitem-head">
+                      <b>{app.data.name}</b>
+                      {ver && <span class="mono pitem-ver">v{ver}</span>}
+                    </div>
+                    <p>{entry.why}</p>
+                  </div>
+                </a>
+              );
+            })}
+            <div class="pfoot">
+              <a class="btn btn-ink btn-sm" href={href(lang, '/apps/')}>
+                {zh ? `免费下载这 ${p.apps.length} 款 →` : `Get these ${p.apps.length} apps free →`}
+              </a>
             </div>
-            <p class="up-summary">{t(release.summary, lang)}</p>
-            <div class="up-tail">
-              <time datetime={release.date.toISOString().slice(0, 10)}>{fmtDate(release.date, lang)}</time>
-              <span class="up-arrow" aria-hidden="true">→</span>
-            </div>
+          </div>
+
+          <div class="pshot">
+            <Image
+              src={p.shot}
+              alt={p.shotAlt}
+              widths={[640, 1200]}
+              sizes="(max-width: 900px) 100vw, 60vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. 13-APP FAMILY SHELF -->
+  <section class="band-soft shelf" id="apps">
+    <div class="wrap">
+      <div class="shelf-head">
+        <div>
+          <span class="kicker">{zh ? '全部应用 · 全部免费' : 'All apps · 100% Free'}</span>
+          <h2 class="sec-title">{zh ? `${apps.length} 款，一个家族。` : `${apps.length} apps. One craft.`}</h2>
+        </div>
+        <div class="shelf-meta">
+          <p class="lede shelf-lede">
+            {zh
+              ? '同样的签名、同样的更新方式、同样的隐私标准。点击任意软件免费下载。'
+              : 'Same notarization, same update cadence, same local-first privacy bar. Click any app to download free.'}
+          </p>
+          <a class="more" href={href(lang, '/apps/')}>
+            {zh ? '打开应用目录与筛选 →' : 'Open full app directory →'}
           </a>
+        </div>
+      </div>
+
+      <div class="shelf-grid">
+        {apps.map((app) => {
+          const ver = latestById.get(app.id);
+          return (
+            <a class="tile" href={href(lang, `/apps/${app.id}/`)}>
+              <AppIcon app={app} size={52} />
+              <b>{app.data.name.replace('Aether Antigravity ', 'Antigravity ')}</b>
+              <p>{t(app.data.tagline, lang)}</p>
+              {ver && <span class="mono tile-ver">v{ver} · {zh ? '免费' : 'Free'}</span>}
+            </a>
+          );
+        })}
+        <a class="tile more-tile" href="#lab">
+          <b>{zh ? '还有更多' : 'More in the lab'}</b>
+          <p>
+            {zh
+              ? `实验室里有 ${labProjects.length} 款正在做，留个邮箱上线第一时间通知你。`
+              : `${labProjects.length} experiments are running on our Macs — join the waitlist.`}
+          </p>
+          <span>{zh ? '去实验室 →' : 'Visit the Lab →'}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AETHER HUB (CONCEPT PROPOSAL) -->
+  <section class="hub" id="hub" data-hub-section>
+    <div class="wrap hub-grid">
+      <div>
+        <span class="kicker">
+          {zh ? '新产品提案' : 'New concept'}
+          <span class="concept-tag">{zh ? '概念' : 'Concept'}</span>
+        </span>
+        <h2 class="sec-title">
+          {zh ? (
+            <>一个入口，<br />管好全部 {apps.length} 款。</>
+          ) : (
+            <>One entry point<br />for all {apps.length} apps.</>
+          )}
+        </h2>
+        <ul class="hub-points">
+          <li>
+            <i>1</i>
+            <div>
+              <b>{zh ? '一次装好你需要的那几款' : 'Install your stack in one pass'}</b>
+              <span>
+                {zh
+                  ? '按身份挑一个套装，或者自己勾选，一次下载、一次授权。'
+                  : 'Pick a workflow bundle or check individual apps — one download, one approval.'}
+              </span>
+            </div>
+          </li>
+          <li>
+            <i>2</i>
+            <div>
+              <b>{zh ? '统一更新，也能回滚' : 'Unified updates & instant rollback'}</b>
+              <span>
+                {zh
+                  ? `${apps.length} 款软件的新版本集中提示，签名校验后安装；新版有问题一键退回上一版。`
+                  : `Signed updates across all ${apps.length} apps in one place, with one-click rollback if anything feels off.`}
+              </span>
+            </div>
+          </li>
+          <li>
+            <i>3</i>
+            <div>
+              <b>{zh ? '反馈和回复都在这里' : 'Feedback and replies in one spot'}</b>
+              <span>
+                {zh
+                  ? `不用记 ${apps.length} 个仓库地址，遇到问题直接在 Hub 里提交，回复会推送给你。`
+                  : `No juggling ${apps.length} repositories — file a bug right inside Hub and get notified on reply.`}
+              </span>
+            </div>
+          </li>
+        </ul>
+        <div class="ctas">
+          <button
+            type="button"
+            class="btn btn-acc"
+            data-waitlist-open="aether-hub"
+            data-waitlist-label="Aether Hub"
+          >
+            {zh ? '加入 Aether Hub 候补名单' : 'Join Aether Hub waitlist'}
+          </button>
+          <a class="btn btn-ghost" href={href(lang, '/apps/')}>
+            {zh ? '先免费下载单个应用' : 'Download individual apps free'}
+          </a>
+        </div>
+      </div>
+
+      <div class="win" aria-label={zh ? 'Aether Hub 概念界面' : 'Aether Hub concept mockup'}>
+        <div class="win-top">
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <div class="win-seg" role="tablist" aria-label="Aether Hub tabs">
+            <button type="button" role="tab" class="on" data-hub-tab="installed" aria-selected="true">
+              {zh ? '已安装 6' : 'Installed 6'}
+            </button>
+            <button type="button" role="tab" data-hub-tab="all" aria-selected="false">
+              {zh ? `全部 ${apps.length}` : `All ${apps.length}`}
+            </button>
+            <button type="button" role="tab" data-hub-tab="bundles" aria-selected="false">
+              {zh ? '套装' : 'Bundles'}
+            </button>
+          </div>
+        </div>
+
+        <div data-hub-pane="installed">
+          {hubRows.map((row) => {
+            const app = appById.get(row.id)!;
+            return (
+              <div class="win-row">
+                <AppIcon app={app} size={36} />
+                <div>
+                  <b>{app.data.name}</b>
+                  <small class="mono">{row.verLabel}</small>
+                </div>
+                <span class:list={['pill', row.state]}>{row.pill}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div data-hub-pane="all" hidden>
+          {apps.slice(0, 6).map((app) => (
+            <div class="win-row">
+              <AppIcon app={app} size={36} />
+              <div>
+                <b>{app.data.name.replace('Aether Antigravity ', 'Antigravity ')}</b>
+                <small class="mono">v{latestById.get(app.id) || '1.0.0'}</small>
+              </div>
+              <a class="pill get" href={href(lang, `/apps/${app.id}/`)}>{zh ? '查看' : 'View'}</a>
+            </div>
+          ))}
+        </div>
+
+        <div data-hub-pane="bundles" hidden>
+          {personas.map((p) => (
+            <div class="win-row win-row-bundle">
+              <span class="bundle-dot" aria-hidden="true"></span>
+              <div>
+                <b>{p.label}</b>
+                <small class="mono">{p.apps.map((x) => appById.get(x.id)?.data.name.replace(/^Aether\s*/, '')).filter(Boolean).join(' · ')}</small>
+              </div>
+              <span class="pill get">{zh ? `${p.apps.length} 款` : `${p.apps.length} apps`}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="win-foot">
+          <span>{zh ? '2 个可更新 · 全部已通过签名校验' : '2 updates ready · All signatures verified'}</span>
+          <span>{zh ? '概念界面，非实拍' : 'Concept UI preview'}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PUBLIC SHIPPING LOG -->
+  <section class="band-soft log" id="log">
+    <div class="wrap">
+      <span class="kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>{zh ? '发版日志 · 公开' : 'Shipping Log · Public'}</span>
+      </span>
+      <h2 class="sec-title">{zh ? '每天都在发版。' : 'Shipping almost every day.'}</h2>
+      <p class="lede log-lede">
+        {zh
+          ? `从 ${stats.firstDate} 发布第一个版本起，${stats.spanDays} 天里一共发布了 ${stats.totalReleases} 个版本。每一格是一天，颜色越深，当天发得越多。`
+          : `Since our first release on ${stats.firstDate}, we’ve shipped ${stats.totalReleases} versions in ${stats.spanDays} days. Each square is a day; darker means more ships.`}
+      </p>
+
+      <div class="log-grid">
+        <div class="log-left">
+          <div class="heat-wrap">
+            <div class="heat-months" aria-hidden="true">
+              {stats.months.map((m) => (
+                <span>{zh ? m.labelZh : m.labelEn}</span>
+              ))}
+            </div>
+            <div class="heat" role="img" aria-label={zh ? `${stats.spanDays} 天发版热力图` : `${stats.spanDays}-day release heatmap`}>
+              {stats.heatmap.map((cell) => (
+                <i
+                  data-l={cell.level}
+                  class:list={[{ today: cell.isLatestDay, future: cell.isFuture }]}
+                  title={zh ? `${cell.date} · ${cell.count} 个版本` : `${cell.date} · ${cell.count} releases`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div class="heat-legend" aria-hidden="true">
+            <span>{zh ? '少' : 'Less'}</span>
+            <i data-l="0"></i>
+            <i data-l="1"></i>
+            <i data-l="2"></i>
+            <i data-l="3"></i>
+            <i data-l="4"></i>
+            <span>{zh ? '多' : 'More'}</span>
+            <span class="leg-sep">·</span>
+            <i class="leg-today"></i>
+            <span>{zh ? `最近发版 (${stats.latestDate.slice(5)})` : `Latest (${stats.latestDate.slice(5)})`}</span>
+          </div>
+
+          <div class="bars">
+            {stats.perApp.map(({ app, count }) => (
+              <a class="bar" href={href(lang, `/apps/${app.id}/releases/`)}>
+                <AppIcon app={app} size={24} />
+                <span class="bar-name">{app.data.name.replace('Aether Antigravity ', 'Antigravity ')}</span>
+                <span class="track">
+                  <i style={`width: ${Math.max(2, (count / stats.maxAppCount) * 100)}%`}></i>
+                </span>
+                <span class="mono bar-n">{count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="log-right">
+          <div class="rel-list">
+            {stats.recent.map(({ app, release }) => (
+              <a class="rel" href={href(lang, `/apps/${app.id}/releases/${release.version}/`)}>
+                <span class="d mono">{release.date.toISOString().slice(5, 10)}</span>
+                <AppIcon app={app} size={32} />
+                <div class="rel-copy">
+                  <b>
+                    {app.data.name.replace('Aether Antigravity ', 'Antigravity ')}
+                    <span class="mono">{release.version}</span>
+                  </b>
+                  <p>{cleanSummary(app.data.name, t(release.summary, lang))}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a class="btn btn-ghost btn-sm log-all-btn" href={href(lang, '/news/')}>
+            {zh ? `全部 ${stats.totalReleases} 个版本与动态 →` : `All ${stats.totalReleases} releases & news →`}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WORKSHOP LAB -->
+  <section class="band-dark lab" id="lab">
+    <div class="wrap">
+      <span class="kicker">{zh ? '实验室 · 上线候补名单' : 'Workshop Lab · Launch Waitlist'}</span>
+      <h2 class="sec-title">{zh ? '正在做的东西。' : 'What we’re building next.'}</h2>
+      <p class="lede lab-lede">
+        {zh
+          ? '还没正式发布，但已经能在我自己的 Mac 上跑起来了。留个邮箱，开放试用时第一时间发邮件通知你。'
+          : 'Not shipped yet, already running on our own Macs. Leave your email for one launch notice when early access opens.'}
+      </p>
+
+      <div class="lab-grid">
+        {labProjects.map((item) => (
+          <article class="lcard">
+            <div class="ic">
+              {item.icon ? (
+                <Image src={item.icon} alt="" width={104} height={104} />
+              ) : (
+                <span>{item.letter}</span>
+              )}
+            </div>
+            <span class:list={['st', { beta: item.beta }]}>{item.status}</span>
+            <b>{item.name}</b>
+            <p>{item.desc}</p>
+            <button
+              type="button"
+              class="lab-want"
+              data-waitlist-open={item.id}
+              data-waitlist-label={item.name}
+            >
+              {zh ? '想要 · 上线时通知我' : 'Want it · Notify me'}
+            </button>
+          </article>
         ))}
       </div>
     </div>
   </section>
+
+  <!-- 8. MEASURED BENCHMARKS -->
+  <section class="bench" id="bench">
+    <div class="wrap">
+      <span class="kicker">{zh ? '实测，而不是形容词' : 'Measured, not claimed'}</span>
+      <h2 class="sec-title">{zh ? '“轻”到底有多轻。' : 'How light is “light”, really.'}</h2>
+
+      <table class="btable">
+        <tbody>
+          {benchRows.map((row) => {
+            const app = appById.get(row.id)!;
+            return (
+              <tr>
+                <th scope="row">
+                  <a class="bapp" href={href(lang, `/apps/${app.id}/#benchmarks`)}>
+                    <AppIcon app={app} size={36} />
+                    <span>{app.data.name}</span>
+                  </a>
+                </th>
+                {row.cells.map((c) => (
+                  <td>
+                    <b class="mono">{c.v}</b>
+                    <span>{c.l}</span>
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="bench-note">
+        {zh
+          ? '数据来自各软件的发布门禁与公开说明，测试条件与竞品对比写在对应的软件页里。'
+          : 'Numbers come directly from release-gate benchmarks. Full test setups and comparisons live on each app page.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. DEVELOPER LETTER -->
+  <section class="band-soft letter" id="letter">
+    <div class="wrap">
+      <span class="kicker">{zh ? '写在前面' : 'A note from the workshop'}</span>
+      <blockquote>
+        {zh
+          ? '“我想做的，是那种装上之后就忘了它的存在、需要时又刚好在那里的软件。它应该像 Mac 自带的一样安静。”'
+          : '“I want to build software you install and forget is even running — right there the moment you need it, as quiet as macOS itself.”'}
+      </blockquote>
+      <div class="sig">
+        <span class="sig-dot" aria-hidden="true">A</span>
+        <div>
+          <b>{t(site.author, lang)}</b>
+          <span>{zh ? 'Aether Native 独立开发者' : 'Independent developer, Aether Native'}</span>
+        </div>
+        <a class="more sig-more" href={href(lang, '/about/')}>
+          {zh ? '了解工坊与承诺 →' : 'Read our craft & commitments →'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING STICKY HOMEPAGE BAR (P0 #4) -->
+  <div class="sticky-home" data-sticky-home aria-label={zh ? '快速下载入口' : 'Quick download bar'}>
+    <span class="live-dot" aria-hidden="true"></span>
+    <b>Aether Native</b>
+    <span class="mono sh-sub">{zh ? `${apps.length} 款免费原生 Mac 应用` : `${apps.length} Free Native Mac Apps`}</span>
+    <a class="btn btn-acc btn-sm" href={href(lang, '/apps/')}>
+      {zh ? '免费下载' : 'Get Free'}
+    </a>
+  </div>
+
+  <WaitlistDialog lang={lang} />
 </Base>
 
 <script>
-  // Interactive Hero Studio Stage & Dock switcher
-  interface StageEntry {
-    id: string;
-    name: string;
-    version: string;
-    tagline: string;
-    pageUrl: string;
-    downloadUrl: string;
-    iconSrc: string;
-    tone: 'auto' | 'dark' | 'light';
-    lightSrc: string;
-    lightSrcset: string;
-    lightFull: string;
-    darkSrc?: string;
-    darkSrcset?: string;
-    darkFull?: string;
-  }
+  const zh = document.documentElement.lang.startsWith('zh');
 
-  const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
-  if (heroStage?.dataset.stages) {
-    const stages: StageEntry[] = JSON.parse(heroStage.dataset.stages);
-    const screen = heroStage.querySelector<HTMLElement>('[data-stage-screen]')!;
-    const iconEl = heroStage.querySelector<HTMLImageElement>('[data-stage-icon]')!;
-    const nameEl = heroStage.querySelector<HTMLElement>('[data-stage-name]')!;
-    const verEl = heroStage.querySelector<HTMLElement>('[data-stage-ver]');
-    const linkEl = heroStage.querySelector<HTMLAnchorElement>('[data-stage-link]')!;
-    const taglineEl = heroStage.querySelector<HTMLElement>('[data-stage-tagline]')!;
-    const dlEl = heroStage.querySelector<HTMLAnchorElement>('[data-stage-dl]')!;
-    const lightImg = heroStage.querySelector<HTMLImageElement>('[data-stage-img-light]')!;
-    const darkImg = heroStage.querySelector<HTMLImageElement>('[data-stage-img-dark]')!;
-    const dockLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.app-dock .dock-item'));
-    const prevBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-prev]');
-    const nextBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-next]');
-    const zoomBtn = heroStage.querySelector<HTMLButtonElement>('[data-hero-zoom]');
-
-    let activeId = heroStage.dataset.activeId ?? stages[0]?.id ?? '';
-
-    const applyStage = (entry: StageEntry) => {
-      activeId = entry.id;
-      heroStage.dataset.activeId = entry.id;
-      heroStage.dataset.tone = entry.tone;
-      iconEl.src = entry.iconSrc;
-      nameEl.textContent = entry.name;
-      if (verEl) {
-        verEl.textContent = entry.version;
-        verEl.hidden = !entry.version;
+  // 0. Live Suite-Wide Social Proof (P0 #2 — real downloads + ratings from /api/downloads & /api/community)
+  void Promise.all([
+    fetch('/api/downloads', { credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('/api/community', { credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([dl, comm]) => {
+    const totalDl = Array.isArray(dl?.apps)
+      ? dl.apps.reduce((sum: number, a: { total?: number }) => sum + (Number(a.total) || 0), 0)
+      : 0;
+    let weighted = 0;
+    let totalRatings = 0;
+    if (Array.isArray(comm?.apps)) {
+      for (const a of comm.apps) {
+        const c = Number(a.ratings) || 0;
+        const avg = Number(a.average) || 0;
+        if (c > 0 && avg > 0) {
+          weighted += c * avg;
+          totalRatings += c;
+        }
       }
-      linkEl.href = entry.pageUrl;
-      taglineEl.textContent = entry.tagline;
-      dlEl.href = entry.downloadUrl;
-      lightImg.src = entry.lightSrc;
-      lightImg.srcset = entry.lightSrcset;
-      lightImg.alt = entry.name;
-      if (entry.darkSrc && entry.darkSrcset) {
-        screen.classList.add('stage-has-dark');
-        darkImg.src = entry.darkSrc;
-        darkImg.srcset = entry.darkSrcset;
-        darkImg.alt = entry.name;
-      } else {
-        screen.classList.remove('stage-has-dark');
+    }
+    const avgStar = totalRatings > 0 ? (weighted / totalRatings).toFixed(1) : null;
+
+    const proofEl = document.querySelector<HTMLElement>('[data-suite-proof]');
+    if (proofEl && (totalDl > 0 || avgStar)) {
+      const parts: string[] = [];
+      if (avgStar) parts.push(`★ ${avgStar}`);
+      if (totalDl > 0) {
+        const rounded = totalDl >= 1000 ? `${(Math.floor(totalDl / 100) * 100).toLocaleString(zh ? 'zh-CN' : 'en-US')}+` : totalDl.toLocaleString(zh ? 'zh-CN' : 'en-US');
+        parts.push(zh ? `${rounded} 次全站下载` : `${rounded} suite downloads`);
       }
-      dockLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.dockApp === entry.id));
-    };
-
-    dockLinks.forEach((a) => {
-      const id = a.dataset.dockApp;
-      if (!id) return;
-      a.addEventListener('click', (e) => {
-        if (id === activeId) return; // Second click navigates directly to the app page
-        const found = stages.find((s) => s.id === id);
-        if (!found) return;
-        e.preventDefault();
-        applyStage(found);
-      });
-    });
-
-    const stepStage = (delta: number) => {
-      const idx = stages.findIndex((s) => s.id === activeId);
-      const next = stages[(idx + delta + stages.length) % stages.length];
-      if (next) applyStage(next);
-    };
-    prevBtn?.addEventListener('click', () => stepStage(-1));
-    nextBtn?.addEventListener('click', () => stepStage(1));
-
-    const openHeroLightbox = () => {
-      const lb = (window as unknown as { __anLightbox?: { open: (o: unknown) => void } }).__anLightbox;
-      if (!lb) return;
-      const idx = Math.max(0, stages.findIndex((s) => s.id === activeId));
-      const isSiteDark = document.documentElement.dataset.theme === 'dark';
-      lb.open({
-        items: stages.map((s) => ({
-          src: s.lightFull,
-          darkSrc: s.darkFull,
-          full: s.lightFull,
-          darkFull: s.darkFull,
-          title: s.version ? `${s.name} · ${s.version}` : s.name,
-          caption: s.tagline,
-        })),
-        index: idx,
-        hasDark: stages.some((s) => Boolean(s.darkFull)),
-        look: isSiteDark ? 'dark' : 'light',
-        onIndexChange: (nextIdx: number) => {
-          const next = stages[nextIdx];
-          if (next) applyStage(next);
-        },
-      });
-    };
-    zoomBtn?.addEventListener('click', openHeroLightbox);
-    screen.addEventListener('click', openHeroLightbox);
-  }
-
-  // Category & search filtering
-  const categoryButtons = document.querySelectorAll<HTMLButtonElement>('[data-category-filter]');
-  const search = document.querySelector<HTMLInputElement>('[data-app-search]');
-  const cards = [...document.querySelectorAll<HTMLElement>('.apps-grid [data-platforms]')];
-  const empty = document.querySelector<HTMLElement>('[data-empty-apps]');
-  const count = document.querySelector<HTMLElement>('[data-results-count]');
-  const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset-filters]');
-
-  let activeCategory = 'all';
-
-  const updateApps = () => {
-    const query = search?.value.trim().toLocaleLowerCase(document.documentElement.lang) ?? '';
-    let visible = 0;
-    for (const card of cards) {
-      const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-      const searchMatch = !query || card.dataset.search?.includes(query);
-      card.hidden = !categoryMatch || !searchMatch;
-      if (!card.hidden) visible++;
+      proofEl.textContent = parts.join(' · ');
+      proofEl.hidden = false;
     }
-    if (empty) empty.hidden = visible !== 0;
-    if (count) {
-      count.textContent = document.documentElement.lang.startsWith('zh')
-        ? `显示 ${visible} / ${cards.length} 款应用`
-        : `Showing ${visible} of ${cards.length} apps`;
+
+    // Upgrade 4th ticker cell to live suite downloads when positive
+    const dlCell = document.querySelector<HTMLElement>('[data-suite-downloads]');
+    const dlLabel = document.querySelector<HTMLElement>('[data-suite-downloads-label]');
+    if (dlCell && dlLabel && totalDl >= 500) {
+      dlCell.textContent = `${(Math.floor(totalDl / 100) * 100).toLocaleString(zh ? 'zh-CN' : 'en-US')}+`;
+      dlLabel.textContent = zh ? '次全站累计下载' : 'Total suite downloads';
     }
-  };
-
-  categoryButtons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.categoryFilter ?? 'all';
-      categoryButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
-      updateApps();
-    }),
-  );
-
-  resetBtn?.addEventListener('click', () => {
-    activeCategory = 'all';
-    if (search) search.value = '';
-    categoryButtons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.categoryFilter === 'all')));
-    updateApps();
-    search?.focus();
   });
 
-  search?.addEventListener('input', updateApps);
-  updateApps();
+  // 1. Live Menubar Theater clock + tab switching
+  const clockEl = document.querySelector<HTMLElement>('[data-mb-clock]');
+  if (clockEl) {
+    const updateClock = () => {
+      const now = new Date();
+      const daysZh = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const daysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      clockEl.textContent = `${zh ? daysZh[now.getDay()] : daysEn[now.getDay()]} ${hh}:${mm}`;
+    };
+    updateClock();
+    window.setInterval(updateClock, 30000);
+  }
+
+  const theater = document.querySelector<HTMLElement>('[data-menubar-theater]');
+  if (theater) {
+    const btns = Array.from(theater.querySelectorAll<HTMLButtonElement>('[data-mb-btn]'));
+    const copies = Array.from(theater.querySelectorAll<HTMLElement>('[data-mb-copy]'));
+    const shots = Array.from(theater.querySelectorAll<HTMLElement>('[data-mb-shot]'));
+    const activateMB = (id: string) => {
+      btns.forEach((b) => {
+        const on = b.dataset.mbBtn === id;
+        b.classList.toggle('on', on);
+        if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(on));
+        if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(on));
+      });
+      copies.forEach((c) => (c.hidden = c.dataset.mbCopy !== id));
+      shots.forEach((s) => {
+        const on = s.dataset.mbShot === id;
+        s.hidden = !on;
+        if (on) {
+          s.classList.remove('pop-in');
+          void s.offsetWidth;
+          s.classList.add('pop-in');
+        }
+      });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => activateMB(b.dataset.mbBtn!)));
+  }
+
+  // 2. Persona Picker
+  const picker = document.querySelector<HTMLElement>('[data-persona-picker]');
+  if (picker) {
+    const tabs = Array.from(picker.querySelectorAll<HTMLButtonElement>('[data-persona-tab]'));
+    const panels = Array.from(picker.querySelectorAll<HTMLElement>('[data-persona-panel]'));
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.personaTab!;
+        tabs.forEach((b) => {
+          const on = b.dataset.personaTab === key;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        panels.forEach((p) => {
+          const on = p.dataset.personaPanel === key;
+          p.hidden = !on;
+          if (on) {
+            const shot = p.querySelector<HTMLElement>('.pshot');
+            if (shot) {
+              shot.classList.remove('pop-in');
+              void shot.offsetWidth;
+              shot.classList.add('pop-in');
+            }
+          }
+        });
+      }),
+    );
+  }
+
+  // 3. Hub Concept Window Tabs
+  const hubSec = document.querySelector<HTMLElement>('[data-hub-section]');
+  if (hubSec) {
+    const hTabs = Array.from(hubSec.querySelectorAll<HTMLButtonElement>('[data-hub-tab]'));
+    const hPanes = Array.from(hubSec.querySelectorAll<HTMLElement>('[data-hub-pane]'));
+    hTabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.hubTab!;
+        hTabs.forEach((b) => {
+          const on = b.dataset.hubTab === key;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        hPanes.forEach((p) => (p.hidden = p.dataset.hubPane !== key));
+      }),
+    );
+  }
+
+  // 4. Scroll heatmap to most recent month on narrow screens
+  document.querySelectorAll<HTMLElement>('.heat-wrap').forEach((el) => {
+    if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth;
+  });
+
+  // 5. Floating sticky homepage bar
+  const stickyHome = document.querySelector<HTMLElement>('[data-sticky-home]');
+  if (stickyHome) {
+    const syncSticky = () => {
+      const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 360;
+      stickyHome.classList.toggle('show', window.scrollY > 900 && !nearBottom);
+    };
+    syncSticky();
+    window.addEventListener('scroll', syncSticky, { passive: true });
+  }
 </script>
 
 <style>
-  /* ---------- Hero ---------- */
-  .hero {
-    padding: 84px 0 48px;
-    position: relative;
-    overflow-x: clip;
-  }
-  .hero-ambient {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 520px;
-    background: radial-gradient(65% 75% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
-    pointer-events: none;
-    z-index: -1;
-  }
-  .hero-center {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-center h1 {
-    margin: 22px 0 20px;
-    font-size: clamp(42px, 6.4vw, 76px);
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-  .hero-center .lead {
-    max-width: 610px;
-    margin-inline: auto;
-    text-wrap: pretty;
-  }
-  .hero-center .cta {
-    justify-content: center;
-    margin-top: 28px;
-  }
-  .hero-center .btn span {
-    transition: transform 0.2s var(--ease-out);
-  }
-  .hero-center .btn-p:hover span {
-    transform: translateY(2px);
-  }
-  .hero-center .btn-s:hover span {
-    transform: translateX(2px);
-  }
-  .hero-notes {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px 24px;
-    flex-wrap: wrap;
-    margin-top: 24px;
-    color: var(--text-3);
-    font-size: 13px;
-  }
-  .hero-notes li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .hero-notes svg {
-    color: var(--ok);
-    flex: none;
-  }
+  .sec-title { margin-top: 14px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  /* ---------- Studio Window Stage & App Dock ---------- */
-  .stage-wrap {
-    margin-top: 52px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+    to { opacity: 1; transform: none; }
   }
-  .studio-window {
-    width: 100%;
-    max-width: 980px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-lg), var(--specular);
-  }
-  .studio-bar {
-    height: 40px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 0 14px;
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--line);
-    gap: 12px;
-  }
-  .studio-dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .studio-dots i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff5f57;
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
-  }
-  .studio-dots i:nth-child(2) {
-    background: #febc2e;
-  }
-  .studio-dots i:nth-child(3) {
-    background: #28c840;
-  }
-  .studio-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    font-weight: 550;
-    color: var(--text-2);
-    white-space: nowrap;
-  }
-  .studio-icon {
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    object-fit: contain;
-    flex: none;
-  }
-  .studio-ver {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 550;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--text-3);
-  }
-  .studio-actions {
-    justify-self: end;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .studio-step-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-  }
-  .studio-step,
-  .studio-zoom {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--text-2);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    font-size: 14px;
-    line-height: 1;
-    transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
-  }
-  .studio-step:hover,
-  .studio-zoom:hover {
-    background: var(--surface-3);
-    color: var(--text);
-  }
-  .studio-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12.5px;
-    font-weight: 550;
-    color: var(--accent);
-    white-space: nowrap;
-    padding: 4px 10px;
-    border-radius: 999px;
-    transition: background-color 0.2s var(--ease-out);
-  }
-  .studio-link:hover {
-    background: var(--accent-soft);
-  }
-  .studio-screen {
-    background: radial-gradient(120% 100% at 50% 0%, #f1f3f7 0%, #e5e8ef 100%);
-    aspect-ratio: 16 / 10;
-    display: grid;
-    place-items: center;
-    padding: 14px;
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-  .studio-window[data-tone='dark'] .studio-screen,
-  :global(:root[data-theme='dark']) .studio-screen {
-    background: radial-gradient(120% 100% at 50% 0%, #191b22 0%, #0d0e13 100%);
-  }
-  .stage-img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    border-radius: 10px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-  }
-  .studio-foot {
+  .pop-in { animation: popIn 0.34s var(--ease-out); }
+
+  /* ---------- 1. HERO (Tightened for prominent above-the-fold product screenshots) ---------- */
+  .hero { padding: 52px 0 0; overflow: hidden; }
+  .hero-kicker-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 9px 14px;
-    background: var(--surface-2);
-    border-top: 1px solid var(--line);
+    gap: 12px 20px;
+    flex-wrap: wrap;
+  }
+  .hero-proof {
     font-size: 12.5px;
-  }
-  .studio-tagline {
-    color: var(--text-2);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .studio-dl {
-    flex: none;
     font-weight: 600;
-    color: var(--accent);
-    padding: 3px 10px;
+    color: var(--text);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 4px 12px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    white-space: nowrap;
-    transition: background-color 0.15s var(--ease-out);
   }
-  .studio-dl:hover {
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  .hero h1 {
+    font-size: clamp(48px, 8.2vw, 114px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    font-weight: 750;
+    margin: 16px 0 24px;
   }
-  .stage-dark {
-    display: none;
+  .hero-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px 36px;
+    flex-wrap: wrap;
   }
-  :global(:root[data-theme='dark']) .stage-has-dark .stage-light {
-    display: none;
+  .hero-cta-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .free-note {
+    font-size: 12.5px;
+    color: var(--text-2);
+    letter-spacing: -0.01em;
   }
-  :global(:root[data-theme='dark']) .stage-has-dark .stage-dark {
+  .ticker {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 38px;
+    border-top: 1px solid var(--line);
+  }
+  .ticker > div { padding: 18px 0 4px; }
+  .ticker > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .ticker b {
     display: block;
+    font-size: clamp(28px, 3.3vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .ticker span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-2);
   }
 
-  /* Interactive macOS App Dock Strip */
-  .app-dock {
-    margin-top: 20px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px 14px;
-    max-width: 100%;
-    flex-wrap: wrap;
-    background: var(--glass);
-    backdrop-filter: saturate(180%) blur(22px);
-    -webkit-backdrop-filter: saturate(180%) blur(22px);
-    border: 1px solid var(--line-strong);
-    border-radius: 22px;
-    box-shadow: var(--shadow), var(--specular);
-  }
-  .dock-item {
+  .collage {
     position: relative;
-    display: inline-flex;
+    height: 540px;
+    margin-top: 38px;
+  }
+  .col-item {
+    position: absolute;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.22), 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--line);
+    background: var(--dk);
+  }
+  .col-item img { width: 100%; height: auto; display: block; }
+  .collage .c1 { width: 44%; left: 0; top: 64px; opacity: 0.96; }
+  .collage .c3 { width: 44%; right: 0; top: 82px; opacity: 0.96; }
+  .collage .c2 { width: 62%; left: 19%; top: 0; z-index: 2; }
+
+  /* ---------- 2. MENUBAR THEATER ---------- */
+  .mb { padding: 120px 0 128px; }
+  .mb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .mb-lede { max-width: 370px; }
+
+  .menubar {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 2px;
+    gap: 22px;
+    height: 38px;
+    padding: 0 18px;
     border-radius: 12px;
-    transition: transform 0.24s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--dkline);
+    font-size: 13px;
+    color: #d4d4d8;
   }
-  .dock-item:hover,
-  .dock-item:focus-visible {
-    transform: translateY(-5px) scale(1.16);
-    z-index: 2;
+  .mb-left { display: flex; gap: 20px; color: #a1a1aa; }
+  .mb-left b { color: #f5f5f7; font-weight: 600; }
+  .mb-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .mbi {
+    width: 30px;
+    height: 26px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    transition: background-color 0.2s var(--ease-out);
   }
-  .dock-item.is-active::after {
+  .mbi:hover { background: rgba(255, 255, 255, 0.08); }
+  .mbi.on { background: rgba(255, 255, 255, 0.16); }
+  .mbi.on::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -6px;
     left: 50%;
     width: 4px;
     height: 4px;
+    margin-left: -2px;
     border-radius: 50%;
-    background: var(--text-2);
-    transform: translateX(-50%);
+    background: var(--accent);
   }
-  .dock-tip {
-    position: absolute;
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 12px;
-    font-weight: 550;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    box-shadow: var(--shadow-sm);
-    transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+  .clock { margin-left: 14px; color: #f5f5f7; font-size: 12.5px; white-space: nowrap; }
+
+  .drop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: 56px;
+    align-items: start;
+    margin-top: 28px;
+    min-height: 520px;
   }
-  .dock-item:hover .dock-tip,
-  .dock-item:focus-visible .dock-tip {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  .drop > * { min-width: 0; }
+  .drop-copy { padding-top: 16px; }
+  .mb-app-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 22px;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .mb-pane p {
+    color: var(--dk-text-2);
+    margin: 16px 0 24px;
+    font-size: 16px;
+    max-width: 480px;
+  }
+  .mb-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--dkline);
+  }
+  .mb-list button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--dkline);
+    text-align: left;
+    color: var(--dk-text-2);
+    font-size: 14.5px;
+    transition: color 0.16s var(--ease-out);
+  }
+  .mb-list button:hover { color: #e4e4e7; }
+  .mb-list button.on { color: #ffffff; font-weight: 560; }
+  .mb-list button.on::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
-  /* ---------- Metrics Strip ---------- */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    margin: 40px auto 0;
-    max-width: 980px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
+  .drop-shot { display: flex; justify-content: flex-end; }
+  .mb-shot-pane img {
+    max-height: 540px;
+    width: auto;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .stat {
+
+  /* ---------- 3. PERSONA PICKER ---------- */
+  .persona { padding: 120px 0; }
+  .ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 34px 0 40px; }
+  .ptabs button {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-size: 14.5px;
+    font-weight: 560;
+    color: var(--text-2);
     background: var(--surface);
-    padding: 24px 16px;
+    transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
   }
-  .stat strong {
-    display: block;
-    font-size: 27px;
-    letter-spacing: -0.025em;
+  .ptabs button:hover { color: var(--text); border-color: var(--text-3); }
+  .ptabs button.on {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .pbody {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .pbody > * { min-width: 0; }
+  .plist { display: flex; flex-direction: column; }
+  .pitem {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+    transition: opacity 0.16s var(--ease-out);
+  }
+  .pitem:first-child { border-top: 0; }
+  .pitem:hover b { color: var(--accent); }
+  .pitem-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .pitem b { font-size: 16px; letter-spacing: -0.015em; transition: color 0.16s var(--ease-out); }
+  .pitem-ver { font-size: 12px; color: var(--text-3); }
+  .pitem p { font-size: 14px; color: var(--text-2); margin-top: 3px; line-height: 1.55; }
+  .pfoot { margin-top: 20px; }
+
+  .pshot {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.14);
+  }
+  .pshot img { width: 100%; height: auto; display: block; }
+
+  /* ---------- 4. FAMILY SHELF ---------- */
+  .shelf { padding: 112px 0; }
+  .shelf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .shelf-meta { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+  .shelf-lede { font-size: 16px; }
+  .shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 44px;
+  }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 206px;
+    min-width: 0;
+    transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s var(--ease-out);
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--line-strong);
+  }
+  .tile b {
+    font-size: 13.5px;
+    font-weight: 660;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .tile p {
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.48;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tile-ver { font-size: 11.5px; color: var(--text-3); }
+  .tile.more-tile {
+    background: var(--dk);
+    border-color: var(--dkline);
+    color: #ffffff;
+    justify-content: space-between;
+  }
+  .tile.more-tile b { color: #ffffff; font-size: 15px; }
+  .tile.more-tile p { color: var(--dk-text-2); -webkit-line-clamp: 4; }
+  .tile.more-tile span { color: var(--accent); font-size: 13px; font-weight: 600; }
+
+  /* ---------- 5. AETHER HUB ---------- */
+  .hub { padding: 128px 0; }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .hub-grid > * { min-width: 0; }
+  .hub-points {
+    list-style: none;
+    margin: 28px 0 34px;
+    display: grid;
+    gap: 18px;
+  }
+  .hub-points li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .hub-points li i {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 13px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
     color: var(--text);
   }
-  .stat span {
+  .hub-points li b { display: block; font-size: 15.5px; color: var(--text); }
+  .hub-points li span { color: var(--text-2); font-size: 14px; line-height: 1.55; }
+
+  .win {
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .win-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--soft);
+  }
+  .win-top i { width: 11px; height: 11px; border-radius: 50%; background: var(--surface-3); }
+  .win-seg {
+    margin: 0 auto;
+    display: flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--surface-3);
+    font-size: 12.5px;
+  }
+  .win-seg button {
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: var(--text-2);
+    font-weight: 500;
+    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+  }
+  .win-seg button.on {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+  .win-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .win-row:first-child { border-top: 0; }
+  .win-row b { display: block; color: var(--text); font-weight: 620; }
+  .win-row small { display: block; color: var(--text-3); font-size: 11.5px; }
+  .bundle-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .bundle-dot::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pill {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .pill.upd { background: var(--accent); color: #ffffff; }
+  .pill.ok { color: var(--text-3); }
+  .pill.get { background: var(--soft); color: var(--text); border: 1px solid var(--line); }
+  .win-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--soft);
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+
+  /* ---------- 6. SHIPPING LOG ---------- */
+  .log { padding: 120px 0; }
+  .log-lede { margin-top: 16px; max-width: 640px; }
+  .log-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: 44px;
+  }
+  .log-grid > * { min-width: 0; }
+
+  .heat-wrap { overflow-x: auto; padding-bottom: 6px; max-width: 100%; }
+  .heat-months { display: flex; height: 20px; font-size: 12px; color: var(--text-3); }
+  .heat-months span { width: 27px; flex: none; white-space: nowrap; }
+  .heat {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 22px);
+    gap: 5px;
+    width: max-content;
+  }
+  .heat i {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: #e6e6e4;
+    display: block;
+  }
+  .heat i[data-l='1'] { background: #c9c9cc; }
+  .heat i[data-l='2'] { background: #8e8e94; }
+  .heat i[data-l='3'] { background: #4a4a50; }
+  .heat i[data-l='4'] { background: #0e0e10; }
+  .heat i.future { opacity: 0.35; }
+  .heat i.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  :global(:root[data-theme='dark']) .heat i { background: #1d1d22; }
+  :global(:root[data-theme='dark']) .heat i[data-l='1'] { background: #36363f; }
+  :global(:root[data-theme='dark']) .heat i[data-l='2'] { background: #646470; }
+  :global(:root[data-theme='dark']) .heat i[data-l='3'] { background: #a8a8b4; }
+  :global(:root[data-theme='dark']) .heat i[data-l='4'] { background: #f5f5f7; }
+
+  .heat-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .heat-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; background: #e6e6e4; }
+  .heat-legend i[data-l='1'] { background: #c9c9cc; }
+  .heat-legend i[data-l='2'] { background: #8e8e94; }
+  .heat-legend i[data-l='3'] { background: #4a4a50; }
+  .heat-legend i[data-l='4'] { background: #0e0e10; }
+  :global(:root[data-theme='dark']) .heat-legend i { background: #1d1d22; }
+  :global(:root[data-theme='dark']) .heat-legend i[data-l='1'] { background: #36363f; }
+  :global(:root[data-theme='dark']) .heat-legend i[data-l='2'] { background: #646470; }
+  :global(:root[data-theme='dark']) .heat-legend i[data-l='3'] { background: #a8a8b4; }
+  :global(:root[data-theme='dark']) .heat-legend i[data-l='4'] { background: #f5f5f7; }
+  .heat-legend i.leg-today { background: var(--surface); outline: 2px solid var(--accent); }
+  .leg-sep { margin: 0 2px; }
+
+  .bars { margin-top: 34px; display: grid; gap: 10px; }
+  .bar {
+    display: grid;
+    grid-template-columns: 24px 154px minmax(0, 1fr) 44px;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .bar:hover .bar-name { color: var(--accent); }
+  .bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.16s var(--ease-out); }
+  .bar .track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .bar .track i { display: block; height: 100%; border-radius: 999px; background: var(--text); }
+  .bar-n { text-align: right; color: var(--text-2); font-size: 12.5px; }
+
+  .rel {
+    display: grid;
+    grid-template-columns: 54px 32px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .rel:first-child { border-top: 0; padding-top: 0; }
+  .rel:hover b { color: var(--accent); }
+  .rel .d { font-size: 12.5px; color: var(--text-3); padding-top: 3px; }
+  .rel-copy { min-width: 0; }
+  .rel b { display: block; font-size: 14px; color: var(--text); transition: color 0.16s var(--ease-out); }
+  .rel b .mono { font-weight: 500; color: var(--text-2); margin-left: 6px; }
+  .rel p {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .log-all-btn { margin-top: 18px; }
+
+  /* ---------- 7. WORKSHOP LAB ---------- */
+  .lab { padding: 120px 0; }
+  .lab-lede { margin-top: 16px; }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 44px;
+  }
+  .lcard {
+    border: 1px solid var(--dkline);
+    border-radius: 20px;
+    padding: 24px;
+    background: var(--dk2);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 280px;
+    min-width: 0;
+  }
+  .lcard .ic {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #222228;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 18px;
+    color: #d4d4d8;
+    overflow: hidden;
+  }
+  .lcard .ic img { width: 52px; height: 52px; object-fit: contain; }
+  .lcard .st {
+    font-size: 12px;
+    color: var(--dk-text-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lcard .st::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #71717a;
+  }
+  .lcard .st.beta::before { background: var(--accent); }
+  .lcard b { font-size: 18px; letter-spacing: -0.02em; color: #ffffff; }
+  .lcard p { color: var(--dk-text-2); font-size: 14px; flex: 1; line-height: 1.55; }
+  .lab-want {
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--dkline-strong);
+    color: #f5f5f7;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 0 14px;
+    transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+  }
+  .lab-want:hover { background: rgba(255, 255, 255, 0.08); }
+  .lab-want.done { background: #f5f5f7; color: #0b0b0d; border-color: #f5f5f7; }
+
+  /* ---------- 8. BENCHMARKS ---------- */
+  .bench { padding: 120px 0; }
+  .btable { width: 100%; border-collapse: collapse; margin-top: 40px; }
+  .btable th, .btable td {
+    text-align: left;
+    padding: 24px 12px 24px 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .btable th { width: 25%; font-weight: 640; }
+  .bapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .bapp:hover { color: var(--accent); }
+  .btable td b {
+    display: block;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .btable td span {
     display: block;
     margin-top: 4px;
     font-size: 13px;
-    color: var(--text-3);
+    color: var(--text-2);
   }
-  .foot {
-    font-size: 12px;
-    margin-top: 12px;
-  }
+  .bench-note { font-size: 13px; color: var(--text-3); margin-top: 16px; }
 
-  /* ---------- Apps Filter & Search ---------- */
-  .apps-head {
-    margin-bottom: 24px;
+  /* ---------- 9. DEVELOPER LETTER ---------- */
+  .letter { padding: 128px 0; }
+  .letter blockquote {
+    margin-top: 24px;
+    font-size: clamp(26px, 3.2vw, 40px);
+    line-height: 1.32;
+    letter-spacing: -0.03em;
+    font-weight: 620;
+    max-width: 900px;
+    color: var(--text);
   }
-  .apps-toolbar {
+  .sig {
+    margin-top: 32px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .cat-tabs {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    max-width: 100%;
-  }
-  .cat-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 0;
-    background: transparent;
-    color: var(--text-2);
-    font-size: 13.5px;
-    font-weight: 500;
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-  }
-  .cat-count {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--text) 7%, transparent);
-    color: var(--text-3);
-  }
-  .cat-tab[aria-pressed='true'] .cat-count {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .cat-tab:hover {
-    color: var(--text);
-  }
-  .cat-tab[aria-pressed='true'] {
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 600;
-    box-shadow: var(--shadow-sm);
-  }
-  :global(:root[data-theme='dark']) .cat-tab[aria-pressed='true'] {
-    background: var(--surface-3);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.35);
-  }
-
-  .app-search {
-    height: 40px;
-    min-width: 240px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-3);
-    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-  }
-  .app-search:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  .app-search input {
-    width: 100%;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 13.5px;
-  }
-  .app-search input::placeholder {
-    color: var(--text-3);
-  }
-
-  .results-count {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 12.5px;
-    font-variant-numeric: tabular-nums;
-  }
-  .empty-apps {
-    padding: 56px 24px;
-    text-align: center;
-    border-style: dashed;
-    box-shadow: none;
-    color: var(--text-2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .empty-apps strong {
-    color: var(--text);
-    font-size: 18px;
-    font-weight: 640;
-  }
-  .empty-apps span {
-    margin-top: 6px;
     font-size: 14px;
+    color: var(--text-2);
   }
-  .empty-reset {
-    margin-top: 18px;
-  }
-  .download-note {
-    margin-top: 16px;
-    font-size: 12px;
-    text-align: center;
-  }
-  .soon {
-    margin-top: 16px;
-    font-size: 14px;
-    text-align: center;
-  }
-
-  /* ---------- Philosophy & Apple Silicon Banner ---------- */
-  .pcard {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-  }
-  .pcard-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .pnum {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-3);
-    letter-spacing: 0.08em;
-    font-variant-numeric: tabular-nums;
-  }
-  .pico {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text);
+  .sig-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--dk);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
     display: grid;
     place-items: center;
+    flex: none;
   }
-  .pcard h3 {
-    font-size: 18px;
-    font-weight: 640;
-    letter-spacing: -0.02em;
-    margin: 28px 0 8px;
-  }
-  .pcard p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+  .sig b { display: block; color: var(--text); font-weight: 650; }
+  .sig span { font-size: 13px; color: var(--text-2); }
+  .sig-more { margin-left: auto; }
 
-  .silicon {
-    margin-top: 20px;
-    border-radius: var(--radius-lg);
-    padding: 44px;
-    background:
-      radial-gradient(75% 100% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 62%),
-      #0c0d12;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-lg);
-    color: #f5f5f7;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 40px;
-    align-items: center;
-  }
-  .silicon-eyebrow {
-    color: #2997ff;
-  }
-  .silicon h3 {
-    font-size: clamp(26px, 3.2vw, 34px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin-top: 12px;
-    color: #f5f5f7;
-  }
-  .silicon p {
-    color: #a1a1aa;
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.6;
-    max-width: 520px;
-  }
-  .silicon-specs {
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .spec-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 15px 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.075);
-  }
-  .spec-row:first-child {
-    border-top: 0;
-  }
-  .spec-key {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .spec-tag {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #a1a1aa;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 2px 7px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .spec-label {
-    font-size: 12.5px;
-    color: #71717a;
-    white-space: nowrap;
-  }
-  .spec-val {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: #f5f5f7;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- Recent Updates (Linear Changelog) ---------- */
-  .updates-sec {
-    padding-top: 20px;
-  }
-  .updates {
-    padding: 0;
-    overflow: hidden;
-  }
-  .up {
-    display: grid;
-    grid-template-columns: minmax(240px, 310px) minmax(0, 1fr) auto;
-    gap: 20px;
-    align-items: center;
-    padding: 16px 24px;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
-    transition: background-color 0.2s var(--ease-out);
-  }
-  .up:first-child {
-    border-top: 0;
-  }
-  .up:hover {
-    background: var(--surface-2);
-  }
-  .up-id {
+  /* ---------- FLOATING STICKY HOMEPAGE BAR ---------- */
+  .sticky-home {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 120px);
+    z-index: 60;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-width: 0;
-  }
-  .up-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  .up-name {
-    font-weight: 620;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .up-ver {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 550;
-    font-variant-numeric: tabular-nums;
-    padding: 2px 8px;
+    padding: 8px 8px 8px 18px;
     border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text-2);
-    white-space: nowrap;
-  }
-  .up-summary {
-    color: var(--text-2);
+    background: rgba(14, 14, 16, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #ffffff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s var(--ease-out);
     font-size: 14px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
+    max-width: calc(100vw - 24px);
   }
-  .up-tail {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    white-space: nowrap;
-  }
-  .up-tail time {
-    color: var(--text-3);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-  }
-  .up-arrow {
-    color: var(--text-3);
-    transition: transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
-  }
-  .up:hover .up-arrow {
-    color: var(--accent);
-    transform: translateX(3px);
+  .sticky-home.show { transform: translate(-50%, 0); }
+  .sticky-home b { white-space: nowrap; }
+  .sticky-home .sh-sub { color: #a1a1aa; font-size: 12.5px; white-space: nowrap; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1120px) {
+    .shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
-    .hero {
-      padding: 64px 0 40px;
-    }
-    .apps-toolbar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .app-search {
-      width: 100%;
-    }
-    .silicon {
-      grid-template-columns: 1fr;
-      padding: 32px;
-      gap: 28px;
-    }
-    .up {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px 16px;
-    }
-    .up-summary {
-      grid-column: 1 / -1;
-      order: 3;
-    }
+    .ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ticker > div + div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .ticker > div:nth-child(3),
+    .ticker > div:nth-child(4) { border-top: 1px solid var(--line); }
+
+    .collage { height: auto; margin-top: 36px; }
+    .collage .c1, .collage .c3 { display: none; }
+    .collage .c2 { position: static; width: 100%; }
+
+    .drop, .pbody, .hub-grid, .log-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .drop { min-height: 0; }
+    .drop-shot { justify-content: center; }
+    .mb-shot-pane img { max-height: 440px; }
+    .mb-left { display: none; }
+
+    .btable tr { display: block; border-top: 1px solid var(--line); padding: 16px 0; }
+    .btable th, .btable td { display: block; width: auto; padding: 8px 0; border-top: 0; }
+    .sig-more { margin-left: 0; width: 100%; }
   }
-  @media (max-width: 640px) {
-    .hero {
-      padding: 52px 0 36px;
-    }
-    .hero-center h1 {
-      font-size: clamp(38px, 11vw, 54px);
-    }
-    .hero-notes {
-      gap: 8px 16px;
-      font-size: 12.5px;
-    }
-    .stage-wrap {
-      margin-top: 38px;
-    }
-    .studio-window {
-      border-radius: 14px;
-    }
-    .studio-bar {
-      height: 36px;
-      padding: 0 12px;
-    }
-    .studio-title {
-      font-size: 12px;
-    }
-    .studio-ver,
-    .studio-zoom {
-      display: none;
-    }
-    .studio-screen {
-      padding: 8px;
-    }
-    .studio-foot {
-      padding: 8px 12px;
-    }
-    .studio-link {
-      font-size: 12px;
-      padding: 3px 6px;
-    }
-    .app-dock {
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: 18px;
-    }
-    .dock-item :global(.product-icon) {
-      --icon-size: 32px !important;
-    }
-    .dock-item.is-active::after {
-      bottom: -4px;
-    }
-    .dock-tip {
-      display: none;
-    }
-    .stats {
-      grid-template-columns: 1fr 1fr;
-      margin-top: 32px;
-    }
-    .stat {
-      padding: 18px 12px;
-    }
-    .stat strong {
-      font-size: 22px;
-      white-space: nowrap;
-    }
-    .cat-tabs {
-      border-radius: 16px;
-      width: 100%;
-    }
-    .cat-tab {
-      flex: 1 1 auto;
-      text-align: center;
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-    .silicon {
-      padding: 24px 20px;
-      border-radius: var(--radius);
-    }
-    .spec-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      padding: 12px 14px;
-    }
-    .spec-val {
-      text-align: left;
-      font-size: 12.5px;
-    }
-    .up {
-      padding: 14px 16px;
-    }
-    .up-summary {
-      white-space: normal;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-center .btn span,
-    .dock-item,
-    .dock-tip,
-    .up,
-    .up-arrow {
-      transition: none;
-    }
-    .dock-item:hover,
-    .dock-item:focus-visible,
-    .hero-center .btn:hover span,
-    .up:hover .up-arrow {
-      transform: none;
-    }
+
+  @media (max-width: 560px) {
+    .hero { padding-top: 36px; }
+    .hero h1 { font-size: 44px; }
+    .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-grid { grid-template-columns: 1fr; }
+    .mb, .persona, .shelf, .hub, .log, .lab, .bench, .letter { padding: 80px 0; }
+    .bar { grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 36px; }
+    .sticky-home .sh-sub { display: none; }
   }
 </style>

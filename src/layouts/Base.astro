@@ -5,41 +5,53 @@ import ReplyNotifications from '../components/ReplyNotifications.astro';
 import BrandMark from '../components/BrandMark.astro';
 import ScreenshotLightbox from '../components/ScreenshotLightbox.astro';
 import { getApps } from '../lib/apps';
-import { altHref, href, site, t, ui, type Lang } from '../lib/i18n';
+import { altHref, href, site, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
-  /** 页面标题（会自动加上站点名） */
+  /** 页面标题（会自动加上站点名，除非提供 rawTitle） */
   title?: string;
+  /** 完整 SEO 标题（原样输出到 <title>） */
+  rawTitle?: string;
   description?: string;
   /** 分享预览图（绝对或站内路径） */
   image?: string;
   /** 导航中高亮的项 */
-  current?: 'apps' | 'news' | 'about' | 'support';
+  current?: 'apps' | 'log' | 'lab' | 'news' | 'about' | 'support';
   /** 独立页面（如 404）：没有另一种语言的对应页，也不输出 canonical */
   standalone?: boolean;
+  /** 禁止搜索引擎收录但继续传递站内权重（用于历史版本详情页） */
+  noindex?: boolean;
+  /** 自定义 canonical 站内路径（如历史版本页指向 /releases/ 枢纽页） */
+  canonicalPath?: string;
+  /** 结构化数据 JSON-LD */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { lang, title, description, image, current, standalone = false } = Astro.props;
+const { lang, title, rawTitle, description, image, current, standalone = false, noindex = false, canonicalPath, jsonLd } = Astro.props;
 const u = ui[lang];
 const zh = lang === 'zh';
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${u.tagline}`;
+const fullTitle = rawTitle ?? (title ? `${title} · ${site.name}` : `${site.name} · ${u.tagline}`);
 const desc = description ?? u.description;
 const path = Astro.url.pathname;
 const isAdmin = path.startsWith('/admin');
 const zhPath = standalone ? '/' : lang === 'zh' ? path : altHref(path, 'en');
 const enPath = standalone ? '/en/' : lang === 'en' ? path : altHref(path, 'zh');
-const canonical = new URL(path, Astro.site);
+const canonical = new URL(canonicalPath ?? path, Astro.site);
 const ogImage = new URL(image ?? '/og.png', Astro.site);
+
 const nav = [
-  { key: 'apps', label: u.nav.apps, to: href(lang, '/#apps') },
-  { key: 'why', label: u.nav.why, to: href(lang, '/#why') },
-  { key: 'news', label: u.nav.news, to: href(lang, '/news/') },
-  { key: 'about', label: u.nav.about, to: href(lang, '/about/') },
-  { key: 'support', label: u.nav.support, to: href(lang, '/support/') },
+  { key: 'apps', label: zh ? '应用' : 'Apps', to: href(lang, '/apps/') },
+  { key: 'log', label: zh ? '发版日志' : 'Shipping Log', to: href(lang, '/#log') },
+  { key: 'lab', label: zh ? '实验室' : 'Lab', to: href(lang, '/#lab') },
+  { key: 'about', label: zh ? '关于' : 'About', to: href(lang, '/about/') },
 ];
+
 const allApps = isAdmin ? [] : await getApps();
-const footerApps = allApps.slice(0, 8);
 const totalApps = allApps.length;
+const featuredIds = ['aetherroute', 'aethermail', 'aetherterm', 'notchquota'];
+const footerSpotlight = featuredIds
+  .map((id) => allApps.find((a) => a.id === id))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
 ---
 <!doctype html>
 <html lang={u.htmlLang}>
@@ -56,17 +68,23 @@ const totalApps = allApps.length;
     <meta name="description" content={desc} />
     {standalone ? <meta name="robots" content="noindex" /> : (
       <>
+        {noindex && <meta name="robots" content="noindex, follow" />}
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, Astro.site)} />
-        <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
-        <link rel="alternate" hreflang="x-default" href={new URL(zhPath, Astro.site)} />
+        {!noindex && (
+          <>
+            <link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, Astro.site)} />
+            <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+            <link rel="alternate" hreflang="x-default" href={new URL(zhPath, Astro.site)} />
+          </>
+        )}
       </>
     )}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
@@ -88,21 +106,32 @@ const totalApps = allApps.length;
         };
         apply();
         mq.addEventListener('change', apply);
-        addEventListener('pageshow', (e) => e.persisted && apply()); // 前进/后退缓存恢复时，同步在其他页面做的选择
+        addEventListener('pageshow', (e) => e.persisted && apply());
         try { localStorage.removeItem('theme'); } catch (_) {}
       })();
     </script>
   </head>
   <body>
     <a class="skip" href="#content">{u.skip}</a>
-    <nav class="nav" aria-label={zh ? '主导航' : 'Main'}>
+    <header class="nav">
       <div class="wrap">
-        <a class="brand" aria-label={site.name} href={href(lang)}><BrandMark /><span class="brand-name">{site.name}</span></a>
-        <div class="links">
-          {nav.map((n) => <a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
-        </div>
+        <a class="brand" aria-label={site.name} href={href(lang)}>
+          <BrandMark />
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <nav class="links" aria-label={zh ? '主导航' : 'Main'}>
+          {nav.map((n) => (
+            <a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
         <div class="nav-r">
-          <a class="icon-btn" data-language-switch href={lang === 'zh' ? enPath : zhPath} hreflang={lang === 'zh' ? 'en' : 'zh-CN'} aria-label={u.switchLangLabel}>{u.switchLang}</a>
+          <a
+            class="icon-btn lang-btn"
+            data-language-switch
+            href={lang === 'zh' ? enPath : zhPath}
+            hreflang={lang === 'zh' ? 'en' : 'zh-CN'}
+            aria-label={u.switchLangLabel}
+          >{u.switchLang}</a>
           <button class="icon-btn icon-sq" type="button" data-theme-toggle aria-label={u.theme} title={u.theme}>
             <svg class="theme-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
@@ -114,6 +143,11 @@ const totalApps = allApps.length;
           </button>
           <ReplyNotifications lang={lang} />
           <AuthMenu lang={lang} />
+          {!isAdmin && (
+            <a class="btn btn-acc btn-sm nav-hub-cta" href={href(lang, '/#hub')}>
+              {zh ? '下载 Aether Hub' : 'Get Aether Hub'}
+            </a>
+          )}
           <details class="menu">
             <summary class="icon-btn icon-sq" aria-label={zh ? '菜单' : 'Menu'}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -122,12 +156,18 @@ const totalApps = allApps.length;
               </svg>
             </summary>
             <div class="menu-panel">
-              {nav.map((n) => <a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+              {nav.map((n) => (
+                <a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+              ))}
+              <a href={href(lang, '/news/')} aria-current={current === 'news' ? 'page' : undefined}>{u.news.title}</a>
+              <a href={href(lang, '/support/')} aria-current={current === 'support' ? 'page' : undefined}>{u.nav.support}</a>
+              <div class="menu-sep"></div>
+              <a class="menu-cta" href={href(lang, '/#hub')}>{zh ? '下载 Aether Hub' : 'Get Aether Hub'}</a>
             </div>
           </details>
         </div>
       </div>
-    </nav>
+    </header>
     <main id="content">
       <slot />
     </main>
@@ -146,49 +186,45 @@ const totalApps = allApps.length;
         </div>
       </footer>
     ) : (
-      <footer class="footer footer-dir">
+      <footer class="footer footer-workshop">
         <div class="wrap">
-          <div class="footer-grid">
-            <div class="footer-brand-col">
-              <a class="f-brand" href={href(lang)}>
-                <BrandMark />
-                <span>{site.name}</span>
-              </a>
-              <p class="f-bio">
+          <div class="foot-big" aria-hidden="true">{site.name}</div>
+          <div class="foot-cols">
+            <div class="foot-bio-col">
+              <p>
                 {zh
-                  ? `专为 Apple M 系列芯片深度优化的原生 Mac 软件家族，由${t(site.author, lang)}独立打造。`
-                  : `Native macOS apps deeply optimized for Apple M-series chips, crafted by ${t(site.author, lang)}.`}
+                  ? '为 Apple 芯片写的原生 Mac 软件。独立开发，公开发版。'
+                  : 'Native Mac software written for Apple silicon. Independent, shipping in public.'}
               </p>
-              <span class="f-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="6" y="6" width="12" height="12" rx="2" />
-                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-                </svg>
-                {zh ? 'Apple M 系列芯片 · 原生 macOS' : 'Apple M-Series · Native macOS'}
-              </span>
             </div>
-            <div class="footer-col">
-              <h2 class="f-heading">{zh ? '软件作品' : 'Apps'}</h2>
-              {footerApps.map((app) => (
+            <div class="foot-col">
+              <h2>{zh ? '应用' : 'Apps'}</h2>
+              <a href={href(lang, '/apps/')}>{zh ? `全部 ${totalApps} 款` : `All ${totalApps} apps`}</a>
+              {footerSpotlight.map((app) => (
                 <a href={href(lang, `/apps/${app.id}/`)}>{app.data.name}</a>
               ))}
-              <a class="f-more" href={href(lang, '/#apps')}>{zh ? `全部 ${totalApps} 款应用 →` : `All ${totalApps} apps →`}</a>
             </div>
-            <div class="footer-col">
-              <h2 class="f-heading">{zh ? '支持与动态' : 'Support & News'}</h2>
+            <div class="foot-col">
+              <h2>{zh ? '工坊' : 'Workshop'}</h2>
+              <a href={href(lang, '/#log')}>{zh ? '发版日志' : 'Shipping Log'}</a>
               <a href={href(lang, '/news/')}>{u.news.title}</a>
-              <a href={href(lang, '/support/')}>{u.nav.support}</a>
-              <a href={href(lang, '/feedback/')}>{u.feedback.title}</a>
-              <a href={href(lang, '/about/')}>{u.nav.about}</a>
+              <a href={href(lang, '/#lab')}>{zh ? '实验室' : 'Lab'}</a>
+              <a href={href(lang, '/#hub')}>Aether Hub</a>
             </div>
-            <div class="footer-col">
-              <h2 class="f-heading">{zh ? '条款与社区' : 'Legal & Community'}</h2>
-              <a href={href(lang, '/privacy/')}>{u.privacy}</a>
+            <div class="foot-col">
+              <h2>{zh ? '支持' : 'Support'}</h2>
+              <a href={href(lang, '/support/')}>{zh ? '帮助与文档' : 'Help & docs'}</a>
+              <a href={href(lang, '/feedback/')}>{zh ? '提交反馈' : 'Send feedback'}</a>
+              <a href={href(lang, '/about/')}>{zh ? '关于工坊' : 'About'}</a>
+            </div>
+            <div class="foot-col">
+              <h2>{zh ? '联系' : 'Connect'}</h2>
               <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href={site.telegram} target="_blank" rel="noopener noreferrer">{u.community.nav} ↗</a>
+              <a href={site.telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+              <a href={href(lang, '/privacy/')}>{u.privacy}</a>
             </div>
           </div>
-          <div class="footer-bottom">
+          <div class="foot-bot">
             <span>© {new Date().getFullYear()} {site.name} · {u.madeBy}</span>
             <span>{u.footer}</span>
           </div>
@@ -211,21 +247,20 @@ const totalApps = allApps.length;
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         root.dataset.theme = next;
-        // 切回与系统一致的外观时清除记录，恢复跟随系统
         try {
           if (next === system) localStorage.removeItem('color-scheme');
           else localStorage.setItem('color-scheme', next);
         } catch (_) {}
       });
-      // 点击菜单里的链接后收起手机菜单
       document.querySelectorAll<HTMLAnchorElement>('.menu-panel a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
       );
-      // Keep navigation popovers mutually exclusive, including keyboard activation.
       const navMenus = document.querySelectorAll<HTMLDetailsElement>('.nav details');
-      navMenus.forEach(menu => menu.addEventListener('toggle', () => {
-        if (menu.open) navMenus.forEach(other => { if (other !== menu) other.open = false; });
-      }));
+      navMenus.forEach((menu) =>
+        menu.addEventListener('toggle', () => {
+          if (menu.open) navMenus.forEach((other) => { if (other !== menu) other.open = false; });
+        }),
+      );
       const mobileMenu = document.querySelector<HTMLDetailsElement>('.menu');
       document.addEventListener('click', (event) => {
         if (mobileMenu?.open && !mobileMenu.contains(event.target as Node)) mobileMenu.open = false;
@@ -236,9 +271,29 @@ const totalApps = allApps.length;
           mobileMenu.querySelector('summary')?.focus();
         }
       });
-      matchMedia('(max-width: 900px)').addEventListener('change', () => {
+      matchMedia('(max-width: 960px)').addEventListener('change', () => {
         if (mobileMenu) mobileMenu.open = false;
       });
+      // 隐私友好的单会话来源归因（仅存 sessionStorage 里的 utm_source/ref，零 Cookie、零第三方追踪）
+      (() => {
+        try {
+          const params = new URLSearchParams(location.search);
+          const raw = (params.get('utm_source') || params.get('ref') || '').trim().toLowerCase();
+          if (/^[a-z0-9][a-z0-9._-]{0,31}$/.test(raw)) {
+            sessionStorage.setItem('an_src', raw);
+          }
+          const src = sessionStorage.getItem('an_src');
+          if (src && /^[a-z0-9][a-z0-9._-]{0,31}$/.test(src)) {
+            document.querySelectorAll<HTMLAnchorElement>('a[href^="/api/download/"]').forEach((a) => {
+              const u = new URL(a.href, location.origin);
+              if (!u.searchParams.has('src')) {
+                u.searchParams.set('src', src);
+                a.href = u.pathname + u.search;
+              }
+            });
+          }
+        } catch (_) {}
+      })();
       // 复制 SHA-256
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
         btn.addEventListener('click', async () => {
@@ -248,13 +303,13 @@ const totalApps = allApps.length;
             btn.textContent = btn.dataset.done ?? '✓';
             setTimeout(() => (btn.textContent = label), 1500);
           } catch (_) {
-            // 剪贴板不可用时保留可手动复制的内容，并明确提示。
             const value = btn.previousElementSibling;
             if (value) {
               const range = document.createRange();
               range.selectNodeContents(value);
               const selection = window.getSelection();
-              selection?.removeAllRanges(); selection?.addRange(range);
+              selection?.removeAllRanges();
+              selection?.addRange(range);
             }
             const label = btn.textContent;
             btn.textContent = root.lang.startsWith('zh') ? '请手动复制' : 'Copy manually';
@@ -262,22 +317,16 @@ const totalApps = allApps.length;
           }
         }),
       );
-      // 渐进式滚动显现：仅在允许动画且支持 IntersectionObserver 时启用，首屏与超长等待均兜底可见
+      // 渐进式滚动显现
       const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-      if (
-        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        'IntersectionObserver' in window
-      ) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         const markVisible = (el: Element) => el.classList.add('is-visible');
         const vh = window.innerHeight || document.documentElement.clientHeight;
         const pending: HTMLElement[] = [];
         for (const el of revealNodes) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= vh) {
-            markVisible(el);
-          } else {
-            pending.push(el);
-          }
+          if (rect.top <= vh) markVisible(el);
+          else pending.push(el);
         }
         root.classList.add('reveal-ready');
         if (pending.length > 0) {
@@ -301,11 +350,16 @@ const totalApps = allApps.length;
       }
     </script>
     <style>
-      .icon-sq { width: 32px; padding: 0; }
+      .icon-sq { width: 34px; padding: 0; }
       .theme-sun { display: none; }
       .theme-moon { display: block; }
       :global(:root[data-theme='dark']) .theme-sun { display: block; }
       :global(:root[data-theme='dark']) .theme-moon { display: none; }
+
+      .nav-hub-cta { margin-left: 4px; }
+      @media (max-width: 960px) {
+        .nav-hub-cta { display: none; }
+      }
 
       .menu { display: none; position: relative; }
       .menu > summary { list-style: none; }
@@ -318,114 +372,105 @@ const totalApps = allApps.length;
       .menu-panel {
         position: absolute;
         right: 0;
-        top: 42px;
-        min-width: 200px;
+        top: 44px;
+        min-width: 220px;
         padding: 8px;
-        border-radius: 18px;
+        border-radius: 16px;
         background: var(--surface);
         border: 1px solid var(--line-strong);
-        box-shadow: var(--shadow-lg), var(--specular);
+        box-shadow: var(--shadow-lg);
         display: grid;
         gap: 2px;
         z-index: 60;
       }
       .menu-panel a {
         padding: 10px 14px;
-        border-radius: 12px;
-        font-size: 15px;
+        border-radius: 10px;
+        font-size: 14.5px;
         font-weight: 500;
         color: var(--text-2);
-        transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+        transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
       }
-      .menu-panel a:hover { background: var(--surface-2); color: var(--text); }
-      .menu-panel a[aria-current='page'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-      @media (max-width: 900px) { .menu { display: block; } }
-
-      .footer-dir { padding: 64px 0 44px; background: var(--bg-alt); }
-      .footer-grid {
-        display: grid;
-        grid-template-columns: minmax(240px, 1.55fr) repeat(3, minmax(0, 1fr));
-        gap: 44px;
-      }
-      .footer-brand-col {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      .f-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--text);
-        font-weight: 650;
-        font-size: 16px;
-        letter-spacing: -0.015em;
-      }
-      .f-bio {
-        font-size: 13.5px;
-        line-height: 1.65;
-        color: var(--text-2);
-        max-width: 280px;
-      }
-      .f-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        box-shadow: var(--specular);
-        color: var(--text-2);
-        font-size: 11.5px;
+      .menu-panel a:hover { background: var(--soft); color: var(--text); }
+      .menu-panel a[aria-current='page'] { background: var(--soft); color: var(--text); font-weight: 600; }
+      .menu-sep { height: 1px; background: var(--line); margin: 6px 4px; }
+      .menu-panel a.menu-cta {
+        background: var(--accent);
+        color: #ffffff;
         font-weight: 600;
-        letter-spacing: 0.01em;
+        text-align: center;
+        border-radius: 999px;
+        margin-top: 2px;
       }
-      .footer-col {
+      .menu-panel a.menu-cta:hover { background: var(--accent-2); color: #ffffff; }
+      @media (max-width: 960px) { .menu { display: block; } }
+
+      /* ---------- Monumental Workshop Footer ---------- */
+      .footer-workshop {
+        padding: 90px 0 44px;
+        background: var(--dk);
+        color: var(--dk-text-2);
+      }
+      .foot-big {
+        font-size: clamp(50px, 10.8vw, 162px);
+        font-weight: 750;
+        letter-spacing: -0.06em;
+        line-height: 0.92;
+        color: #f5f5f7;
+        user-select: none;
+      }
+      .foot-cols {
+        display: grid;
+        grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: 64px;
+        padding-top: 32px;
+        border-top: 1px solid var(--dkline);
+      }
+      .foot-bio-col p {
+        color: var(--dk-text-2);
+        max-width: 280px;
+        line-height: 1.65;
+        font-size: 13.5px;
+      }
+      .foot-col {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        min-width: 0;
+        gap: 8px;
       }
-      .f-heading {
+      .foot-col h2 {
         font-size: 12px;
-        font-weight: 650;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text);
+        color: var(--dk-text-3);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
         line-height: 1.4;
-        margin-bottom: 4px;
       }
-      .footer-col a {
+      .foot-col a {
+        color: var(--dk-text-2);
         font-size: 13.5px;
-        line-height: 1.5;
-        color: var(--text-2);
         width: fit-content;
       }
-      .footer-col a:hover { color: var(--text); }
-      .footer-col a.f-more { color: var(--accent); font-weight: 550; margin-top: 2px; }
-      .footer-col a.f-more:hover { color: var(--accent-2); }
-      .footer-bottom {
-        margin-top: 48px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
+      .foot-col a:hover { color: #ffffff; }
+      .foot-bot {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 12px 24px;
         flex-wrap: wrap;
+        margin-top: 48px;
         font-size: 12.5px;
-        color: var(--text-3);
+        color: var(--dk-text-3);
       }
+
       @media (max-width: 900px) {
-        .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-        .footer-brand-col { grid-column: 1 / -1; }
+        .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
+        .foot-bio-col { grid-column: 1 / -1; }
       }
-      @media (max-width: 540px) {
-        .footer-dir { padding: 48px 0 36px; }
-        .footer-grid { gap: 28px 20px; }
-        .footer-bottom { margin-top: 36px; padding-top: 20px; }
+      @media (max-width: 560px) {
+        .footer-workshop { padding: 64px 0 36px; }
+        .foot-big { font-size: clamp(42px, 12vw, 64px); }
+        .foot-bot { margin-top: 36px; }
       }
     </style>
   </body>
