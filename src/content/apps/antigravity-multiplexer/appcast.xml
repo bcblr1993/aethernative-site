@@ -4,23 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>3.5.0</title>
-            <pubDate>Sat, 26 Dec 2026 11:35:13 +0800</pubDate>
-            <sparkle:version>350</sparkle:version>
-            <sparkle:shortVersionString>3.5.0</sparkle:shortVersionString>
+            <title>3.6.0</title>
+            <pubDate>Sat, 26 Dec 2026 11:40:25 +0800</pubDate>
+            <sparkle:version>360</sparkle:version>
+            <sparkle:shortVersionString>3.6.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v3.5.0 (Build 350) — 2026-12-26
+            <description sparkle:format="markdown"><![CDATA[## v3.6.0 (Build 360) — 2026-12-26
 
-### 官方 Antigravity 2.43.1 验证适配与运行日志智能分析
-- 内置官方 Apple Silicon `Antigravity 2.43.1`（`93` 个 `dist/` 模块、`keyring_bypass_offset: 32121472`）签名与哈希验证指纹，命中零延迟快速校验通道。
-- 新增实例**运行日志智能分析器**（`InstanceLogAnalyzer` + `LogInspectorSheet`）：按尾部 `64 KB` 零阻塞读取 `main.log` 与 `language_server.log`，自动剥离 Go `logging before google.Init:` 前缀噪音，精准分级汇总登录凭据、网络/Mesh 通道及内置浏览器视图异常，并支持按级别/来源/关键字过滤与一键复制诊断摘要。
+### 内存深度优化与有界缓存治理
+- **有界缓存与过期字典回收**：为 `TelemetryScanner.parsedTailCache` 引入 `64` 条容量上限与 TTL 淘汰，并在实例刷新与销毁时同步修剪 `metricHistory`、`appBundleSizeCache`、`lastNotifiedStates` 等全部字典，消除多日长驻时的内存缓慢增长。
+- **零重分配进程树采样与静态预编译**：`NativeProcessMonitor.getProcessTreePids` 改为单缓冲区游标广度遍历，减少每轮采样约 `95%` 的短生命周期堆数组分配；静态预编译 `NSRegularExpression` 与 `ISO8601DateFormatter`。
+- **零堆拷贝主实例探测**：`create_instance.py` 的 `inspect_source()` 在已验证通道改用流式 SHA-256 + `16` 字节偏移定点读取，动态通道改用只读 `mmap`，探测峰值内存从约 `460 MB` 降至 `< 8 MB`。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.5.0/Aether-Antigravity-Multiplexer-v3.5.0-macos-arm64.zip" length="3873118" type="application/octet-stream" sparkle:edSignature="BXWOpngxIi6D1Fi2bhyMPaQUS8rZQLSEPFlTeMIhtZy351Wa7le6FCocsZ+Fd3FwrzfcUizD/Ust+0uJlYShAQ=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v3.6.0/Aether-Antigravity-Multiplexer-v3.6.0-macos-arm64.zip" length="3896192" type="application/octet-stream" sparkle:edSignature="zwhj7Z/jsbzY9XNYn5A+OQ2kHwaqR1EHnWnwpiJQjX/itpbf1FQgKgeyJ+0FPdGAXOWbAWqztIaGYA+++HYfAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: aINh1o30LgGhZ9Tp+wS5Hyq0nK+0A15u52KU4I1PaxFaBheMNaEWh1FtJfDjek3mcwmu1fcdsd7aBUJ8ujw3BQ==
-length: 1957
+edSignature: qpvEe4EGWHWxvYPfP/MLR2Vg/gqxcQfn0rTUavDTjbMqSUCVZyqTu7FpHMtQpZmMXPaS0P1BUEwzR9+UToPqBA==
+length: 2164
 -->
