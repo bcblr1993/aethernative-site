@@ -7,8 +7,19 @@ releases:
     github: https://github.com/bcblr1993/ApexTerm/releases/tag/v1.39.0
     sha256: 8616ea92b387becb34029b6ccb63126eb0a6aacb6454045f8953b17dc6a3c2e9
     summary:
-      zh: AetherTerm v1.39.0
-      en: AetherTerm v1.39.0
+      zh: 新增自建 WebDAV 私有云同步、远程监听端口一键本地转发，以及可导出脱敏报告的 SSH 连接诊断。
+      en: Adds self-hosted WebDAV sync, one-click local forwarding for remote listening ports, and SSH connection diagnostics with a redacted report.
+    notes:
+      - title:
+          zh: 新增功能
+          en: New features
+        items:
+          - zh: WebDAV 私有云同步：支持自建 HTTPS WebDAV 服务、连接测试与多设备同步冲突检测。
+            en: "Private WebDAV sync: supports self-hosted HTTPS WebDAV services, connection testing, and multi-device sync conflict detection."
+          - zh: 一键本地端口转发：从远程进程与端口看板直接创建 SSH 本地转发，自动避让端口冲突。
+            en: "One-click local port forwarding: create SSH local forwards directly from the remote process and port dashboard, with automatic port conflict avoidance."
+          - zh: SSH 连接诊断：逐步检查本地配置、DNS、TCP、SSH 协议及协商，支持复制脱敏诊断报告。
+            en: "SSH connection diagnostics: step-by-step checks for local configuration, DNS, TCP, the SSH protocol, and negotiation, with a copyable redacted diagnostic report."
   - version: "1.38.0"
     build: "2026122602"
     date: 2026-12-26
