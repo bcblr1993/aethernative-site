@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.4.0",
+      "build": "2026122601",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.4.0/AetherKey-3.4.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.4.0",
+      "sha256": "bfa0bb392f04bb1f0269f5f25283ee31ab5b2a490fec6eb36827b275653af148",
+      "badge": {
+        "zh": "只读 SQLite mmap 架构瘦身（内存直降 78%）",
+        "en": "Read-only SQLite mmap core lexicon (-78% RAM)"
+      },
+      "summary": {
+        "zh": "核心词库、语言模型与简拼索引全面升级为只读 SQLite mmap 架构，实测物理内存峰值由 193 MB 骤降至 41.5 MB，冷启动与高负载输入更轻快稳定。",
+        "en": "Migrated the core Pinyin lexicon, language model, and weighted Jianpin index to a read-only mmap SQLite store, cutting peak physical memory from 193 MB to 41.5 MB (-78.5%)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "只读 SQLite mmap 内存与冷启动飞跃",
+            "en": "Read-only SQLite mmap memory and cold-start leap"
+          },
+          "items": [
+            {
+              "zh": "新增 CoreLexiconStore 只读 mmap 数据库（core_lexicon.sqlite，覆盖 44.8 万词键、53.5 万词条、1 万预编译简拼索引与 10.7 万语言模型条目），消除启动期百万级 JSON 堆分配与五笔词表扫描。",
+              "en": "Introduced CoreLexiconStore (core_lexicon.sqlite) covering 448K phrase keys, 535K words, 10.2K precomputed Jianpin entries, and 107K LM entries, eliminating eager JSON deserialization and Wubi table scanning at launch."
+            },
+            {
+              "zh": "内置有界热点缓存与无锁文件打开路径，实测物理内存峰值由 193 MB 降至 41.5 MB，全量 161 项测试与防卡死门禁全通过。",
+              "en": "Added bounded hot caches and lock-free connection setup, dropping live physical footprint from 193 MB to 41.5 MB with all 161 tests and hang-gate checks passing."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "/+qIxyMSyecT79GacEHWZwJEizs/awD6uZDMq/Jw+J3trov6B5yXX1d3Qc62G1zMGVFsIdM0T0dSawkNbsbYCg==",
+        "length": 30461354,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.4.0/AetherKey-3.4.0-update.zip"
+      }
+    },
+    {
       "version": "3.3.0",
       "build": "2026122502",
       "date": "2026-12-25",
