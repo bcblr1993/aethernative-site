@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.9.0",
+      "build": "2026122606",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.9.0/AetherKey-3.9.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.9.0",
+      "sha256": "a0fee0a9f880d7388f2932786c0fbdb3b248a56c244e3469f7d229263dabff08",
+      "badge": {
+        "zh": "存储损坏自愈、2000 步全模式压测与延迟 SLA 验收",
+        "en": "Corrupt-file self-healing, 2000-step fuzz & latency SLA"
+      },
+      "summary": {
+        "zh": "新增用户词库/常用语/剪贴板损坏 JSON 自动隔离自愈（.corrupt），完成全模式端到端交互验证、2,000 步随机 Fuzz 与 500 次延迟 SLA 基准（176/176 测试全过）。",
+        "en": "Added automatic .corrupt quarantine self-healing for lexicon/snippet/clipboard JSON files, end-to-end interactive controller verification across all modes, 2,000-step fuzz testing, and a 500-query latency SLA benchmark (176/176 passing)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "数据高可靠自愈与全功能深度压测",
+            "en": "Persistence self-healing and deep full-feature verification"
+          },
+          "items": [
+            {
+              "zh": "UserLexicon、QuickSnippetStore 与 ClipboardHistoryStore 加载损坏 JSON 时自动保留 .corrupt 备份并干净恢复，防止断电截断导致崩溃或覆盖丢数据。",
+              "en": "UserLexicon, QuickSnippetStore, and ClipboardHistoryStore automatically quarantine corrupted JSON files as .corrupt backups and recover cleanly without crashing or silently overwriting data."
+            },
+            {
+              "zh": "完成全模式交互式 AetherInputController 端到端测试、2,000 步全模式 Fuzz 压测、500 次延迟 SLA 基准以及 DMG 与 Sparkle 更新包双层验签，176/176 测试全过。",
+              "en": "Verified end-to-end interactive flows across all 6 input schemes, V-Mode, and U-Mode, passed 2,000-step multi-mode fuzzing and 500-query latency SLA checks, and validated both DMG and Sparkle update archives (176/176 tests)."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "C/ojAtuRP2tZ54rUKxUxgfrnebII++DyvllhJMROKvJg2GaDhY2qNKINDkaUr3IST0lCBbbu56nkG+g+NpmdDA==",
+        "length": 30527511,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.9.0/AetherKey-3.9.0-update.zip"
+      }
+    },
+    {
       "version": "3.8.0",
       "build": "2026122605",
       "date": "2026-12-26",
