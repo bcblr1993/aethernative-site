@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T06:10:25.163Z",
+  "checkedAt": "2026-12-26T13:24:27.963Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -261,26 +261,26 @@
     {
       "id": "aetherscreens",
       "name": "AetherScreens",
-      "version": "3.7.0",
-      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.7.0/AetherScreens-macOS-AppleSilicon-v3.7.0.dmg",
-      "sha256": "b49c84a00ec9e93e7142819b379a395b8d41c1a330bb9db6640149bbdaf7673c",
-      "length": 12614402,
-      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.7.0/AetherScreens-macOS-AppleSilicon-v3.7.0.dmg",
-      "updateLength": 12614402,
-      "edSignature": "azgEi/V1Ql5HSTJ0rCM6ibiEqNBdr6rE06sxQPWM2AC09Cgwu4lvb9FWhPTElp9Ojx6v0b3YwilLECuapnI5CQ==",
+      "version": "3.8.0",
+      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.8.0/AetherScreens-macOS-AppleSilicon-v3.8.0.dmg",
+      "sha256": "44420e5caa2693695649dad629e39193afeaafbfac434121dce04ca1f50f5863",
+      "length": 12712498,
+      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.8.0/AetherScreens-macOS-AppleSilicon-v3.8.0.dmg",
+      "updateLength": 12712498,
+      "edSignature": "q22aO/Z2td+rj69KbFRFFIoIwENsADDovLEpFUvTAMe2R4YgV8QaXRV5+NolVl7aO0qj16M9WrJGzA6HkXLoDw==",
       "appcast": "/apps/aetherscreens/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 12614402,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/1c7a074e-455b-4be3-81d6-290d324e3349",
+          "bytes": 12712498,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/ffaa2a6b-b372-40c8-82ae-541239b67c82",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "b49c84a00ec9e93e7142819b379a395b8d41c1a330bb9db6640149bbdaf7673c",
+          "actual": "44420e5caa2693695649dad629e39193afeaafbfac434121dce04ca1f50f5863",
           "message": "SHA256 一致"
         },
         {
