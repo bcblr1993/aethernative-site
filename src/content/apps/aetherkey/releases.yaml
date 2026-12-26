@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.8.0",
+      "build": "2026122605",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.8.0/AetherKey-3.8.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.8.0",
+      "sha256": "0a5666d7641a060db072b54e07a93cb1e998800a497b0344ac9291a2dca74b2d",
+      "badge": {
+        "zh": "V 模式单位换算、双拼全链路修复与全功能测试矩阵",
+        "en": "V-Mode unit conversions, Double Pinyin fixes & full-feature matrix"
+      },
+      "summary": {
+        "zh": "新增 V 模式六大类离线实用单位换算与算式递归防护，全面修复四种双拼的实时日期时间直出与个人 Bigram 继承，新增端到端全功能测试矩阵并实现 172/172 全通过。",
+        "en": "Added offline V-Mode unit conversions across 6 categories with math recursion guards, fixed live date/time and personal bigram parity across all 4 Double Pinyin layouts, and added a full-feature test matrix (172/172 passing)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "V 模式单位换算与双拼/五笔体验打磨",
+            "en": "V-Mode unit conversions and Double Pinyin / Wubi polish"
+          },
+          "items": [
+            {
+              "zh": "V 模式新增温度、长度、重量、存储容量、速度与面积离线即时换算（如 v37c、v10km、v10kg、v10gb、v100m2），支持完成单位数字直选并加固算式最大递归深度防护。",
+              "en": "Added offline V-Mode conversions for temperature, length, weight, storage, speed, and area with smart digit selection and a 32-level math recursion depth guard."
+            },
+            {
+              "zh": "修复小鹤/微软/自然码/搜狗四种双拼缺失实时日期时间直出与多变体个人 Bigram 加权问题，加固五笔 z 反查过滤，新增 FullFeatureMatrixTests 端到端矩阵验收（172/172 全过）。",
+              "en": "Restored live date/time suggestions, isVMode flags, and personal bigram ranking across all 4 Double Pinyin schemes, tightened Wubi z-lookup filtering, and passed all 172 tests."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "jtNpqgx5NYHQl79o5Zte1jEbGTg+CPcLrsSsPqioIgRWuRwKlggv5XpzvUXRHUC7wRJ6D/mid8lcJEwuEFt2Cw==",
+        "length": 30526599,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.8.0/AetherKey-3.8.0-update.zip"
+      }
+    },
+    {
       "version": "3.7.0",
       "build": "2026122604",
       "date": "2026-12-26",
