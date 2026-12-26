@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.5.0",
+      "build": "2026122602",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.5.0/AetherKey-3.5.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.5.0",
+      "sha256": "e1adae0626a7e7e2414f7d9df9446475799e3eb04e5a2eafff911f4ccf9868f9",
+      "badge": {
+        "zh": "QWERTY 邻键容错与模糊音整句解码",
+        "en": "QWERTY spatial typo tolerance & fuzzy sentence DP"
+      },
+      "summary": {
+        "zh": "新增 QWERTY 键盘邻键单键误触容错、整句模糊音 Lattice 解码与鼻音韵尾边界重分，离线首选准确率回归基准扩充至 80 组全通过。",
+        "en": "Added QWERTY adjacent-key typo recovery, full-sentence fuzzy pinyin lattice decoding, nasal syllable-boundary disambiguation, and an 80-case Top-1 offline accuracy benchmark."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "引擎纠错与整句解码精度跃升",
+            "en": "Typo recovery and sentence decoding accuracy"
+          },
+          "items": [
+            {
+              "zh": "新增 QWERTY 键盘邻键误触容错（如 nohao→你好、woxiamg→我想、zhomgguo→中国、chrngxu→程序、kintian→今天），按语言模型打分并归因规范拼音防污染，严格守卫简拼与输入中前缀。",
+              "en": "Added bounded QWERTY adjacent-key typo recovery ranked by the language model with canonical pinyin attribution and strict guards for Jianpin and live prefixes."
+            },
+            {
+              "zh": "整句 Lattice 动态规划新增模糊音节边与跨音节鼻音边界重分（woquhunan→我去湖南、woyaoyangezhixing→我要严格执行、dangewenjian→单个文件、xiangeini→先给你），80 组离线首选基准与 164 项测试全通过。",
+              "en": "Added fuzzy syllable lattice edges and cross-syllable nasal boundary re-attachment (ng+V and n+V) to full-sentence DP decoding, passing all 80 Top-1 benchmark cases and 164 unit tests."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "OBQdzPFjl1zNiaCoStXn7zHDB7JZVbQk4zPyjpQERIMvA8k3rYPCutwH6baUekEApwrcjZ5iSMkZjJ9fI2oRBA==",
+        "length": 30469804,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.5.0/AetherKey-3.5.0-update.zip"
+      }
+    },
+    {
       "version": "3.4.0",
       "build": "2026122601",
       "date": "2026-12-26",
