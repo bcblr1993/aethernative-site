@@ -1,6 +1,47 @@
 {
   "releases": [
     {
+      "version": "3.6.0",
+      "build": "2026122603",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.6.0/AetherKey-3.6.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.6.0",
+      "sha256": "72d728ff2ad97c1b97152e683d0eda9cb7f50d197735e570b362affc94ceec9a",
+      "badge": {
+        "zh": "模块化架构重构与多屏/远控排障增强",
+        "en": "Modular refactoring, slim installer & diagnostics"
+      },
+      "summary": {
+        "zh": "完成核心引擎与控制器模块化拆分、安装向导二进制瘦身，加固负坐标/虚拟屏候选框边界夹紧，并在设置页新增隐私安全的一键「拷贝诊断摘要」。",
+        "en": "Decomposed core engine and controller modules, slimmed the AetherSetup installer binary to 1.0 MB, hardened virtual-display candidate panel clamping, and added one-click privacy-safe diagnostics."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "工程架构与安装包瘦身",
+            "en": "Modular architecture and slim installer"
+          },
+          "items": [
+            {
+              "zh": "拆分 PinyinLexiconData.swift 与 InputController+RemoteKeyNormalization.swift，精简 AetherSetup 编译依赖至仅含 InputMethodRegistrar（主程序缩减至 1.0 MB）。",
+              "en": "Extracted PinyinLexiconData.swift and InputController+RemoteKeyNormalization.swift, and trimmed AetherSetup dependencies down to InputMethodRegistrar alone (1.0 MB binary)."
+            },
+            {
+              "zh": "加固负坐标副屏与远控虚拟屏的候选面板边界夹紧，并在设置「更新与启动」新增不含个人文本与路径的一键「拷贝诊断摘要」。",
+              "en": "Hardened CandidatePanelPlacement bounds clamping for negative-origin and small virtual displays, and added a one-click privacy-safe Copy Diagnostics Summary button in Updates settings."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "LGX8WXNGlHZfFPINrPZf7qHTXNNeZVsgThvQ7bVn0Xdy3nkpTA/gIvXjUjBTeA7nkW+DeWx3pRsb6kn7eOejCw==",
+        "length": 30481258,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.6.0/AetherKey-3.6.0-update.zip"
+      }
+    },
+    {
       "version": "3.5.0",
       "build": "2026122602",
       "date": "2026-12-26",
