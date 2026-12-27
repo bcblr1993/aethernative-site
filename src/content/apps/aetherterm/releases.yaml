@@ -8,8 +8,25 @@ releases:
     github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.0.0
     sha256: 60bcaa85a2c97475fef31c49172c640a93817453da002a786961971137c99037
     summary:
-      zh: AetherTerm v2.0.0
-      en: AetherTerm v2.0.0
+      zh: 重构动画与进度指示，适配 macOS 26/27 工具栏与弹窗，修复 SFTP 闪烁、Zsh 提示符乱码及多项会话交互问题。
+      en: Reworks animations and progress indicators, adapts toolbars and dialogs for macOS 26/27, and fixes SFTP flicker, Zsh prompt artifacts, and session interactions.
+    notes:
+      - title:
+          zh: 界面与体验优化
+          en: Interface and experience improvements
+        items:
+          - zh: 重构加载动画与进度条，减少工具栏、弹窗和加载界面的闪烁与布局抖动。
+            en: Reworks loading animations and progress bars to reduce toolbar, dialog, and loading-screen flicker and layout jitter.
+          - zh: 优化浅色/深色外观切换、会话编辑与克隆，以及 SFTP 列表和终端连接状态的刷新。
+            en: Improves light/dark appearance switching, session editing and cloning, and refresh behavior in SFTP lists and terminal connection states.
+      - title:
+          zh: 问题修复
+          en: Bug fixes
+        items:
+          - zh: 修复本地与远端 Zsh 提示符显示转义字符的问题，以及已知主机冲突项批量清理不完整的问题。
+            en: Fixes escaped characters appearing in local and remote Zsh prompts, and incomplete bulk cleanup of conflicting known-host fingerprints.
+          - zh: 应用锁启用时自动关闭相关子弹窗；修复自动重连、菜单栏快捷连接、进程监控与云同步等交互问题。
+            en: Closes relevant dialogs when App Lock activates, and fixes interactions involving automatic reconnect, menu-bar quick connect, process monitoring, and cloud sync.
   - version: "1.39.5"
     build: "2026122704"
     date: 2026-12-27
