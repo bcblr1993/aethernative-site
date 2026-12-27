@@ -1,6 +1,38 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.2.0"
+    build: "2026122701"
+    date: 2026-12-27
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.2.0/AetherRoute-4.2.0-build-2026122701-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.2.0
+    sha256: 3c0716bc3594a17e272ab32f79bacc32a0b979312f5e68826ff7f4a371325e13
+    sparkle:
+      edSignature: mPX1Q8nv0GmGfo3uONZujtaxu4eSdquQ0dWdqbaii8b28hXnTHhuRcuV4ZTnpX2kdyc2cV+aBiCD38gyK+trBw==
+      length: 39200839
+    summary:
+      zh: 补齐 Docker/OrbStack 容器宿主域名与飞书、钉钉、企业微信、WPS、小红书等主流应用直连及 Fake-IP 过滤规则；修复卸载沙盒残留清理路径与本地代理双重取消日志噪音；落地 6 路并发互通与双核心独立缓存提速改造；大数据档切页 P95 97.7 ms、最大 111.3 ms、内存中位数 88 MB。
+      en: Adds DIRECT rules, Fake-IP filters, and domestic DNS policies for Docker/OrbStack container hosts and mainstream China workplace apps (Feishu/Lark, DingTalk, WeCom, WPS, Xiaohongshu); fixes sandbox residual cleanup paths in the uninstaller and double-cancel log noise in the local proxy; ships 6-lane parallel protocol interop and split Rust core build caches; achieves 97.7 ms P95 / 111.3 ms max page switches and 88 MB median memory on the large fixture.
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 开发容器与主流国内办公应用兼容增强：新增 Docker/OrbStack（host.docker.internal、gateway.docker.internal、kubernetes.docker.internal、*.docker.internal、*.orb.local）及飞书/Lark、钉钉、企业微信、WPS、小红书等 DIRECT 规则、fake-ip-filter 与国内 nameserver-policy，彻底避免 TUN 模式下 Fake-IP 劫持。
+            en: "Dev container and mainstream China workplace app compatibility: Adds DIRECT rules, fake-ip-filter entries, and domestic nameserver-policy mappings for Docker/OrbStack (host.docker.internal, gateway.docker.internal, kubernetes.docker.internal, *.docker.internal, *.orb.local), Feishu/Lark, DingTalk, WeCom, WPS, and Xiaohongshu to prevent TUN Fake-IP hijacking."
+          - zh: 全链路发布流水线并发提速：12 协议互通升级 6 路端口隔离并发（热缓存 577s → 116s，5× 加速），分离双核心 Rust 缓存（热重编 208s → 4s，52× 加速），并行化许可证生成与 4 阶段 test.sh，并将签名时间戳重试提升至 10 次，全部安全与质量门禁零删减。
+            en: "End-to-end release pipeline parallelization: Runs 12-protocol interop across 6 port-disjoint lanes (577s → 116s warm, 5× faster), splits flow/direct Rust target caches (208s → 4s warm rebuild, 52× faster), parallelizes license generation and 4-phase test.sh, and raises codesign timestamp retries to 10 with zero gates weakened."
+          - zh: 界面切页响应与内存占用优化：大数据档（500 节点 / 1 万规则 / 2,000 活跃连接）切页 P50 / P95 / max 达 72.5 / 97.7 / 111.3 ms（较 4.1.0 最大延迟下降 53%），内存中位数 88 MB、峰值 95 MB 且零增长。
+            en: "Page-switch latency and memory gains: Large fixture (500 nodes / 10k rules / 2,000 active flows) now switches at 72.5 / 97.7 / 111.3 ms (p50 / p95 / max, 53% lower max vs 4.1.0) with 88 MB median, 95 MB peak, and +0 MB growth."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 应用内卸载沙盒残留路径修复：抽取 AppUninstaller.containerResidualRelativePaths(bundleID:)，移除沙盒内无效嵌套 Library/Containers/<bundleID> 路径并在退出前刷新 UserDefaults 落盘。
+            en: "In-app uninstaller sandbox residual path fix: Extracts AppUninstaller.containerResidualRelativePaths(bundleID:) to remove the dead nested Library/Containers/<bundleID> path inside App Sandbox and synchronizes cleared UserDefaults before exit."
+          - zh: 本地代理双重取消与首次启动日志降噪：LANProxySession 原子化追踪取消状态并清理已失效远端连接，消除 is already cancelled, ignoring cancel 日志噪音；将纯净首次安装无配置时的 stage=loadEncryptedProfile missing 降级为 info。
+            en: "Local proxy double-cancel and fresh-launch log cleanup: Tracks cancellation atomically and clears stale remote NWConnections in LANProxySession to eliminate duplicate-cancel warnings, and downgrades stage=loadEncryptedProfile missing on clean installs from error to info."
   - version: "4.1.0"
     build: "2026122601"
     date: 2026-12-26
