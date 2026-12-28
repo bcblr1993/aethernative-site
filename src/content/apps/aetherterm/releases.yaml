@@ -1,5 +1,34 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.0.1"
+    build: "2026122801"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.0.1/AetherTerm-v2.0.1-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.0.1
+    sha256: 1a7fbc25d755e247b01c9c9ea339846ec1ea910644727ed13a89bd6bfcd39b77
+    summary:
+      zh: 重设计侧边栏与多源云同步、会话配置、密钥导入、SFTP 设置及关于页面布局，修复侧栏悬停图标漂移与步进器错位。
+      en: Refines the sidebar, multi-source cloud sync, session editor, SSH key import, SFTP settings, and About dialog layouts, fixing sidebar hover icon shift and stepper alignment.
+    notes:
+      - title:
+          zh: 界面与排版优化
+          en: Interface and layout polish
+        items:
+          - zh: 精简侧边栏顶栏并锁定分栏宽度范围（200–300pt），快速直连改为按需展开，消除拖宽后的左右留白。
+            en: Streamlines the sidebar header with on-demand Quick Connect and locks column width (200–300pt) to prevent excessive empty margins.
+          - zh: 重构数据备份四源表单（iCloud / SFTP / GitHub / WebDAV）为统一两栏左对齐输入布局，消除长标签折行与占位链接变蓝。
+            en: Rebuilds all four Cloud Vault sync forms (iCloud, SFTP, GitHub, WebDAV) with aligned two-column leading inputs, preventing wrapped labels and blue URL links in placeholders.
+          - zh: 统一精修密钥导入弹窗、新建/编辑 SSH 会话表单、禁用按钮对比度与关于弹窗（单行等高特性标签）。
+            en: Polishes the SSH key import modal, session editor form alignment, disabled button legibility, and About dialog with strictly single-line capability pills.
+      - title:
+          zh: 问题修复
+          en: Bug fixes
+        items:
+          - zh: 修复侧边栏「会话列表」分组头鼠标悬停时右侧操作按钮左右跳动的问题。
+            en: Fixes sidebar section header action icons shifting horizontally on hover.
+          - zh: 修复 SFTP 传输与操作习惯设置页中步进器数值悬空在行中、与控制箭头脱节的问题。
+            en: Fixes stepper numeric readouts floating mid-row instead of sitting beside the stepper arrows in SFTP and Behavior settings.
   - version: "2.0.0"
     build: "2026122705"
     date: 2026-12-27
