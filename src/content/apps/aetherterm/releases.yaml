@@ -1,5 +1,24 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.2.1"
+    build: "2026122805"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.1/AetherTerm-v2.2.1-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.2.1
+    sha256: d5cbc7526a8115fe5c11d821f7eef4407121a34bf44b8b288f96cb2cdf293407
+    summary:
+      zh: 修复对接自托管 Vaultwarden 1.38+ 时缺少 Bitwarden-Client-Version 请求头导致认证失败的问题，并优化同步错误提示。
+      en: Fixes authentication failures on self-hosted Vaultwarden 1.38+ by supplying required Bitwarden-Client-Version headers and improves Bitwarden sync error reporting.
+    notes:
+      - title:
+          zh: 问题修复
+          en: Bug Fixes
+        items:
+          - zh: 为全部 Bitwarden / Vaultwarden 请求补齐标准 Bitwarden-Client-Version、Bitwarden-Client-Name、Device-Type 与 Auth-Email 请求头，彻底解决 Vaultwarden 1.37+/1.38+ 拒绝登录的问题。
+            en: Added standard Bitwarden-Client-Version, Bitwarden-Client-Name, Device-Type, and Auth-Email headers to all Bitwarden/Vaultwarden requests for full compatibility with Vaultwarden 1.37+/1.38+.
+          - zh: 修复 Bitwarden 认证或网络报错被误包上「云端同步数据损坏」前缀的问题，并准确提取 Vaultwarden errorModel 错误详情。
+            en: Prevented Bitwarden authentication and transport errors from being mislabeled as corrupted cloud payloads, and improved Vaultwarden errorModel message extraction.
   - version: "2.2.0"
     build: "2026122804"
     date: 2026-12-28
