@@ -1,5 +1,30 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.0.2"
+    build: "2026122802"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.0.2/AetherTerm-v2.0.2-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.0.2
+    sha256: a3452ff6485af3aa3fdc9b2edd7b2e6b099c8653f2eb150afda920459682d48b
+    summary:
+      zh: 修复应用内检查更新弹窗上下裁切与隐藏元数据外露问题，并升级更新日志为结构化 Markdown 排版。
+      en: Fixes top/bottom clipping and hidden metadata leakage in the in-app update dialog, and upgrades release notes to structured Markdown formatting.
+    notes:
+      - title:
+          zh: 问题修复
+          en: Bug fixes
+        items:
+          - zh: 将应用内更新弹窗统一为固定尺寸（468 × 392pt），彻底修复从检查状态切换至发现新版本时顶部图标与底部按钮被裁切的问题。
+            en: Fixes the in-app update dialog to a consistent 468 × 392pt sheet frame so the header and bottom action buttons are never clipped when transitioning from checking to update-available.
+          - zh: 自动剥离 GitHub Release 正文中的隐藏 HTML 注释块，避免内部官网同步 YAML 出现在应用内更新日志中。
+            en: Automatically strips hidden HTML comment metadata blocks from GitHub Release bodies so internal website sync YAML never appears in in-app release notes.
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 升级应用内更新日志为清晰的分级标题、项目圆点与行内加粗排版，提升可读性。
+            en: Upgrades in-app release notes from raw monospace text to structured headings, bullet points, and inline bold formatting.
   - version: "2.0.1"
     build: "2026122801"
     date: 2026-12-28
