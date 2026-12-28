@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>4.5.0</title>
-            <pubDate>Mon, 28 Dec 2026 10:47:31 +0800</pubDate>
-            <sparkle:version>450</sparkle:version>
-            <sparkle:shortVersionString>4.5.0</sparkle:shortVersionString>
+            <title>4.6.0</title>
+            <pubDate>Mon, 28 Dec 2026 10:50:59 +0800</pubDate>
+            <sparkle:version>460</sparkle:version>
+            <sparkle:shortVersionString>4.6.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v4.5.0 (Build 450) — 2026-12-28
+            <description sparkle:format="markdown"><![CDATA[## v4.6.0 (Build 460) — 2026-12-28
 
-### 运行日志分析器全面升级（三态级别筛选、行展开复制与实时追踪）
-- **三态级别筛选与匹配计数**：`LogInspectorSheet` 升级为「仅错误 / 异常与警告 / 全部尾部」三态过滤，并实时展示当前命中与总采样条目计数（`匹配 X / Y 条`）。
-- **单行展开与一键复制**：点击任意日志行即可展开/折叠完整堆栈内容，右侧新增单行快捷复制按钮（带绿色完成态反馈）。
-- **实时尾部追踪（3s Live Tail）与解析测试**：运行中实例支持一键开启/暂停 3 秒周期尾部日志追踪（带 `0.5s` 节能合并容差）；精简 `LiquidGlassChromeModifier` 形状分支并补充 `InstanceLogAnalyzer` Swift 单元测试。
+### 迷你悬浮圆盘交互增强、菜单栏舰队快捷指令与 v4.6.0 文档收官
+- **迷你悬浮圆盘（Radial Dial）精细打磨**：`MiniDialState` 展开与收起过渡全面尊重系统「减弱动态效果」（`accessibilityDisplayShouldReduceMotion`）；执行任务或待确认扇叶自动呈现语义高亮描边；右键菜单补齐「新建分身实例…」与「安全退出所有分身」。
+- **菜单栏舰队仪表与快捷指令**：`StatusBarController` 顶部实时汇总运行实例数、活跃任务数与总常驻内存，新增「新建分身实例…」与按需出现的「一键升级全部 (N)…」直达入口（通过 `.openUpgradeAllRequested` 联动主窗口升级面板）。
+- **v4.1–v4.6 全系优化文档同步**：全面同步更新 `README.md` 至 `4.6.0`，覆盖 CDP 缓存加固、单次进程快照、五维度实例排序、详情页趋势峰值与网格脉动、三栏分页设置工作台、存储残留勾选清理及三态日志分析器。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.5.0/Aether-Antigravity-Multiplexer-v4.5.0-macos-arm64.zip" length="4017855" type="application/octet-stream" sparkle:edSignature="LqWBjGBFNGw3gqZ0IL7yQWTPSluBbt/9/1TWdIbyIVOX580FQmUYdhHbiShrqf/0gZ4oWMrLCKFTy32v7wOrDA=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.6.0/Aether-Antigravity-Multiplexer-v4.6.0-macos-arm64.zip" length="4021927" type="application/octet-stream" sparkle:edSignature="B37a0Lkz2lhf+My/Jo/mrnPU31EhHh0kF63ki0LRz1yIurDKRhPwd1cbqGssldeKcoXretqaTn+6+4LUFWohCw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: jIwFdk0j0uzcR0rkAtSLvKUp35ahaqixWYvQbMhnfj1FMV9b77Vaq++NCqS0z5lPn78kAu4DckICBldyZlsnDg==
-length: 2063
+edSignature: XleiaajoCqgI6967c0kfOtijOI0TAdqk25gM+4mTvoukOiAw68OVdUquIH0X39ulybCTnUgm6PC3GkY1kQhoAQ==
+length: 2322
 -->
