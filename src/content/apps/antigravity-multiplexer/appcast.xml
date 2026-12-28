@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>4.0.0</title>
-            <pubDate>Sat, 26 Dec 2026 12:05:35 +0800</pubDate>
-            <sparkle:version>400</sparkle:version>
-            <sparkle:shortVersionString>4.0.0</sparkle:shortVersionString>
+            <title>4.1.0</title>
+            <pubDate>Mon, 28 Dec 2026 10:31:00 +0800</pubDate>
+            <sparkle:version>410</sparkle:version>
+            <sparkle:shortVersionString>4.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v4.0.0 (Build 400) — 2026-12-26
+            <description sparkle:format="markdown"><![CDATA[## v4.1.0 (Build 410) — 2026-12-28
 
-### 全舰队资源汇总仪表、存储残留巡检与架构里程碑
-- **全实例常驻内存与数据占用实时汇总**：`InstanceStore` 与侧边栏品牌仪表新增运行实例总常驻内存（`totalRunningRssBytes`）与全实例独立数据总占用（`totalFleetDataBytes`）等宽数字（`monospacedDigit`）实时读数，悬停即可查看分项汇总。
-- **存储巡检与孤儿残留安全清理（`StorageHygieneScanner`）**：设置页新增「存储巡检与残留清理」卡片，后台只读扫描历史升级备份（`Backups/*`）、旧版废弃状态文件及已卸载分身遗留的孤儿日志目录（严格交叉核验 `/Applications`、`~/Applications` 与 `Application Support`，绝不触碰主实例或任何已安装分身），支持访达逐项定位与二次弹窗确认清理。
-- **4.0 架构里程碑与文档全量同步**：全面整合 `v3.5`–`v4.0` 六连发演进成果（官方 `Antigravity 2.43.1` 指纹与免更新动态适配、尾部 `64 KB` 运行日志分析器、有界缓存与 `mmap` 零堆拷贝探测、`mtime`/TTL 缓存与分级 CDP 轮询、乐观窗口聚焦与全键盘导航、分栏/网格原生右键菜单），并将 `README.md` 同步更新至 `4.0.0`。
+### CDP 遥测缓存修复、单次进程快照与核心状态去重
+- **修复后台分身 CDP 会话与工作区缓存抖动**：`InstanceStore.fetchCDPMetadata` 按实际轮询集合（`polledIDs`）增量合并 `activeConversationURLs` 与 `cachedCDPWorkspaces`，彻底解决已收起实例在非轮询周期被清空会话 ID 与工作区名称的缺陷，保障 `O(1)` 活跃会话命中稳定性。
+- **单次 `NSWorkspace` 进程快照**：在 `refresh`、`refreshRunningStates` 与 `refreshTelemetry` 中改用单次 `runningApplicationSnapshot()` 批量映射运行实例，将每次轮询的 AppKit 进程查询从 `O(N)` 次缩减为 `1` 次。
+- **升级判定去重与流式进度解析加固**：在 `InstanceStore` 统一沉淀 `canUpgrade(_:)` 与 `canSyncWithMain(_:)` 判定逻辑，移除详情页与网格卡片中的重复版本比较代码；`parseProgressLine(_:)` 规范化 `\r\n` 换行并补充 Swift 单元测试覆盖。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.0.0/Aether-Antigravity-Multiplexer-v4.0.0-macos-arm64.zip" length="3957141" type="application/octet-stream" sparkle:edSignature="E7DNSDgAPL8uqvEgRZi8l+DDQaGbhPbk1LlV36TcZ5xiK7CMI07E1A044zu+sv/P8fV9d43tI1GIFWmywzETDg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.1.0/Aether-Antigravity-Multiplexer-v4.1.0-macos-arm64.zip" length="3959178" type="application/octet-stream" sparkle:edSignature="jwTsNyKtvEyPPRDMsaza0fl1XjLgCiIbjMFgcH1wENkAKQNAL6TxF/M1vw8K0Ua1f65CH8IG3etf8x2eO0ICCA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: vZpIZ2B83K7uONLgtEGdg94QcHgJA7JuotweR8V0rIOJbYUrdom8Xn4vDILTPZzyrseOZCQToVULSEVKDbVlAg==
-length: 2551
+edSignature: EKjcKbOumwnmb36j7pwLuA3hEEQrhIZBMKDMM3pQe9VYKHkY4dIEapIgau0Fdj9SXZRMURVOClCdqFPQZgvCDQ==
+length: 2270
 -->
