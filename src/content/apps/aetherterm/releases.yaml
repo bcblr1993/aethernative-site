@@ -1,5 +1,34 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.1.0"
+    build: "2026122803"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.1.0/AetherTerm-v2.1.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.1.0
+    sha256: 36b9e5298d71c47e1e4ad535c2f33c62bc300ceea433d65c86154f818e9f7d27
+    summary:
+      zh: 新增云端配置同步总开关与四大同步源独立开关，支持多源同时启停、单源故障隔离与标题栏快捷控制。
+      en: Adds a master cloud sync switch and per-source toggles across all four backends, with multi-source sync, failure isolation, and quick titlebar controls.
+    notes:
+      - title:
+          zh: 新增特性
+          en: New Features
+        items:
+          - zh: 在「设置 → 数据备份」新增云端同步总开关以及 iCloud Drive、自定义 SFTP、GitHub 仓库、WebDAV 私有云四个同步源的独立启停开关。
+            en: Added a global Cloud Vault master switch alongside independent per-source toggles for iCloud Drive, Custom SFTP, GitHub Repository, and WebDAV in Settings → Data Backup.
+          - zh: 支持同时启用多个同步源并隔离单源网络故障，关闭总开关即刻暂停定时同步与 4 秒防抖自动推送，同时完整保留各同步源独立开关与配置参数。
+            en: Enabled simultaneous multi-source synchronization with per-source failure isolation; turning off the master switch pauses scheduled and debounced sync while preserving every per-source toggle and configuration.
+          - zh: 顶部工具栏云同步胶囊新增静默停用状态与弹出快捷开关，无需进入设置即可一键开关总同步或逐项启停同步源。
+            en: Updated the titlebar sync status pill with a muted disabled state and quick master/per-source toggles directly inside its popover.
+      - title:
+          zh: 体验优化与质量保障
+          en: Improvements & Verification
+        items:
+          - zh: 各同步源开关行支持一键跳转「配置」表单，配置区实时显示启用状态，并允许在启用前单独测试连接。
+            en: Added quick Configure jump buttons on each sync source row, live enabled-status badges on the configuration header, and independent connection testing before enabling a source.
+          - zh: 新增 SyncSwitchControlTests（TC-SYNCSW-01 ~ 07）并纳入每次发布的强制质量门禁（RG-19），完成 Apple Developer ID 签名与双公证校验。
+            en: Added SyncSwitchControlTests (TC-SYNCSW-01 to 07) into the mandatory RG-19 release gate, with full Apple Developer ID signing and notarization.
   - version: "2.0.2"
     build: "2026122802"
     date: 2026-12-28
