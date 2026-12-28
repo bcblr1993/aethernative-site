@@ -203,6 +203,21 @@ export const APP_SEO: Record<string, AppSeoMeta> = {
     },
     category: 'MultimediaApplication',
   },
+  aetherguard: {
+    title: {
+      zh: 'AetherGuard — iPhone 靠近解锁 Mac、离开自动锁屏（开发中）',
+      en: 'AetherGuard — Unlock Your Mac by Walking Up with iPhone (In Development)',
+    },
+    description: {
+      zh: '开发中的原生 macOS + iPhone 配套工具：带着 iPhone 靠近自动解锁 Mac，离开自动锁屏，有人触碰时手机收到带照片提醒。蓝牙签名测距，零第三方服务器，macOS 26+。',
+      en: 'Native macOS + iPhone proximity tool in development: walk up with your iPhone to unlock your Mac, walk away to lock it, get photo alerts if someone touches it. Signed Bluetooth ranging, zero third-party servers.',
+    },
+    heroKeywords: {
+      zh: '原生 macOS + iPhone 靠近解锁、离开锁屏与抓拍提醒 · 蓝牙签名测距 · 开发中。',
+      en: 'Native macOS + iPhone proximity unlock, away lock and photo alerts — signed Bluetooth ranging, in development.',
+    },
+    category: 'UtilitiesApplication',
+  },
 };
 
 export function getAppSeo(appId: string, fallbackName: string, fallbackDesc: string) {
