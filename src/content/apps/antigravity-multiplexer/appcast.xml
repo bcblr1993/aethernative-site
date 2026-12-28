@@ -4,24 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>4.2.0</title>
-            <pubDate>Mon, 28 Dec 2026 10:35:19 +0800</pubDate>
-            <sparkle:version>420</sparkle:version>
-            <sparkle:shortVersionString>4.2.0</sparkle:shortVersionString>
+            <title>4.3.0</title>
+            <pubDate>Mon, 28 Dec 2026 10:38:23 +0800</pubDate>
+            <sparkle:version>430</sparkle:version>
+            <sparkle:shortVersionString>4.3.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v4.2.0 (Build 420) — 2026-12-28
+            <description sparkle:format="markdown"><![CDATA[## v4.3.0 (Build 430) — 2026-12-28
 
-### 多维度实例排序、键盘跟随滚动与交互式空状态
-- **五维度实例排序（`InstanceSortOrder`）**：工具栏新增紧凑排序菜单，支持按「默认编号 / 活跃状态 / CPU 占用 / 内存占用 / 数据占用」实时排序并自动持久化，待确认/异常/挂起实例可在活跃度排序下自动置顶。
-- **单次过滤渲染与键盘跟随滚动**：重构 `MainView` 为单次 `filteredInstances` 传参渲染；为分栏列表接入 `ScrollViewReader`，使用 `⌘↑` / `⌘↓` 键盘切换实例时自动平滑滚动定位到当前选中项。
-- **快捷刷新与可交互空状态**：工具栏补充快捷刷新入口（`⌘R`）；搜索或分组筛选为空时提供「清空筛选与搜索」一键恢复按钮，未检测到实例时提供直接重检引导。
+### 详情页遥测仪表升级、网格活跃脉动与实例操作精修
+- **精度升级的遥测趋势图**：详情页 CPU 与内存 24 次采样趋势图新增 `50%` 虚线中位参考线与实时峰值读数（`峰值 xx.x%` / `峰值 x.xx GB`），一眼可读资源波动量级。
+- **详情页视觉与效率细节**：主标题支持双击直接内联重命名并在开启全局热键时就近展示 `⌥1`–`⌥9` 徽章；账号与隔离区新增可一键复制的 `Bundle Identifier`；维护区的「清空独立工作空间」与「销毁此实例」升级为带图标的语义胶囊按钮。
+- **网格卡片实时任务脉动与状态描边**：`InstanceGalleryCard` 在执行任务时展示纤细 `AgentActivityBar` 动态进度条，待确认、挂起或报错实例自动呈现语义描边提醒。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.2.0/Aether-Antigravity-Multiplexer-v4.2.0-macos-arm64.zip" length="3985796" type="application/octet-stream" sparkle:edSignature="2XdBx0Ltf9z3hN9Iu4vWCUJyL1lYz9nkYc0yzoHcgpcFlDC4lwmDzEjo8prj4TM/vloQ2OJuLbqAEpouqmgzDQ=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.3.0/Aether-Antigravity-Multiplexer-v4.3.0-macos-arm64.zip" length="3996116" type="application/octet-stream" sparkle:edSignature="8wY7WaUqQI/Jmn/jO93Ammw4SC5wP7FBJdcRkDza2lBA8x6kVUUtaG8iVDf0m1FyLtF3kPAinPBHsU6KEnuRCA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 7gW1w5puc4/PLd4ecd/HR/jv8ZvQ1uoM5TQdjulXzb45m2bdrrRwCyLus/hlzCFSzn4by6AkUNOwfGSSs3YdBw==
-length: 2136
+edSignature: KAa+N2xBUgOGXSwJQGTM00q3q/58SsZxGKvpe3WkYAGpU0IhXO/WpMKXd05FddNu0BEHTzTqD5HZrGKbo1ZsAg==
+length: 2139
 -->
