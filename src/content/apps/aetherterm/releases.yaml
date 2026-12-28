@@ -36,6 +36,7 @@ releases:
             en: Prevents clipping in the Kubernetes toolbar and improves short file panels and audit settings alignment.
           - zh: 更新弹窗在版本信息缺失时不再显示空版本号。
             en: Hides empty version labels when update metadata is unavailable.
+    build: "2026122806"
   - version: "2.2.1"
     build: "2026122805"
     date: 2026-12-28
