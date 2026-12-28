@@ -1,5 +1,34 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.2.0"
+    build: "2026122804"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.0/AetherTerm-v2.2.0-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.2.0
+    sha256: fd7966179e88787c5cc155c09ae8c2a8fe5335bd1dbb31198f71793db58b1636
+    summary:
+      zh: 新增纯原生自托管 Bitwarden / Vaultwarden 端到端加密同步（可选加密同步 SSH 密码与密钥保险库），并修复监控面板钉住防误点与图表 X 轴时间重叠。
+      en: Adds pure-native self-hosted Bitwarden / Vaultwarden end-to-end encrypted sync (with optional encrypted SSH password & key vault sync), plus fixes pinned monitor capsule misclicks and chart X-axis overlap.
+    notes:
+      - title:
+          zh: 新增特性
+          en: New Features
+        items:
+          - zh: 新增纯原生 Bitwarden / Vaultwarden 云同步源（免装 bw CLI），内置 PBKDF2-SHA256 与 RFC 9106 Argon2id 端到端加密引擎，直连自托管 Vaultwarden（含反向代理子路径）及 Bitwarden 美区/欧区。
+            en: Added a pure-native Bitwarden / Vaultwarden sync backend (no bw CLI required) with built-in PBKDF2-SHA256 and RFC 9106 Argon2id end-to-end encryption for self-hosted Vaultwarden (including subpath URLs) and Bitwarden US/EU.
+          - zh: 支持个人 API Key（推荐，免 2FA，主密码仅在本地解密绝不上传）与邮箱 + 主密码（支持内存级 TOTP 动态码）两种认证方式。
+            en: Supports Personal API Key login (recommended, bypasses 2FA while keeping the master password strictly local) and Email + Master Password login with in-memory TOTP support.
+          - zh: 新增可选的「同时端到端加密同步 SSH 密码与密钥保险库」开关，将 SSH 密码、私钥口令与密钥保险库私钥独立加密存入 Bitwarden，严格与 iCloud / SFTP / GitHub / WebDAV 隔离零泄漏。
+            en: Added an opt-in switch to end-to-end encrypt and sync SSH passwords, passphrases, and SSH Key Vault private keys as dedicated Bitwarden items, strictly isolated from iCloud, SFTP, GitHub, and WebDAV.
+      - title:
+          zh: 问题修复与体验优化
+          en: Bug Fixes & Improvements
+        items:
+          - zh: 修复性能监控面板已钉住时再次点击顶部工具栏胶囊会取消钉住的问题，现仅通过右侧面板右上角的 📌 / × 按钮取消钉住或关闭，避免误点。
+            en: Fixed accidental unpinning when clicking the top toolbar metric capsule while the monitor panel is pinned; unpinning and closing are now exclusively controlled from the docked panel header.
+          - zh: 修复性能监控历史折线图 X 轴在窄面板下相邻时间戳重叠显示的问题，并优化五源同步分段切换条单行均衡排布。
+            en: Fixed overlapping X-axis timestamps on narrow docked performance history charts and streamlined the 5-source segmented picker in Cloud Sync settings.
   - version: "2.1.0"
     build: "2026122803"
     date: 2026-12-28
