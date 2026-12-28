@@ -4,24 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Aether Antigravity Multiplexer</title>
         <item>
-            <title>4.3.0</title>
-            <pubDate>Mon, 28 Dec 2026 10:38:23 +0800</pubDate>
-            <sparkle:version>430</sparkle:version>
-            <sparkle:shortVersionString>4.3.0</sparkle:shortVersionString>
+            <title>4.4.0</title>
+            <pubDate>Mon, 28 Dec 2026 10:43:30 +0800</pubDate>
+            <sparkle:version>440</sparkle:version>
+            <sparkle:shortVersionString>4.4.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## v4.3.0 (Build 430) — 2026-12-28
+            <description sparkle:format="markdown"><![CDATA[## v4.4.0 (Build 440) — 2026-12-28
 
-### 详情页遥测仪表升级、网格活跃脉动与实例操作精修
-- **精度升级的遥测趋势图**：详情页 CPU 与内存 24 次采样趋势图新增 `50%` 虚线中位参考线与实时峰值读数（`峰值 xx.x%` / `峰值 x.xx GB`），一眼可读资源波动量级。
-- **详情页视觉与效率细节**：主标题支持双击直接内联重命名并在开启全局热键时就近展示 `⌥1`–`⌥9` 徽章；账号与隔离区新增可一键复制的 `Bundle Identifier`；维护区的「清空独立工作空间」与「销毁此实例」升级为带图标的语义胶囊按钮。
-- **网格卡片实时任务脉动与状态描边**：`InstanceGalleryCard` 在执行任务时展示纤细 `AgentActivityBar` 动态进度条，待确认、挂起或报错实例自动呈现语义描边提醒。
+### 设置工作台三栏分页重构与存储残留逐项勾选清理
+- **设置面板三栏分段工作台（`PreferencesTab`）**：将设置窗口重构为「外观与色彩」「通用与交互」「引擎与存储」三个匹配几何过渡分段页，消除长列表反复滚动，并在通用页新增「迷你悬浮圆盘置顶」直达开关。
+- **存储巡检逐项勾选与精确确认清理**：`storageHygieneCard` 新增每项独立复选框、全选/取消全选按钮及实时已选体积统计，用户可精确保留特定历史升级备份，二次弹窗仅清理已勾选项。
 
 ]]></description>
-            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.3.0/Aether-Antigravity-Multiplexer-v4.3.0-macos-arm64.zip" length="3996116" type="application/octet-stream" sparkle:edSignature="8wY7WaUqQI/Jmn/jO93Ammw4SC5wP7FBJdcRkDza2lBA8x6kVUUtaG8iVDf0m1FyLtF3kPAinPBHsU6KEnuRCA=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/aether-antigravity-multiplexer/releases/download/v4.4.0/Aether-Antigravity-Multiplexer-v4.4.0-macos-arm64.zip" length="4005285" type="application/octet-stream" sparkle:edSignature="6BVcFVnlUOFJIPEgmdjTmlO3kmff/ppYUb+RinKbmNXotlP2iFtRLRBjhDjJssPJQPcVBLNyYETMiJTY9HBvAw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: KAa+N2xBUgOGXSwJQGTM00q3q/58SsZxGKvpe3WkYAGpU0IhXO/WpMKXd05FddNu0BEHTzTqD5HZrGKbo1ZsAg==
-length: 2139
+edSignature: OAfTWFvSowENVuuCNaaeYLN7uo+BuRaRjTNS2lg8CYbZKz0tYZ3g5sdDqkfjc4zq107PdzrIssGy9EhbSMGeAw==
+length: 1919
 -->
