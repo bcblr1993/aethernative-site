@@ -1,5 +1,41 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.2.2"
+    date: 2026-12-28
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.2/AetherTerm-v2.2.2-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.2.2
+    sha256: 7d18bdf90767d73864ff69917fd908582649b498e425d1ea1a4764ee79aa70fa
+    summary:
+      zh: 修复 Bitwarden 大配置上传失败，统一分组、同步状态与工作区界面。
+      en: Fixes large Bitwarden uploads and improves group management, sync status and workspace layouts.
+    notes:
+      - title:
+          zh: Bitwarden 与 Vaultwarden 同步
+          en: Bitwarden and Vaultwarden sync
+        items:
+          - zh: 提前压缩配置，超出加密备注长度时在同一条笔记内分片保存。读取旧笔记无需迁移，使用分片前请先更新所有设备。
+            en: Compresses large configurations and stores overflow in encrypted fields in a single note. Existing notes still work. Update all devices before syncing large configurations.
+          - zh: 同步错误只显示一次，强制覆盖操作移至“更多操作”并保留确认提示。
+            en: Shows sync errors once and moves overwrite commands to More Actions with confirmation.
+      - title:
+          zh: 界面与交互
+          en: Interface and interactions
+        items:
+          - zh: 统一侧栏、分组管理、新建与编辑窗口的标题、按钮、面板与悬停反馈。
+            en: Aligns headings, buttons, panels and hover feedback across the sidebar, group manager and editors.
+          - zh: 设置、SFTP、运维工具和更新弹窗沿用一致的布局与主题样式。
+            en: Brings consistent layouts and theme styling to settings, SFTP, monitoring and update dialogs.
+      - title:
+          zh: 显示修复
+          en: Layout fixes
+        items:
+          - zh: 修复从 Finder 向 SFTP 空目录拖放文件未触发上传的问题。
+            en: Fixes uploads when dropping files from Finder into empty SFTP directories.
+          - zh: 修复 Kubernetes 工具栏在窄窗口中的裁切，改善低高度文件面板与审计页对齐。
+            en: Prevents clipping in the Kubernetes toolbar and improves short file panels and audit settings alignment.
+          - zh: 更新弹窗在版本信息缺失时不再显示空版本号。
+            en: Hides empty version labels when update metadata is unavailable.
   - version: "2.2.1"
     build: "2026122805"
     date: 2026-12-28
