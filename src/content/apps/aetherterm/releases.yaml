@@ -1,5 +1,40 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.2.3"
+    build: "2026122901"
+    date: 2026-12-29
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.3/AetherTerm-v2.2.3-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.2.3
+    sha256: f561ae51f33ad5a089de6cf0324197395b1f84e65ab1b0b7eac6492467c2d323
+    summary:
+      zh: 修复分隔条拖动抖动和松手回跳，改善窄窗口下的监控图表、SFTP 和更新日志阅读体验。
+      en: Fixes jitter and snap-back when resizing panes and improves monitoring charts, SFTP and release notes in narrow windows.
+    notes:
+      - title:
+          zh: 工作区与分屏
+          en: Workspace and split panes
+        items:
+          - zh: 监控栏、文件面板和终端分屏使用统一的拖动坐标，慢拖、反向拖动和松手时位置更稳定。
+            en: Monitor, file and terminal dividers use a shared coordinate space for steadier movement during slow drags, reversals and release.
+          - zh: 修复窄窗口中监控栏手柄消失的问题，移除快捷命令和分隔条悬停时的缩放。
+            en: Keeps the monitor divider reachable in narrow windows and removes hover scaling from quick commands and divider handles.
+      - title:
+          zh: 监控与文件管理
+          en: Monitoring and file management
+        items:
+          - zh: 历史图按宽度调整时间刻度，窄栏下图例和指标分行显示。
+            en: History charts adapt time labels to the available width and stack legends and readings in narrow panels.
+          - zh: 文件工具栏根据面板宽度布局，长路径优先显示当前目录，双栏空间不足时可横向滚动。
+            en: The file toolbar adapts to the panel width, long paths keep the current folder visible and dual panes scroll horizontally when needed.
+      - title:
+          zh: 软件更新
+          en: Software updates
+        items:
+          - zh: 已是最新版本时显示与本机版本匹配的更新日志，下载和准备安装时仍可滚动阅读。
+            en: Shows matching release notes for the installed version and keeps them readable while downloading and preparing an update.
+          - zh: 统一更新弹窗的标题和操作区，检查失败后重试不再沿用过期下载信息，已准备好的更新保留重启入口。
+            en: Aligns update dialog headers and controls, avoids stale downloads on retry and keeps the restart action available for staged updates.
   - version: "2.2.2"
     date: 2026-12-28
     channel: stable
