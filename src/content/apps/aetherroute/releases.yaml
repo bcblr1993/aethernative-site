@@ -1,6 +1,46 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.3.0"
+    build: "2026122901"
+    date: 2026-12-29
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.3.0/AetherRoute-4.3.0-build-2026122901-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.3.0
+    sha256: 2ee01323532d6d60a0a7a1aa3d5441306225ebc825451f74802ecc291d50e466
+    sparkle:
+      edSignature: Lx0/IH8Ez6LhX21OycQjGfU4s8C/CQZF9VAI/Lw2cnOdBRLtk9GcGI19Ls7tJNZAcp4hQDMd9ebHr5jvb33ACA==
+      length: 42500452
+    summary:
+      zh: Apple 原生极简视觉体系全面焕新：推出 2×2 系统对称控制台、1 分钟/5 分钟丝绸流量曲线、侧栏主题联动图标、4 格精简网络详情与 8 款 AI/流媒体官方彩色高清矢量图标；修复设置窗口偶发侧栏折叠按钮错位；升级核心网络栈修复 DHCP panic 与 netstack 忙等；日常档切页 P95 86.8 ms、内存峰值 89 MB，大数据档内存峰值 85 MB 且零增长。
+      en: "Refreshes macOS UI with a restrained Apple-native minimalist aesthetic: introduces a 2×2 structured control deck, 1m/5m Apple Silk traffic waveform, theme-synced sidebar logo, 4-card deduplicated Network Details, and official full-color vector marks for 8 AI & streaming services; fixes intermittent Settings sidebar toggle misalignment; hardens the Rust core against DHCP panics and netstack busy-spins; reaches 86.8 ms P95 page switches with 85–89 MB peak memory and zero growth."
+    notes:
+      - title:
+          zh: 新增功能
+          en: New Features
+        items:
+          - zh: Apple 原生极简界面与 2×2 系统对称控制台：全面收敛视觉噪点与发光装饰，将概览页顶部重构为十字细线对齐的 2×2 对称控制台（路由模式 | 网络引擎、当前出口 | 本地代理 HTTP/SOCKS 一键拷贝），并支持侧栏品牌图标随 11 套色彩研究主题与深浅模式自动联动。
+            en: "Apple-native minimalist UI and 2×2 structured control deck: Removes neon glows and surface clutter, organizing Overview controls into a balanced 2×2 macOS Settings grid (Routing Mode | Network Engine, Active Exit | Local Proxy HTTP/SOCKS copy) with a theme-synced sidebar brand mark across all 11 Color Study palettes."
+          - zh: 1 分钟 / 5 分钟丝绸实时流量曲线：新增双时间窗切换与 5 分钟滚动采样缓存，采用 Apple Blue 丝绸下载曲线、冷静石板灰上传基线以及高对比实心悬停读数气泡。
+            en: "1m / 5m Apple Silk live traffic waveform: Adds selectable 1-minute and 5-minute time windows backed by a 5-minute rolling history buffer, rendered with a smooth Apple Blue download curve, calm slate upload baseline, and crisp high-contrast hover readout pill."
+          - zh: 8 款 AI 与流媒体官方彩色高清矢量图标：重塑「出口与 AI 可用性」双行舒朗卡片，内置 ChatGPT、Claude、Gemini、GitHub Copilot、Netflix、Disney+、YouTube、TikTok 官方配色矢量图标，并统一采用 ms 单位与延迟梯度语义分色。
+            en: "Official full-color vector icons for 8 AI & streaming services: Upgrades Egress & AI availability cards to a spacious two-line layout with custom Light/Dark-calibrated official vector marks for ChatGPT, Claude, Gemini, GitHub Copilot, Netflix, Disney+, YouTube, and TikTok plus unified ms latency color tiers."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 网络详情 4 格精简与视觉语言统一：移除重复内存条、匿名解锁格与抽象透镜，精简为视觉统一的 4 格核心读数（节点延迟、代理占比双色条、分流规则、内存总计与内核/应用拆分），并消除顶部 Hero 重复文案与中英文单位混用。
+            en: "Streamlined 4-card Network Details: Eliminates duplicate memory readouts and abstract graphics in favor of 4 unified cards (Node Latency, dual-tone Proxied Share bar, Routing Rules, and Memory total with Core/App breakdown) while deduplicating Hero status copy."
+          - zh: 切页流畅度与内存占用双创新低：日常档切页 P50 / P95 / max 降至 63.6 / 86.8 / 93.7 ms（较 4.2.0 最大延迟再降 26%）、内存峰值 89 MB（再降 10 MB）；大数据档切页 P95 86.1 ms、内存中位数 83 MB、峰值 85 MB 且零增长。
+            en: "Lower page-switch latency and memory footprint: Showcase fixture drops to 63.6 / 86.8 / 93.7 ms (p50 / p95 / max, 26% lower max vs 4.2.0) at 89 MB peak memory (-10 MB); large fixture runs at 86.1 ms p95 with 83 MB median / 85 MB peak and +0 MB growth."
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: 设置窗口偶发悬浮侧栏折叠按钮修复：锁定设置窗口侧栏不可折叠、移除切换页签时 WindowChromeSynchronizer 的重建竞态，并持续监听 toolbar 挂载/可见性与窗口激活状态，彻底消除偶发侧栏按钮错位与顶部空白。
+            en: "Settings window intermittent sidebar toggle fix: Locks Settings NavigationSplitView column visibility to .all, stops recreating WindowChromeSynchronizer across tab switches, and observes toolbar attachment/visibility and didBecomeKey to prevent floating toggleSidebar misalignment."
+          - zh: 核心网络栈、FFI 与外部控制器稳定性加固：升级 Rust 内核修复 DHCP 解析 panic 与 netstack 忙等自旋/监听逐出问题，新增分阶段配置校验与探测关闭取消机制，并补齐外部控制器安全边界与本地化词条。
+            en: "Core netstack, FFI, and external controller hardening: Upgrades the embedded Rust core to eliminate DHCP panics and netstack busy-spin/listen eviction issues, adds staged profile validation and probe shutdown cancellation, and hardens external controller boundaries."
   - version: "4.2.0"
     build: "2026122701"
     date: 2026-12-27
