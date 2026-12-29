@@ -1,5 +1,42 @@
 # ApexTerm 版本记录
 releases:
+  - version: "2.2.4"
+    build: "2026122902"
+    date: 2026-12-29
+    channel: stable
+    download: https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.4/AetherTerm-v2.2.4-macos-arm64.dmg
+    github: https://github.com/bcblr1993/ApexTerm/releases/tag/v2.2.4
+    sha256: c4b26e07600c5d1b4a928c9d494d83652ded86e4247ab03a59f1c84eb687ce0e
+    summary:
+      zh: 全面加固安全合规、SSH 与多源云同步稳定性、终端协议兼容性及高吞吐场景性能体验。
+      en: Hardens security and compliance, improves SSH and multi-source cloud sync reliability, expands terminal protocol support and optimizes high-throughput performance.
+    notes:
+      - title:
+          zh: 安全与隐私合规
+          en: Security and compliance
+        items:
+          - zh: 外部 ssh:// 链接和 ZMODEM 远端文件接收均新增确认弹窗；分享包导入默认剥离不可信 ProxyCommand 并展示风险摘要，含凭据导出默认要求口令保护并将信封元数据绑定至 AES-GCM AAD。
+            en: Adds explicit confirmation prompts for external ssh:// links and incoming ZMODEM transfers, strips untrusted ProxyCommand entries by default during share-pack imports with risk summaries, requires passphrases by default for credential exports and authenticates envelope headers via AES-GCM AAD.
+          - zh: 收紧 SSH 自定义参数安全校验，外部编辑远程文件自动去除可执行位并标记隔离属性，软件更新强制 HTTPS、防降级重定向、默认校验 SHA-256 及版本防回退，直发包补齐 PrivacyInfo.xcprivacy 隐私清单。
+            en: Tightens custom SSH option validation, strips execute bits and applies macOS quarantine when externally editing remote files, enforces HTTPS-only anti-downgrade updates with SHA-256 verification and bundles PrivacyInfo.xcprivacy.
+          - zh: 应用锁定时自动关闭 SFTP Quick Look 预览、菜单栏弹层与监控弹窗；临时凭据与私钥存储统一收紧为 0700/0600 权限并在释放后覆零清理。
+            en: Automatically dismisses SFTP Quick Look previews, menu bar popovers and monitor panels on app lock, and restricts temporary credential and private key storage to 0700/0600 permissions with zero-fill cleanup.
+      - title:
+          zh: 稳定性、云同步与协议兼容
+          en: Reliability, sync and protocols
+        items:
+          - zh: 修复 SSH 隧道日志读取竞态、-R 远程转发状态误判与重连风暴；将阻塞管道读取迁出并发协作池，完善休眠恢复探测、ControlMaster 死连接驱逐与退出时 PTY 子进程同步清理。
+            en: Fixes SSH tunnel log race conditions, premature -R active states and reconnect storms, moves blocking pipe reads off the cooperative thread pool and improves wake recovery, dead ControlMaster eviction and synchronous PTY teardown on quit.
+          - zh: 修复多源云同步并发删除与墓碑清理、GitHub 超过 1 MB 自动切换 Git Blobs API、Bitwarden 401 自动刷新与私钥同步及 SFTP 45 秒超时取消；补齐终端 DA1/DA2/DSR/CPR 查询、Kitty F3/小键盘回车与 scp/rsync 特殊路径转义。
+            en: Fixes concurrent sync deletions and tombstone pruning, adds GitHub Git Blobs fallback above 1 MB, Bitwarden 401 refresh and SFTP 45s timeout cancellation, and adds terminal DA1/DA2/DSR/CPR responses, Kitty F3/keypad Enter and safe scp/rsync path escaping.
+      - title:
+          zh: 多窗口、界面与性能
+          en: Multi-window, UI and performance
+        items:
+          - zh: 多窗口工作区改为按窗口独立维护标签与焦点状态，同时打开多个主窗口互不串扰；修复终端聚焦时快捷键与前往文件夹按钮冲突。
+            en: Isolates tab and focus state per workspace window so multiple windows no longer interfere, and resolves conflicts between terminal focus and the Go to Folder button.
+          - zh: 优化终端大缓冲查找防抖、悬停链接按行缓存、字形宽度有界缓存与审计日志单次遍历轮转上限；SFTP 目录对比、编辑器差异对比异步化，OpenSSH 配置解析器升级为 O(N) 索引结构。
+            en: Optimizes terminal search debouncing, per-line hover URL caching, bounded glyph advance caching and capped single-pass audit log rotation; moves SFTP and editor diffs off the main thread and upgrades OpenSSH config parsing to an O(N) indexed engine.
   - version: "2.2.3"
     build: "2026122901"
     date: 2026-12-29
