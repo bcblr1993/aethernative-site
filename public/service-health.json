@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-29T07:21:44.456Z",
+  "checkedAt": "2026-12-29T20:07:59.296Z",
   "apps": [
     {
       "id": "aetherroute",
       "name": "AetherRoute",
-      "version": "4.2.0",
-      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v4.2.0/AetherRoute-4.2.0-build-2026122701-arm64.dmg",
-      "sha256": "3c0716bc3594a17e272ab32f79bacc32a0b979312f5e68826ff7f4a371325e13",
-      "length": 39200839,
-      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v4.2.0/AetherRoute-4.2.0-build-2026122701-arm64.dmg",
-      "updateLength": 39200839,
-      "edSignature": "mPX1Q8nv0GmGfo3uONZujtaxu4eSdquQ0dWdqbaii8b28hXnTHhuRcuV4ZTnpX2kdyc2cV+aBiCD38gyK+trBw==",
+      "version": "4.3.0",
+      "download": "https://github.com/bcblr1993/AetherRoute/releases/download/v4.3.0/AetherRoute-4.3.0-build-2026122901-arm64.dmg",
+      "sha256": "2ee01323532d6d60a0a7a1aa3d5441306225ebc825451f74802ecc291d50e466",
+      "length": 42500452,
+      "updateDownload": "https://github.com/bcblr1993/AetherRoute/releases/download/v4.3.0/AetherRoute-4.3.0-build-2026122901-arm64.dmg",
+      "updateLength": 42500452,
+      "edSignature": "Lx0/IH8Ez6LhX21OycQjGfU4s8C/CQZF9VAI/Lw2cnOdBRLtk9GcGI19Ls7tJNZAcp4hQDMd9ebHr5jvb33ACA==",
       "appcast": "/apps/aetherroute/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 39200839,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/9d6633e1-decf-44c9-9931-4bafcd91e57b",
+          "bytes": 42500452,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1320777167/d19a331f-56d7-43bd-a97f-889c9af264a6",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "3c0716bc3594a17e272ab32f79bacc32a0b979312f5e68826ff7f4a371325e13",
+          "actual": "2ee01323532d6d60a0a7a1aa3d5441306225ebc825451f74802ecc291d50e466",
           "message": "SHA256 一致"
         },
         {
@@ -113,23 +113,23 @@
     {
       "id": "aetherterm",
       "name": "AetherTerm",
-      "version": "2.2.3",
-      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.3/AetherTerm-v2.2.3-macos-arm64.dmg",
-      "sha256": "f561ae51f33ad5a089de6cf0324197395b1f84e65ab1b0b7eac6492467c2d323",
-      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.3/AetherTerm-v2.2.3-macos-arm64.dmg",
+      "version": "2.2.4",
+      "download": "https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.4/AetherTerm-v2.2.4-macos-arm64.dmg",
+      "sha256": "c4b26e07600c5d1b4a928c9d494d83652ded86e4247ab03a59f1c84eb687ce0e",
+      "updateDownload": "https://github.com/bcblr1993/ApexTerm/releases/download/v2.2.4/AetherTerm-v2.2.4-macos-arm64.dmg",
       "appcast": null,
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 13542193,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/41b9fa00-5d00-472c-a621-3daff84de4a3",
+          "bytes": 13856260,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1386401242/35b58b49-1a95-44e9-ab11-f48af311e58c",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "f561ae51f33ad5a089de6cf0324197395b1f84e65ab1b0b7eac6492467c2d323",
+          "actual": "c4b26e07600c5d1b4a928c9d494d83652ded86e4247ab03a59f1c84eb687ce0e",
           "message": "SHA256 一致"
         },
         {
@@ -261,26 +261,26 @@
     {
       "id": "aetherscreens",
       "name": "AetherScreens",
-      "version": "3.9.2",
-      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.2/AetherScreens-macOS-AppleSilicon-v3.9.2.dmg",
-      "sha256": "dad2ad8ec4e2a5bc786bbe3f4b5c4ecfe5b04a9c3e2ab08af5ddb1792d3aee87",
-      "length": 12702295,
-      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.2/AetherScreens-macOS-AppleSilicon-v3.9.2.dmg",
-      "updateLength": 12702295,
-      "edSignature": "ic/J1RxwkFM0z5K+2hgm/B6nMDtLQwXzYgKNU5E2/tC/NsbthooKxUUJyT9gkETJ5BZlojI2DXAsYGvY23YQBg==",
+      "version": "3.9.3",
+      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.3/AetherScreens-macOS-AppleSilicon-v3.9.3.dmg",
+      "sha256": "8da433bc0fc15ee7703b9edf2bb13a7529ead0e08f3660e4878f5ad8b4819023",
+      "length": 12739900,
+      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.3/AetherScreens-macOS-AppleSilicon-v3.9.3.dmg",
+      "updateLength": 12739900,
+      "edSignature": "I25o3AuSixvU7+xqc3oxS3YbGAk1QHkD6YjKYIpst+bo1MAmzrWzcgiUi+qPRUyymCiDHvD7HghSEFjqgy9MAg==",
       "appcast": "/apps/aetherscreens/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 12702295,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/c40c8adb-a828-4692-8e95-49f10594a582",
+          "bytes": 12739900,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/d427d227-7fd0-43ba-a18b-7c9a012653d4",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "dad2ad8ec4e2a5bc786bbe3f4b5c4ecfe5b04a9c3e2ab08af5ddb1792d3aee87",
+          "actual": "8da433bc0fc15ee7703b9edf2bb13a7529ead0e08f3660e4878f5ad8b4819023",
           "message": "SHA256 一致"
         },
         {
