@@ -1,5 +1,45 @@
 # AetherSwitch 版本记录
 releases:
+  - version: "2.1.1"
+    build: "2026123001"
+    date: 2026-12-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.1/AetherSwitch-2.1.1-arm64.dmg
+    github: https://github.com/bcblr1993/AetherSwitch/releases/tag/v2.1.1
+    sha256: 25e328f09fa91e7a003e34a8ecbe42c01d0d615e42cf0c4a5192d63c191c7056
+    sparkle:
+      edSignature: asWmPJ7Jq+8e6KIArhcBpaAZbxddbgndi5sp4HN6w2OlNYE/dXENhnV/WqgtldxDU2tJSCbMjcSlBRjZGxVQCQ==
+      length: 3705059
+    summary:
+      zh: 全维度安全、稳定性、64 位网络计数与原生 UI/无障碍打磨，DMG 内嵌应用支持离线公证装订
+      en: Comprehensive security, stability, 64-bit network counter, and native UI/accessibility hardening with offline-stapled DMG app bundle
+    notes:
+      - title:
+          zh: 安全与发布合规加固
+          en: Security & Release Compliance
+        items:
+          - zh: 收紧本机分布式通知 IPC 与 --acceptance-* 参数权限；状态回执与日志统一采用速率限制与 POSIX O_NOFOLLOW + 0600 安全写入
+            en: Gated local DistributedNotificationCenter UI/control commands and --acceptance-* flags behind explicit opt-in; hardened status receipts and logs with rate limiting and POSIX O_NOFOLLOW + 0600 writes
+          - zh: 升级公证装订链路：DMG 内嵌的 AetherSwitch.app 自身携带公证票据，离线或受限网络拖拽安装与 Sparkle 升级均可直接通过 Gatekeeper 校验
+            en: Upgraded notarization flow so AetherSwitch.app inside the DMG carries its own stapled ticket for offline Gatekeeper verification across manual installs and Sparkle updates
+      - title:
+          zh: 稳定性、并发与折叠态内存回收
+          en: Stability, Concurrency & Memory
+        items:
+          - zh: 将 DDC I2C、CoalescedBrightnessWriter、后台采样与开关子进程迁出 Swift 协作线程池，退出时优先恢复 Gamma 与常亮并限时恢复外屏背光，消除主线程与线程池阻塞
+            en: Moved blocking DDC I2C, sampling, and subprocess waits off Swift Concurrency's cooperative pool; prioritized non-blocking Gamma/KeepAwake teardown with bounded backlight recovery on exit
+          - zh: 面板折叠与极简图标模式立即释放 AppleSMC、IOAccelerator、IOReport、DiskDetails、ProcessSampler 与历史缓冲，杜绝折叠态句柄滞留
+            en: Immediately releases AppleSMC, IOAccelerator, IOReport, DiskDetails, ProcessSampler, and history buffers upon popover close or Icon Only mode
+          - zh: 低电量常亮守护支持开启时即时拦截/释放，限时常亮改用单调时钟防 NTP 漂移，Finder 重启失败自动回滚偏好，修复分屏亮度与 Gamma 竞态及 UInt64 格式化截断
+            en: Added immediate low-battery Keep Awake enforcement, monotonic timer expiry immune to NTP jumps, Finder restart failure rollback, per-display/Gamma race fixes, and UInt64 power-on hours formatting
+      - title:
+          zh: 网络、硬件协议与 UI 体验
+          en: Networking, Protocols & UI Polish
+        items:
+          - zh: NetworkMonitor 升级为 64 位 sysctl(NET_RT_IFLIST2) 计数、实时 SCDynamicStore 主接口感知与完整接口/IPv4/IPv6 优先级；DDC/CI 读取自动兼容 VESA 1.1 校验和
+            en: Upgraded NetworkMonitor to 64-bit sysctl(NET_RT_IFLIST2) counters, live SCDynamicStore primary-interface updates, expanded interface filtering, and VESA 1.1 DDC/CI checksum fallback
+          - zh: 菜单栏外观设置新增非 Stats 样式提示与一键切换；增强胶囊标签栏键盘导航与焦点环、访达重启视觉提示、系统无障碍外观即时重绘、关于页开源许可入口与 Sparkle 稍后提醒徽章保留
+            en: Added non-Stats style banner with one-click switch in Menu Bar Settings, keyboard/arrow navigation and focus ring on the capsule tab bar, Finder restart visual cue, live accessibility display redraw, About licenses row, and Sparkle Remind-Me-Later badge retention
   - version: "2.1.0"
     build: "2026121001"
     date: 2026-12-10

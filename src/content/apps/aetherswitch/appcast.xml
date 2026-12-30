@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>AetherSwitch</title>
         <item>
-            <title>2.1.0</title>
-            <pubDate>Thu, 10 Dec 2026 20:05:50 +0800</pubDate>
-            <sparkle:version>2026121001</sparkle:version>
-            <sparkle:shortVersionString>2.1.0</sparkle:shortVersionString>
+            <title>2.1.1</title>
+            <pubDate>Wed, 30 Dec 2026 14:14:14 +0800</pubDate>
+            <sparkle:version>2026123001</sparkle:version>
+            <sparkle:shortVersionString>2.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.0/AetherSwitch-2.1.0-arm64.dmg" length="3663508" type="application/octet-stream" sparkle:edSignature="4xpNT1LNPGyzYWPY7w0pviljOkGi4EcjI3ja0EPZf424szeXtAZBPLRNhMWhMLLGGRVzyS0LRhxDTGVC75ReBg=="></enclosure>
+            <enclosure url="https://github.com/bcblr1993/AetherSwitch/releases/download/v2.1.1/AetherSwitch-2.1.1-arm64.dmg" length="3705059" type="application/octet-stream" sparkle:edSignature="asWmPJ7Jq+8e6KIArhcBpaAZbxddbgndi5sp4HN6w2OlNYE/dXENhnV/WqgtldxDU2tJSCbMjcSlBRjZGxVQCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: TmFgOc1GNNqm8kRMmHFztxJm9/tNwBGrnQWYIgr4/PCHpIx4tt8L2xfpcRI4h1E6xfjeodmEa5Y4OtOnt0D1CQ==
+edSignature: AIM0Zvxj5gul9ip091iKyaOdRmxkvjLo8DElFBKSZwWvS5SUHYRoU5SeKjNMkq+PtxH+BGKdUrEp9HGQiK60DA==
 length: 1148
 -->
