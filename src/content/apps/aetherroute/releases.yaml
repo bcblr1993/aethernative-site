@@ -1,6 +1,30 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.3.2"
+    build: "2026123002"
+    date: 2026-12-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.3.2/AetherRoute-4.3.2-build-2026123002-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.3.2
+    sha256: 0bf1f65e830ac34d61c487d23c2a9beebc55e3c91df08afa7310e1db3a0ff2a8
+    sparkle:
+      edSignature: 1ZIT6VtwxRiN55MtcCdYqcV2RYYs9MZ8cwHRp4XPjqOpLv0KaJipGlXbfJqDAtm1AbLs2mQ0Xc4sTwuaJdfJDA==
+      length: 42756273
+    summary:
+      zh: 全应用延迟统一为 ms 单位并接入绿/橙/红三档语义分色，菜单栏弹窗全面向 v4.3 Apple 极简主界面对齐：移除旧版节点光谱、匿名绿块、40 点阵与出口透镜眼睛图形，重构为极简「代理占比」+「IP 纯净度」摘要卡片，并优化路由模式/网络引擎分组间距与「关闭全部连接」视觉层次。
+      en: "Unifies latency display to ms with 3-tier semantic green/orange/red color bands across the entire app, and brings the Menu Bar popover in line with the v4.3 Apple-native minimalist design: removes legacy Node Spectrum, anonymous green blocks, 40-dot matrix, and abstract Optical Egress eye graphics in favor of a crisp Proxied Share + IP Purity summary card, while refining Routing/Engine spacing and the Close All button hierarchy."
+    notes:
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: 全应用延迟单位统一 ms 与三档语义分色：统一概览节点下拉框、菜单栏节点行与代理页的延迟显示为 ms 单位，并按延迟阈值全面接入三档语义色（极速翠绿 / 一般暖橙 / 较慢及超时珊瑚红），彻底消除触发按钮与下拉列表的单位及配色割裂。
+            en: "Unified ms latency units and 3-tier semantic colors: Standardizes latency formatting to ms across the Overview node popover, Menu Bar exit row, and Proxies list, applying semantic green/orange/red latency bands consistently everywhere."
+          - zh: 菜单栏底部仪表盘极简焕新：移除旧版节点光谱、AI 与流媒体匿名绿格、代理占比 40 点阵与出口透镜抽象眼睛图形，重构为独立圆角摘要卡片（双色细进度条「代理占比」＋ 含国家代码与分色进度条的「IP 纯净度」＋「活跃应用流量」）。
+            en: "Minimalist Menu Bar summary card: Replaces the legacy 4-widget matrix (Node Spectrum, unlabeled AI & Media blocks, 40-dot Proxied Share, and abstract Optical Egress eye) with a clean two-column summary card (dual-tone Proxied Share bar + country-coded IP Purity bar) above Active App Traffic."
+          - zh: 菜单栏控制分组呼吸间距与按钮层次打磨：移除夹在「路由模式」与「网络引擎」两排分段控件之间的横线并增加上下呼吸间距；为展开区的「关闭全部连接」升级柔和红底胶囊与红色语义文字。
+            en: "Refined Menu Bar control grouping and button hierarchy: Removes the cramped hairline dividing the Routing and Engine segmented controls with cleaner vertical breathing room, and gives the Close All Connections action a subtle destructive red pill treatment."
   - version: "4.3.1"
     build: "2026123001"
     date: 2026-12-30
