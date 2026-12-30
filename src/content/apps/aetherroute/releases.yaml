@@ -1,6 +1,36 @@
 # AetherRoute 版本记录（由旧站 aetherroute.pages.dev/releases 迁移）
 # 新版本加在最上面即可；第一条 channel 为 stable 的记录会被当作“最新版本”。
 releases:
+  - version: "4.3.1"
+    build: "2026123001"
+    date: 2026-12-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherRoute/releases/download/v4.3.1/AetherRoute-4.3.1-build-2026123001-arm64.dmg
+    github: https://github.com/bcblr1993/AetherRoute/releases/tag/v4.3.1
+    sha256: d44647180af6f8211ec05210619a4445426ee3a5191f13ea7cddde9fb04360b2
+    sparkle:
+      edSignature: /uj4ZBUHWm1hN5l1rfWhxa+vwkpfJCvknKsVgpH69nLo32qv5MCg5cfsLrXhrjqzVUpgalJkchQgWAifLy1oCw==
+      length: 42116191
+    summary:
+      zh: 修复开启 AetherRoute 时经 Tailscale 屏幕共享（如 Ferry UDP 5901）高频视频流严重丢包：新增基于 Apple 代码签名与 Team ID 密码学校验的 Tailscale 内核直通；全面升级 Rust 双引擎高频 UDP 转发路径（500ms 快速路径路由缓存、零延迟 FFI 批量出队、桌面端 2048/1024 队列与 2 MiB 内核收发缓冲），实测双核心万包并发 UDP 零丢包、零重复。
+      en: "Fixes severe packet loss on high-bitrate UDP screen sharing over Tailscale (such as Ferry UDP 5901) while AetherRoute is active: adds cryptographically verified kernel-native bypass for official Tailscale processes in Transparent Proxy, and upgrades both Rust UDP dataplanes with a 500 ms fast-path route cache, zero-delay batched FFI UDP reads, enlarged desktop queues (2048/1024), and 2 MiB kernel UDP buffers — verified at 10,000/10,000 zero-loss datagrams on both cores."
+    notes:
+      - title:
+          zh: 问题修复
+          en: Fixes
+        items:
+          - zh: Tailscale 屏幕共享（Ferry UDP 5901）高频 UDP 严重丢包修复：在透明代理层新增基于 Apple 代码签名（kSecCSStrictValidate）与官方 Team ID（W5364U7YZB）严格校验的可信 Overlay VPN 内核直通机制，让 Tailscale 外层发往公网/DERP IP 的 WireGuard UDP 流量原生绕过捕获，同时严格拦截缺失 audit-token 或伪造签名的进程。
+            en: "Fixes severe packet loss for screen sharing over Tailscale (Ferry UDP 5901): Adds cryptographically verified (kSecCSStrictValidate + Team ID W5364U7YZB) kernel bypass in Transparent Proxy so Tailscale's outer WireGuard/DERP UDP traffic bypasses userspace capture natively, while continuing to proxy spoofed or unauthenticated callers."
+          - zh: 消除透明代理单包 FFI 停等与 macOS 默认 9 KiB 内核发送缓冲溢出：将 clash_flow_udp_read 升级为多包批量回调，并为桌面端出站 UDP 套接字尽力放大内核 SO_SNDBUF/SO_RCVBUF 至 2 MiB（回退 512 KiB），彻底消除高码率视频突发丢包；双核心实测 10,000 包并发 UDP 均实现 0 丢包、0 重复。
+            en: "Eliminates single-datagram FFI stop-and-wait and macOS ~9 KiB UDP buffer overflow: Upgrades clash_flow_udp_read to deliver full ready batches per callback and enlarges desktop UDP SO_SNDBUF/SO_RCVBUF up to 2 MiB (512 KiB fallback), verified at 0 missing and 0 duplicate across 10,000 datagrams on both cores."
+      - title:
+          zh: 体验优化
+          en: Improvements
+        items:
+          - zh: Rust 核心高频 UDP 快速路径缓存与桌面端队列扩容：在 Dispatcher 新增有界 500 ms TTL 的 UDP 快速路径路由缓存（在路由模式、规则表、出站、嗅探器或 MITM 变更时即时失效，跳过 UDP 443 与 Fake-IP），消除逐包重跑完整规则表的开销；同步将桌面端 TUN/调度器 UDP 队列由 128/256 扩容至 2048/1024、透明代理单流队列深度提升至 64（iOS 严格保持低内存限制）。
+            en: "Rust UDP fast-path route cache and desktop queue headroom: Adds a bounded 500 ms TTL fast-path cache in Dispatcher (immediately invalidated on mode, router, outbound, sniffer, or MITM reloads while keeping UDP 443 and Fake-IP on the full path) and scales desktop TUN/dispatcher UDP queues to 2048/1024 and Transparent Proxy per-flow depth to 64 while preserving iOS memory budgets."
+          - zh: 透明代理 UDP 批量出队零聚合延迟排水：实现 AppleFlowDatagramWriteSource::next_datagram_batch，首包到达后立即排空已就绪队列，超出字节预算的报文暂存至下一次读取，兼顾低延迟与零丢包。
+            en: "Zero-coalescing-delay batched UDP draining: Implements AppleFlowDatagramWriteSource::next_datagram_batch to drain already-queued bursts immediately after the first datagram arrives and stash any over-budget packet for the next read without drops."
   - version: "4.3.0"
     build: "2026122901"
     date: 2026-12-29
