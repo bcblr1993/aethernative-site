@@ -1,5 +1,29 @@
 # AetherSwitch 版本记录
 releases:
+  - version: "2.2.0"
+    build: "2026123002"
+    date: 2026-12-30
+    channel: stable
+    download: https://github.com/bcblr1993/AetherSwitch/releases/download/v2.2.0/AetherSwitch-2.2.0-arm64.dmg
+    github: https://github.com/bcblr1993/AetherSwitch/releases/tag/v2.2.0
+    sha256: b3f918254f5a734b8de8b4f45d22041b286aa297cd6d5b030121be78315a9b20
+    sparkle:
+      edSignature: IN2+cuazzuikWGSTijPbc9iy6hTzmrdJEmu5oBPhVcSVXBLFBQ1jeBxKzG1gn/2whzaqS2HQ6I8roOER9Vt7Cw==
+      length: 3793655
+    summary:
+      zh: 新增「合盖时保持唤醒」模式（基于 macOS 原生 SMAppService 特权助手，支持免密码切换、定时/低电量联动与崩溃自动恢复）。
+      en: Added "Keep awake when lid is closed" powered by a native SMAppService privileged helper with passwordless toggle, timer/low-battery integration, and crash-safe auto-restore.
+    notes:
+      - title:
+          zh: 新功能
+          en: Added
+        items:
+          - zh: 在「保持常亮」选项菜单与 VoiceOver 自定义动作中新增「合盖时保持唤醒」（自动仅对 MacBook 显示），支持不外接显示器或电池状态下合盖继续执行下载、编译与后台任务。
+            en: Added "Keep awake when lid is closed" to the Keep Awake options menu and VoiceOver custom actions (automatically shown on MacBooks only) so downloads, builds, and background tasks continue with the lid closed.
+          - zh: 内置纯 Swift 6 轻量特权助手 AetherSwitchPowerHelper（SMAppService.daemon，按需拉起、空闲 15 秒自动回收至 0 MB），首次授权一次即可免密码切换；双向校验同团队代码签名，并在定时到期、低电量（≤ 20%）自动释放、退出或异常崩溃时立即恢复 pmset disablesleep 0 防止闷热。
+            en: Embedded a lightweight pure Swift 6 SMAppService privileged helper (on-demand launch, exits cleanly to 0 MB after 15s idle) with mutual team code-signing verification; approves once for passwordless toggling and automatically restores pmset disablesleep 0 on timer expiry, low battery (≤ 20%), quit, or crash.
+          - zh: 「保持常亮」卡片副标题实时展示合盖运行、合盖倒计时及待审批状态，提供系统设置一键跳转与回前台自动激活；EnableKeepAwakeIntent 快捷指令同步支持 Keep Awake When Lid Closed 参数。
+            en: Keep Awake card subtitle reflects lid-closed active state, countdown, and approval guidance with one-click System Settings shortcut and auto-activation on return; EnableKeepAwakeIntent now includes the optional Keep Awake When Lid Closed parameter.
   - version: "2.1.1"
     build: "2026123001"
     date: 2026-12-30
