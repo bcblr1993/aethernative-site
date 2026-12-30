@@ -1,6 +1,92 @@
 {
   "releases": [
     {
+      "version": "3.10.1",
+      "build": "2026123002",
+      "date": "2026-12-30",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.10.1/AetherKey-3.10.1-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.10.1",
+      "sha256": "b7c6333bead7e703eb8c5432b203b25ad5c73e7ad1ea16fcbadbfdf757b0b6e4",
+      "badge": {
+        "zh": "彻底修复模态弹窗期间候选窗选词后不消失",
+        "en": "Fix stuck candidate panel during modal RunLoop alerts"
+      },
+      "summary": {
+        "zh": "紧急修复当进程内存在模态弹窗（如 Sparkle 更新提示框）阻塞 DispatchQueue.main 重入时，候选窗选词确认后停留在屏幕上不消失的问题；迁移面板定时器至 RunLoop.main .common 模式并加入模态同步隐藏，183/183 测试全过。",
+        "en": "Hotfix for candidate panels remaining stuck onscreen after committing text while a modal alert (e.g. Sparkle update notice) blocks DispatchQueue.main re-entrancy; migrated panel timers to RunLoop.main .common modes with synchronous modal dismissal (183/183 tests passing)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "面板生命周期与模态 RunLoop 可靠性修复",
+            "en": "Panel lifecycle & modal RunLoop reliability fix"
+          },
+          "items": [
+            {
+              "zh": "将 CandidatePanel、StatusHUDPanel、ToolboxPanel 及鼠标回退光标复测定时器从 DispatchSourceTimer 迁移至 RunLoop.main .common 模式并增加双通道截止兜底，在 NSModalPanelRunLoopMode 下仍能稳定完成淡出与隐藏。",
+              "en": "Migrated CandidatePanel, StatusHUDPanel, ToolboxPanel, and caret fallback timers to RunLoop.main .common modes with a dual-channel deadline safeguard so dismissal completes reliably even under NSModalPanelRunLoopMode."
+            },
+            {
+              "zh": "检测到 NSApp.modalWindow != nil 或可见状态不一致时立即同步执行 orderOut(nil)，并新增模态 RunLoop 回归测试（183/183 测试与实机冷启动防卡死门禁全过）。",
+              "en": "Added immediate synchronous orderOut(nil) whenever NSApp.modalWindow != nil or panel visibility diverges from state, verified with new modal RunLoop regression tests and live cold-start hang-gate checks (183/183 passing)."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "w8oIaUvkUXsQ65uRLxIsi0U0gxQ/dzWg6i655Pg93PfBxB3WKAlE0Ip03uUC7e/BYbFP30Fyx6ias+/g/LBZCg==",
+        "length": 30614598,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.10.1/AetherKey-3.10.1-update.zip"
+      }
+    },
+    {
+      "version": "3.10.0",
+      "build": "2026123001",
+      "date": "2026-12-30",
+      "channel": "stable",
+      "platform": "mac",
+      "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.10.0/AetherKey-3.10.0-arm64.dmg",
+      "github": "https://github.com/bcblr1993/AetherKey/releases/tag/v3.10.0",
+      "sha256": "fd6636a89bcfa5c4782cd24ea1102600893036ffae698b974a50cf9e3447d54d",
+      "badge": {
+        "zh": "跨应用安全输入修复、全链路并发安全与隐私加固",
+        "en": "Cross-app SecureEventInput fix, concurrency & privacy hardening"
+      },
+      "summary": {
+        "zh": "修复跨应用 SecureEventInput 残留导致全系统无法输入中文的问题；引入 AetherSettings 不可变快照与全异步设置操作，收紧本地数据 0600 权限与剪贴板敏感过滤，升级工具箱实时搜索与同步协调机制（182/182 测试全过）。",
+        "en": "Fixed cross-app SecureEventInput bleed that broke Chinese typing system-wide, introduced lock-protected AetherSettings snapshots and async preference I/O, tightened 0600 file permissions and clipboard secret filtering, and upgraded Toolbox search and lexicon sync (182/182 passing)."
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "输入稳定性、并发安全与安全合规全面加固",
+            "en": "Input stability, concurrency safety & privacy hardening"
+          },
+          "items": [
+            {
+              "zh": "新增 SecureEventInputInspector 仅在前台宿主应用实际持有安全输入会话时透传按键，彻底修复其他后台进程持有安全输入导致全局无法打中文的问题。",
+              "en": "Added SecureEventInputInspector to pass through only when the active target client actually owns SecureEventInput, preventing unrelated background apps from breaking Chinese typing."
+            },
+            {
+              "zh": "AetherSettings 引入锁保护不可变快照；设置页同步、导入导出、文件选择及五笔切换全部改为非阻塞异步；剪贴板轮询迁回主队列并扩展私钥/Token 过滤，本地数据统一收紧至 0600 权限。",
+              "en": "Added lock-protected AetherSettings snapshots, moved preference sync/file panels/Wubi preloading off the main thread, moved NSPasteboard polling onto the main queue with expanded secret filtering, and enforced 0600 permissions on local user data."
+            },
+            {
+              "zh": "修复浮动工具箱搜索筛选失效并支持实时键入筛选与四方向键导航；词库同步新增 NSFileCoordinator 协调、互斥锁与删除墓碑；双拼补齐中英混输。",
+              "en": "Restored ToolboxPanel live keyboard filtering and 4-way arrow navigation, hardened LexiconSyncManager with NSFileCoordinator, mutexes, and tombstones, and added English-mix candidates to Double Pinyin."
+            }
+          ]
+        }
+      ],
+      "sparkle": {
+        "edSignature": "tN3jjzw4hHSkgXmPyhVYfzjTtOPQIIiAyDtV11UeIMcMvc01u4m5Ve8hb97oEEsocpi1fRpqQ9TEWV/8Iqk2CQ==",
+        "length": 30608912,
+        "download": "https://github.com/bcblr1993/AetherKey/releases/download/v3.10.0/AetherKey-3.10.0-update.zip"
+      }
+    },
+    {
       "version": "3.9.0",
       "build": "2026122606",
       "date": "2026-12-26",
