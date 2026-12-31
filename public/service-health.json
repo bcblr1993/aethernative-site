@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T19:42:23.991Z",
+  "checkedAt": "2026-12-31T06:44:33.342Z",
   "apps": [
     {
       "id": "aetherroute",
@@ -261,26 +261,26 @@
     {
       "id": "aetherscreens",
       "name": "AetherScreens",
-      "version": "3.9.4",
-      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.4/AetherScreens-macOS-AppleSilicon-v3.9.4.dmg",
-      "sha256": "e09e3e89aa1b8e860f81583876579ab7bc829c1934c175ab7cde256ae6c61d19",
-      "length": 12744717,
-      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.4/AetherScreens-macOS-AppleSilicon-v3.9.4.dmg",
-      "updateLength": 12744717,
-      "edSignature": "Poez1uNPNUvDVd4pFHCJYSSjUCsMv8j1nc+pDgJMAOaJw72eWuLM67DJAsqfKhtuM8mkS7BrxaHQCI/nQB7AAA==",
+      "version": "3.9.5",
+      "download": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.5/AetherScreens-macOS-AppleSilicon-v3.9.5.dmg",
+      "sha256": "5412ca489457223486b17f5d06bd603dd0a64abaf3ba3c779d67c509fc6cb5cd",
+      "length": 12769058,
+      "updateDownload": "https://github.com/bcblr1993/AetherScreens/releases/download/v3.9.5/AetherScreens-macOS-AppleSilicon-v3.9.5.dmg",
+      "updateLength": 12769058,
+      "edSignature": "NDkMPi7U9Cea4v/WcaiqlfZ+ygimhxF+B3RfUPO37eDkN9qH3sD8bIcFbBgT+8/HJrOssOPEfFYz9U/zQ71ADw==",
       "appcast": "/apps/aetherscreens/appcast.xml",
       "checks": [
         {
           "kind": "package",
           "status": "ok",
-          "bytes": 12744717,
-          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/fc2fa0f4-a7f9-4ece-9fdd-44a8b9e654c9",
+          "bytes": 12769058,
+          "finalUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1391942758/020c81c8-fe93-447e-9df2-b7f3c21c3b95",
           "message": "安装包可下载"
         },
         {
           "kind": "sha256",
           "status": "ok",
-          "actual": "e09e3e89aa1b8e860f81583876579ab7bc829c1934c175ab7cde256ae6c61d19",
+          "actual": "5412ca489457223486b17f5d06bd603dd0a64abaf3ba3c779d67c509fc6cb5cd",
           "message": "SHA256 一致"
         },
         {
